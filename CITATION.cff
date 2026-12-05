@@ -4,6 +4,14 @@ title: "Crimes Cibernéticos: prevenção, radar de notícias e jurisprudência"
 type: software
 version: 1.0.0
 date-released: 2026-12-05
+doi: 10.5281/zenodo.24867753
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.24867753
+    description: "DOI de todas as versões (aponta sempre para a mais recente)"
+  - type: doi
+    value: 10.5281/zenodo.24867754
+    description: "DOI da versão 1.0.0"
 repository-code: "https://github.com/emersonwendt/crimesciberneticos"
 url: "https://crimesciberneticos.com.br"
 abstract: >-

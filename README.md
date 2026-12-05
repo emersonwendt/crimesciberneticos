@@ -1,5 +1,7 @@
 # Crimes Cibernéticos: prevenção, radar de notícias e jurisprudência
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24867753.svg)](https://doi.org/10.5281/zenodo.24867753)
+
 Código e dados do site [crimesciberneticos.com.br](https://crimesciberneticos.com.br), dedicado à informação para a prevenção e à jurisprudência sobre crimes cibernéticos e fraudes digitais no Brasil.
 
 Curadoria: **Emerson Wendt** (PPGD Universidade La Salle) e **Willian Wistuba** (Radar Ciber).
@@ -34,7 +36,9 @@ O site não tem caráter oficial. As notícias são descritas com linguagem cond
 
 ## Como citar
 
-WENDT, Emerson; WISTUBA, Willian. **Crimes Cibernéticos: prevenção, radar de notícias e jurisprudência**. Versão 1.0.0. 2026. Código e dados. Disponível em: https://github.com/emersonwendt/crimesciberneticos. Acesso em: (data).
+WENDT, Emerson; WISTUBA, Willian. **Crimes Cibernéticos: prevenção, radar de notícias e jurisprudência**. Versão 1.0.0. [S. l.]: Zenodo, 2026. DOI: 10.5281/zenodo.24867754. Disponível em: https://doi.org/10.5281/zenodo.24867754. Acesso em: (data).
+
+DOI de todas as versões (aponta sempre para a mais recente): [10.5281/zenodo.24867753](https://doi.org/10.5281/zenodo.24867753).
 
 Os dados de citação estão em [`CITATION.cff`](CITATION.cff).
 
