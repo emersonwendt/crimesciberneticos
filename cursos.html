@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cursos · Crimes Cibernéticos</title>
+<meta name="description" content="Cursos e pós-graduações da WB Educação em investigação de crimes cibernéticos, investigação digital, perícia, inteligência e OSINT.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;1,8..60,500&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icones/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="assets/icones/icone-180.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#0d1626">
+<!-- seo -->
+<link rel="canonical" href="https://crimesciberneticos.com.br/cursos">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:site_name" content="Crimes Cibernéticos">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://crimesciberneticos.com.br/cursos">
+<meta property="og:title" content="Cursos · Crimes Cibernéticos">
+<meta property="og:description" content="Cursos e pós-graduações da WB Educação em investigação de crimes cibernéticos, investigação digital, perícia, inteligência e OSINT.">
+<meta property="og:image" content="https://crimesciberneticos.com.br/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Crimes Cibernéticos: prevenção, radar de notícias e jurisprudência sobre crimes cibernéticos no Brasil">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cursos · Crimes Cibernéticos">
+<meta name="twitter:description" content="Cursos e pós-graduações da WB Educação em investigação de crimes cibernéticos, investigação digital, perícia, inteligência e OSINT.">
+<meta name="twitter:image" content="https://crimesciberneticos.com.br/assets/og.png">
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<!-- /seo -->
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header id="topo"></header>
+<section class="hero sm">
+  <div class="wrap">
+    <div class="kicker">Cursos</div>
+    <h1>Formação em investigação digital e inteligência</h1>
+    <p class="lead">Cursos e pós-graduações da <b>WB Educação</b> para profissionais de segurança pública, sistema de justiça, perícia e empresas: investigação de crimes cibernéticos, prova digital, OSINT e inteligência.</p>
+    <div class="acts"><a class="btn pri" id="lk-cat" target="_blank" rel="noopener">Catálogo completo da WB ↗</a><a class="btn ghost" id="lk-pos" target="_blank" rel="noopener">Pós-graduações ↗</a></div>
+  </div>
+</section>
+<main id="conteudo">
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head"><div><div class="kicker">Especialização</div><h2>Pós-graduações</h2><p>Cursos de especialização da WB Educação nas áreas do site.</p></div></div>
+    <div class="cursos" id="pos"></div>
+  </div>
+</section>
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head"><div><div class="kicker">Extensão</div><h2>Cursos por área</h2></div></div>
+    <div class="chips" id="areas" role="group" aria-label="Áreas"></div>
+    <div class="filters" style="grid-template-columns:1fr"><input class="q" id="busca" type="search" placeholder="Buscar curso: cripto, dark web, cadeia de custódia, OSINT, IA…" aria-label="Buscar curso"></div>
+    <div id="lista"></div>
+  </div>
+</section>
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head"><div><div class="kicker">Leitura</div><h2>E-books da WB</h2></div><a class="btn line sm" href="livros.html">Livros impressos</a></div>
+    <div class="cursos" id="ebooks"></div>
+    <p class="muted" style="font-size:13.5px;margin-top:20px">Os links levam à página de cada curso no site da WB Educação, onde estão datas, carga horária, professores e valores.</p>
+  </div>
+</section>
+</main>
+<footer id="rodape"></footer>
+<script src="assets/site.js"></script>
+<script>
+(async function () {
+  var C = window.CC, $ = function (i) { return document.getElementById(i); };
+  var D = await C.json("data/cursos.json"), area = "";
+  function url(slug) { return D.base + slug + "?" + D.utm; }
+  $("lk-cat").href = D.catalogo + "?" + D.utm;
+  $("lk-pos").href = D.pos_catalogo + "?" + D.utm;
+  function card(c, rot) {
+    return '<a class="curso" href="' + C.esc(url(c.slug)) + '" target="_blank" rel="noopener"><span class="rot">' + C.esc(rot) + '</span><b>' + C.esc(c.nome) + '</b><span class="ir">Ver na WB ↗</span></a>';
+  }
+  $("pos").innerHTML = D.pos.map(function (c) { return card(c, "Pós-graduação"); }).join("");
+  $("ebooks").innerHTML = D.ebooks.map(function (c) { return card(c, "E-book"); }).join("");
+  $("areas").innerHTML = '<button class="chip" data-a="" aria-pressed="true">Todas</button>' + D.areas.map(function (a) { return '<button class="chip" data-a="' + a.id + '" aria-pressed="false">' + C.esc(a.nome) + " · " + a.cursos.length + "</button>"; }).join("");
+  $("areas").addEventListener("click", function (ev) {
+    var b = ev.target.closest(".chip"); if (!b) return; area = b.dataset.a;
+    $("areas").querySelectorAll(".chip").forEach(function (c) { c.setAttribute("aria-pressed", String(c === b)); }); render();
+  });
+  function render() {
+    var q = C.norm($("busca").value.trim());
+    var html = D.areas.filter(function (a) { return !area || a.id === area; }).map(function (a) {
+      var cs = a.cursos.filter(function (c) { return !q || C.norm(c.nome + " " + a.nome).indexOf(q) >= 0; });
+      if (!cs.length) return "";
+      return '<div class="area" id="' + a.id + '"><h3>' + C.esc(a.nome) + '</h3><p class="muted" style="margin:0 0 12px">' + C.esc(a.desc) + '</p><div class="cursos">' + cs.map(function (c) { return card(c, "Curso"); }).join("") + "</div></div>";
+    }).join("");
+    $("lista").innerHTML = html || '<p class="empty">Nenhum curso encontrado. Veja o <a href="' + C.esc(D.catalogo + "?" + D.utm) + '" target="_blank" rel="noopener">catálogo completo</a>.</p>';
+  }
+  $("busca").addEventListener("input", render);
+  if (location.hash) { var h = location.hash.slice(1); if (D.areas.some(function (a) { return a.id === h; })) { area = h; $("areas").querySelectorAll(".chip").forEach(function (c) { c.setAttribute("aria-pressed", String(c.dataset.a === h)); }); } }
+  render();
+})();
+</script>
+</body>
+</html>

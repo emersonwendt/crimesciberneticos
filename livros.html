@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Livros · Crimes Cibernéticos</title>
+<meta name="description" content="Livros sobre investigação digital, crimes cibernéticos, OSINT e inteligência, à venda na loja da Polímata na Amazon.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;1,8..60,500&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icones/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="assets/icones/icone-180.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#0d1626">
+<!-- seo -->
+<link rel="canonical" href="https://crimesciberneticos.com.br/livros">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:site_name" content="Crimes Cibernéticos">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://crimesciberneticos.com.br/livros">
+<meta property="og:title" content="Livros · Crimes Cibernéticos">
+<meta property="og:description" content="Livros sobre investigação digital, crimes cibernéticos, OSINT e inteligência, à venda na loja da Polímata na Amazon.">
+<meta property="og:image" content="https://crimesciberneticos.com.br/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Crimes Cibernéticos: prevenção, radar de notícias e jurisprudência sobre crimes cibernéticos no Brasil">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Livros · Crimes Cibernéticos">
+<meta name="twitter:description" content="Livros sobre investigação digital, crimes cibernéticos, OSINT e inteligência, à venda na loja da Polímata na Amazon.">
+<meta name="twitter:image" content="https://crimesciberneticos.com.br/assets/og.png">
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<!-- /seo -->
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header id="topo"></header>
+<section class="hero sm">
+  <div class="wrap">
+    <div class="kicker">Livros</div>
+    <h1>Livros sobre investigação digital e cibercrime</h1>
+    <p class="lead">Tratados, guias práticos e obras coletivas sobre prova digital, investigação forense, crimes cibernéticos, OSINT e inteligência, vendidos pela <b>Polímata</b> na Amazon.</p>
+    <div class="acts"><a class="btn pri" id="loja" target="_blank" rel="noopener">Loja da Polímata na Amazon ↗</a></div>
+  </div>
+</section>
+<main id="conteudo">
+<section class="sec">
+  <div class="wrap" id="grupos"><p class="load">Carregando…</p></div>
+  <div class="wrap"><p class="muted" style="font-size:13.5px">Preços, estoque e prazos estão na página de cada livro na Amazon. Veja também a <a href="artigos.html">produção acadêmica</a> e os <a href="cursos.html">cursos</a> relacionados.</p></div>
+</section>
+</main>
+<footer id="rodape"></footer>
+<script src="assets/site.js"></script>
+<script>
+(async function () {
+  var C = window.CC, $ = function (i) { return document.getElementById(i); };
+  var L = await C.json("data/livros.json");
+  $("loja").href = L.loja;
+  function capa(l) {
+    // Capa da Amazon; se a imagem não carregar, fica a capa tipográfica
+    return '<div class="capa"><span>' + C.esc(l.titulo.split(":")[0]) + '</span>' + (l.capa ? '<img src="' + C.esc(l.capa) + '" alt="" loading="lazy" onerror="this.remove()">' : "") + "</div>";
+  }
+  $("grupos").innerHTML = Object.keys(L.grupos).map(function (g) {
+    var ls = L.livros.filter(function (l) { return l.grupo === g; });
+    if (!ls.length) return "";
+    return '<div class="area"><h3>' + C.esc(L.grupos[g]) + '</h3><div class="livros">' + ls.map(function (l) {
+      return '<a class="livro" href="https://www.amazon.com.br/dp/' + C.esc(l.asin) + '" target="_blank" rel="noopener">' + capa(l) + '<div><b>' + C.esc(l.titulo) + '</b><span class="muted">' + C.esc(l.autores) + (l.editora ? " · " + C.esc(l.editora) : "") + '</span><span class="ir">Ver na Amazon ↗</span></div></a>';
+    }).join("") + "</div></div>";
+  }).join("");
+})();
+</script>
+</body>
+</html>

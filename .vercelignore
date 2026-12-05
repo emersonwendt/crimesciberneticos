@@ -1,0 +1,12 @@
+ROADMAP crimesciberneticos.md
+ferramentas/
+data/casos-snapshot.json
+boletim-textos/
+supabase/
+skill/
+__pycache__/
+README.md
+COPYRIGHT.md
+CITATION.cff
+.zenodo.json
+.gitignore

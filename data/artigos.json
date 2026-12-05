@@ -1,0 +1,264 @@
+{
+  "versao": "2026-12-04",
+  "fonte": "Currículo Lattes de Emerson Wendt (XML do CNPq), seleção por tema",
+  "revista": {
+    "nome": "Revista científica de cibercrime e cibersegurança",
+    "status": "em preparação",
+    "texto": "Periódico acadêmico revisado por pares dedicado a cibercrime, investigação digital e cibersegurança, com chamadas em português, inglês e espanhol. Título definitivo, ISSN e primeira chamada serão anunciados aqui."
+  },
+  "artigos": [
+    {
+      "ano": 2026,
+      "tipo": "Artigo",
+      "autores": "VILANOVA, Y. S.; WENDT, E.",
+      "titulo": "O enquadramento jurídico do modelo de Ransomware-as-a-Service como organização criminosa digital no Brasil",
+      "veiculo": "Revista de Direito Constitucional & Econômico, v. 8, p. 47-73",
+      "temas": [
+        "ransomware",
+        "organização criminosa"
+      ],
+      "link": "https://ojs.unialfa.com.br/index.php/redec/article/view/1386",
+      "acesso": "texto"
+    },
+    {
+      "ano": 2026,
+      "tipo": "Artigo",
+      "autores": "WENDT, E.; GRASEL, C. H.",
+      "titulo": "Segurança digital e a resiliência cibernética nacional",
+      "veiculo": "Revista Jurídica da FA7, v. 22, p. 157-177",
+      "temas": [
+        "cibersegurança"
+      ]
+    },
+    {
+      "ano": 2026,
+      "tipo": "Anais",
+      "autores": "VAZ, S. F.; WENDT, E.",
+      "titulo": "Deepfakes e proteção jurídica da personalidade na era da inteligência artificial generativa: prova digital, responsabilidade e controle cibernético",
+      "veiculo": "IX Encontro Virtual do CONPEDI, p. 300-317",
+      "temas": [
+        "deepfake",
+        "prova digital"
+      ],
+      "link": "https://web-api.conpedi.org.br/publicacoes/4lbcgdye/z1qnce78/ehX46MU6L9UJ85E4.pdf",
+      "acesso": "texto"
+    },
+    {
+      "ano": 2026,
+      "tipo": "Capítulo",
+      "autores": "LIMA, M.; VIANA FILHO, C. R. G.; WENDT, E.",
+      "titulo": "Desafios na criação de modelo federativo no compartilhamento de ameaças cibernéticas com base na E-Ciber",
+      "veiculo": "Proteção de dados e segurança da informação: diálogos entre Brasil e Portugal. Editora Império, p. 595-610",
+      "temas": [
+        "cibersegurança"
+      ],
+      "link": "https://sites.google.com/view/livroproteodedadoseseguranadai/prote%C3%A7%C3%A3o-de-dados-e-seguran%C3%A7a-da-informa%C3%A7%C3%A3o-di%C3%A1logos-entre-brasil-e-port",
+      "acesso": "obra"
+    },
+    {
+      "ano": 2026,
+      "tipo": "Opinião",
+      "autores": "WENDT, E.",
+      "titulo": "O cibersistema da fraude",
+      "veiculo": "Zero Hora, 24/07/2026",
+      "temas": [
+        "fraude eletrônica"
+      ],
+      "link": "https://gauchazh.clicrbs.com.br/opiniao/noticia/2026/07/o-cibersistema-da-fraude-cmrz74btb01tw01634qqo7bge.html",
+      "acesso": "texto"
+    },
+    {
+      "ano": 2025,
+      "tipo": "Capítulo",
+      "autores": "WENDT, E.; JORGE, H. V. N.",
+      "titulo": "Do reporte de violações aos direitos das crianças e de adolescentes",
+      "veiculo": "Comentários ao Estatuto Digital da Criança e do Adolescente (Lei 15.211/2025). JusPodivm, p. 217-228",
+      "temas": [
+        "crianças e adolescentes"
+      ],
+      "link": "https://www.editorajuspodivm.com.br/comentarios-ao-estatuto-digital-da-crianca-e-do-adolescente-lei-felca-1521125-2026-jorge",
+      "acesso": "obra"
+    },
+    {
+      "ano": 2025,
+      "tipo": "Capítulo",
+      "autores": "WENDT, E.; MARTINS, T. M. J.",
+      "titulo": "Hacking investigativo: perspectivas da legislação brasileira",
+      "veiculo": "Crimes Digitais. Mizuno, p. 34-57",
+      "temas": [
+        "investigação",
+        "prova digital"
+      ],
+      "link": "https://www.editoramizuno.com.br/collections/direito-lancamentos/products/livro-crimes-digitais",
+      "acesso": "obra"
+    },
+    {
+      "ano": 2025,
+      "tipo": "Capítulo",
+      "autores": "WENDT, E.; ZUMAS, V. F. S.",
+      "titulo": "Caiu na rede é peixe: sextortion baseado no anonimato dos criptoativos",
+      "veiculo": "Relatos sobre investigação de crimes cibernéticos. 3. ed. JusPodivm, p. 19-34",
+      "temas": [
+        "sextorsão",
+        "criptoativos"
+      ]
+    },
+    {
+      "ano": 2025,
+      "tipo": "Capítulo",
+      "autores": "WENDT, E.; JORGE, H. V. N.; FONSECA, R. M. T.",
+      "titulo": "Persecução penal e novas tecnologias: crimes virtuais e cibersegurança",
+      "veiculo": "Tratado de Direito Digital. 2. ed. JusPodivm, p. 335-345",
+      "temas": [
+        "persecução penal"
+      ],
+      "link": "https://www.editorajuspodivm.com.br/tratado-de-direito-digital-2025-2ed",
+      "acesso": "obra"
+    },
+    {
+      "ano": 2024,
+      "tipo": "Artigo",
+      "autores": "WENDT, E.",
+      "titulo": "Sísifo e a investigação criminal cibernética: por que não avançamos?",
+      "veiculo": "Revista do Sistema Único de Segurança Pública, v. 3, p. 51-86",
+      "temas": [
+        "investigação"
+      ],
+      "link": "https://revistasusp.mj.gov.br/susp/index.php/revistasusp/article/view/631",
+      "acesso": "texto"
+    },
+    {
+      "ano": 2024,
+      "tipo": "Capítulo",
+      "autores": "WENDT, E.",
+      "titulo": "O que expectar da estruturação normativo-penal sobre o Ransomware no Brasil?",
+      "veiculo": "Ransomware 360º: abordagens multidisciplinares da extorsão criptoviral. Mizuno, p. 279-287",
+      "temas": [
+        "ransomware"
+      ],
+      "link": "https://www.editoramizuno.com.br/products/livro-ransomware-360",
+      "acesso": "obra"
+    },
+    {
+      "ano": 2023,
+      "tipo": "Artigo",
+      "autores": "WENDT, E.; FONSECA, C. A. G.; SILVEIRA, I. F.",
+      "titulo": "Los delitos cibernéticos y su predicción utilizando algoritmos de aprendizaje de máquina y datos heterogéneos",
+      "veiculo": "IusTech Revista de Derecho y Tecnología, v. 1",
+      "temas": [
+        "inteligência artificial"
+      ],
+      "link": "https://ijeditores.com/pop.php?option=articulo&Hash=ef1eb66dcc780c46713b3b702567693b",
+      "acesso": "texto"
+    },
+    {
+      "ano": 2023,
+      "tipo": "Opinião",
+      "autores": "WENDT, E.; COSTA, A. S.; FONTES, E.; ZUMAS, V. F. S.",
+      "titulo": "Cripto estelionato: os impactos legais da Lei nº 14.478/2022",
+      "veiculo": "Consultor Jurídico, 24/01/2023",
+      "temas": [
+        "criptoativos",
+        "fraude eletrônica"
+      ],
+      "link": "https://www.conjur.com.br/2023-jan-24/academia-policia-cripto-estelionato-impactos-legais-lei-144782022",
+      "acesso": "texto"
+    },
+    {
+      "ano": 2022,
+      "tipo": "Opinião",
+      "autores": "WENDT, E.; COSTA, A. S.; CAMPELO, F. E. S.",
+      "titulo": "O conceito de redes sociais nos crimes cibernéticos",
+      "veiculo": "Consultor Jurídico, 27/09/2022",
+      "temas": [
+        "redes sociais"
+      ],
+      "link": "https://www.conjur.com.br/2022-set-27/academia-policia-terminologia-conceito-redes-sociais-crimes-ciberneticos",
+      "acesso": "texto"
+    },
+    {
+      "ano": 2022,
+      "tipo": "Capítulo",
+      "autores": "WENDT, E.; JORGE, H. V. N.",
+      "titulo": "A sistematização da perícia computacional, sua importância e desafios na investigação de delitos informáticos",
+      "veiculo": "Diálogos Temáticos, v. 1. TJRS, p. 121-136",
+      "temas": [
+        "perícia",
+        "prova digital"
+      ]
+    },
+    {
+      "ano": 2019,
+      "tipo": "Capítulo",
+      "autores": "WENDT, E.; BARRETO, A. G.",
+      "titulo": "CGNAT, porta lógica de origem e investigação de crimes cibernéticos: embaraços na atribuição da autoria delitiva",
+      "veiculo": "Direito & TI: Cibercrimes. Livraria do Advogado, p. 113-121",
+      "temas": [
+        "prova digital",
+        "autoria"
+      ]
+    },
+    {
+      "ano": 2015,
+      "tipo": "Artigo",
+      "autores": "WENDT, E.",
+      "titulo": "El Internet, la Cultura del Miedo y la criminalidad cibernética: aspectos de producción y interpretación del Derecho Penal contemporáneo",
+      "veiculo": "Revista de Derecho y Cambio Social, v. 1, p. 1-21",
+      "temas": [
+        "direito penal"
+      ],
+      "link": "https://www.derechoycambiosocial.com/revista042/EL_INTERNET_LA_CULTURA_DEL_MIEDO_Y_LA_CRIMINALIDAD_CIBERNETICA.pdf",
+      "acesso": "texto"
+    },
+    {
+      "ano": 2011,
+      "tipo": "Artigo",
+      "autores": "WENDT, E.",
+      "titulo": "Ciberguerra, inteligência cibernética e segurança virtual: alguns aspectos",
+      "veiculo": "Revista Brasileira de Inteligência, v. 6, p. 15-26",
+      "temas": [
+        "cibersegurança",
+        "inteligência"
+      ],
+      "link": "https://www.gov.br/abin/pt-br/centrais-de-conteudo/publicacoes/revista-brasileira-de-inteligencia/RBI6.pdf",
+      "acesso": "texto"
+    }
+  ],
+  "livros": [
+    {
+      "ano": 2026,
+      "titulo": "Malware 360º: evolução, técnicas e investigação de programas maliciosos",
+      "autores": "WENDT, E.; GUEIROS, G. (org.)",
+      "editora": "Mizuno",
+      "isbn": "9788577899258"
+    },
+    {
+      "ano": 2024,
+      "titulo": "Investigação criminal cibernética no Brasil: legislação, estrutura e desafios",
+      "autores": "WENDT, E.",
+      "editora": "Mizuno",
+      "isbn": "9786555268492"
+    },
+    {
+      "ano": 2024,
+      "titulo": "Inteligência e investigação em fontes abertas. 4. ed.",
+      "autores": "WENDT, E.; BARRETO, A. G.",
+      "editora": "Brasport",
+      "isbn": "9786560960145"
+    },
+    {
+      "ano": 2021,
+      "titulo": "Crimes cibernéticos: ameaças e procedimentos de investigação. 3. ed.",
+      "autores": "WENDT, E.; JORGE, H. V. N.",
+      "editora": "Brasport",
+      "isbn": "9786588431382"
+    },
+    {
+      "ano": 2019,
+      "titulo": "Direito & TI: Cibercrimes",
+      "autores": "WENDT, E. (org.)",
+      "editora": "Livraria do Advogado",
+      "isbn": "9788595900721"
+    }
+  ]
+}

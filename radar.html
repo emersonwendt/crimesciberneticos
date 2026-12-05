@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Radar de notícias · Crimes Cibernéticos</title>
+<meta name="description" content="Notícias e notas oficiais sobre ações policiais e judiciais contra crimes cibernéticos no Brasil, atualizadas diariamente.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;1,8..60,500&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icones/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="assets/icones/icone-180.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#0d1626">
+<!-- seo -->
+<link rel="canonical" href="https://crimesciberneticos.com.br/radar">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:site_name" content="Crimes Cibernéticos">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://crimesciberneticos.com.br/radar">
+<meta property="og:title" content="Radar de notícias · Crimes Cibernéticos">
+<meta property="og:description" content="Notícias e notas oficiais sobre ações policiais e judiciais contra crimes cibernéticos no Brasil, atualizadas diariamente.">
+<meta property="og:image" content="https://crimesciberneticos.com.br/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Crimes Cibernéticos: prevenção, radar de notícias e jurisprudência sobre crimes cibernéticos no Brasil">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Radar de notícias · Crimes Cibernéticos">
+<meta name="twitter:description" content="Notícias e notas oficiais sobre ações policiais e judiciais contra crimes cibernéticos no Brasil, atualizadas diariamente.">
+<meta name="twitter:image" content="https://crimesciberneticos.com.br/assets/og.png">
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<!-- /seo -->
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header id="topo"></header>
+<section class="hero sm">
+  <div class="wrap">
+    <div class="kicker">Radar de notícias</div>
+    <h1>Ações contra crimes cibernéticos no Brasil</h1>
+    <p class="lead">Prisões, operações, mandados, denúncias e bloqueios noticiados por veículos e órgãos públicos, coletados todos os dias pelo <b>Radar Ciber Brasil</b>. Cada registro descreve o que foi publicado e não implica juízo sobre a culpa de ninguém.</p>
+    <div class="acts"><a class="btn ghost" id="painel" target="_blank" rel="noopener">Painel completo com mapa e gráficos ↗</a></div>
+  </div>
+</section>
+<main id="conteudo">
+<section class="sec">
+  <div class="wrap">
+    <div class="filters">
+      <input class="q" id="f-q" type="search" placeholder="Buscar: operação, órgão, cidade, termo…" aria-label="Busca">
+      <select id="f-mod" aria-label="Modalidade"><option value="">Todas as modalidades</option></select>
+      <select id="f-uf" aria-label="UF"><option value="">Todas as UFs</option></select>
+      <select id="f-per" aria-label="Período"><option value="30">Últimos 30 dias</option><option value="90">Últimos 90 dias</option><option value="365">Últimos 12 meses</option><option value="">Toda a base</option></select>
+    </div>
+    <div class="sec-head" style="margin:6px 0 12px"><div><div class="kicker">Mapa de calor</div><h2>Onde as ações foram noticiadas</h2><p>O mapa segue os filtros acima (período, modalidade e busca). Escolha um estado para filtrar a lista.</p></div></div>
+    <div id="mapa"></div>
+    <div class="count" id="count"></div>
+    <ul class="news" id="lista"><li class="load">Carregando o radar…</li></ul>
+    <div style="text-align:center;margin-top:16px"><button class="btn line" id="mais" hidden>Mostrar mais</button></div>
+    <p class="muted" style="font-size:13.5px;margin-top:24px">Dados: Radar Ciber Brasil (ecossistema OsintHunters Brasil), pesquisa em fontes abertas, sem caráter oficial. Encontrou um erro? Escreva para o projeto informando o código do caso.</p>
+  </div>
+</section>
+</main>
+<footer id="rodape"></footer>
+<script src="assets/site.js"></script>
+<script src="assets/mapa.js"></script>
+<script>
+(async function () {
+  var C = window.CC, $ = function (i) { return document.getElementById(i); };
+  $("painel").href = C.RADAR_PAINEL;
+  var TIPOS = { prisao: "Prisão", operacao: "Operação", mandados: "Mandados", denuncia: "Denúncia", bloqueio: "Bloqueio", derrubada: "Derrubada", outro: "Outro" };
+  var UFS = "AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO".split(" ");
+  C.MODS.forEach(function (m) { var o = document.createElement("option"); o.value = o.textContent = m; $("f-mod").appendChild(o); });
+  UFS.forEach(function (u) { var o = document.createElement("option"); o.value = o.textContent = u; $("f-uf").appendChild(o); });
+  var p = new URLSearchParams(location.search);
+  if (p.get("mod")) { $("f-mod").value = p.get("mod"); $("f-per").value = "365"; }
+  if (p.get("uf")) $("f-uf").value = p.get("uf");
+  if (p.get("per") != null && $("f-per").querySelector('option[value="' + p.get("per") + '"]')) $("f-per").value = p.get("per");
+  if (p.get("q")) $("f-q").value = p.get("q");
+  var todos = [], filtrados = [], n = 30;
+  var mapa = C.mapaCalor($("mapa"), {
+    aoEscolher: function (uf) { $("f-uf").value = uf || ""; filtrar(true); if (uf) $("count").scrollIntoView({ behavior: "smooth", block: "start" }); }
+  });
+  function item(c) {
+    var tags = c.mods.map(function (m) { return '<span class="tag radar">' + C.esc(m) + "</span>"; }).join("");
+    if (c.operacao) tags += '<span class="tag">Op. ' + C.esc(c.operacao) + "</span>";
+    var nums = [];
+    if (c.presos != null) nums.push(C.fmtN(c.presos) + " presos");
+    if (c.prejuizo != null) nums.push(C.fmtRS(c.prejuizo) + " de prejuízo");
+    if (c.bloqueio != null) nums.push(C.fmtRS(c.bloqueio) + " bloqueados");
+    return '<li><div class="meta"><span>' + C.fmtD(c.data) + "</span><span>" + C.esc((c.mun ? c.mun + " / " : "") + c.uf) + "</span><span>" + C.esc(TIPOS[c.tipo] || c.tipo || "") + "</span>" + (c.orgao ? "<span>" + C.esc(c.orgao) + "</span>" : "") + "<span>" + C.esc(c.id) + "</span></div>" +
+      '<div class="t">' + C.esc(c.titulo) + '</div><p class="r">' + C.esc(c.resumo) + "</p>" + (nums.length ? '<p class="r" style="margin-top:4px"><b>' + nums.join(" · ") + "</b></p>" : "") +
+      '<div class="tags">' + tags + '</div><div class="src"><a href="' + C.esc(c.link) + '" target="_blank" rel="noopener noreferrer">' + C.esc(c.fonte || "Fonte") + " ↗</a>" + (c.link2 ? ' · <a href="' + C.esc(c.link2) + '" target="_blank" rel="noopener noreferrer">2ª fonte ↗</a>' : "") + "</div></li>";
+  }
+  function render() {
+    $("lista").innerHTML = filtrados.slice(0, n).map(item).join("") || '<li class="empty">Nenhuma notícia neste recorte. Amplie o período ou limpe os filtros.</li>';
+    $("count").textContent = C.fmtN(filtrados.length) + " notícias no recorte" + (filtrados.length > n ? " · mostrando " + n : "");
+    $("mais").hidden = filtrados.length <= n;
+  }
+  function filtrar(doMapa) {
+    var q = C.norm($("f-q").value.trim()), mod = $("f-mod").value, uf = $("f-uf").value, per = $("f-per").value, d = per ? C.diasAtras(+per) : "";
+    var semUF = todos.filter(function (c) {
+      if (d && c.data < d) return false;
+      if (mod && c.mods.indexOf(mod) < 0) return false;
+      if (q && C.norm([c.titulo, c.resumo, c.mun, c.uf, c.orgao, c.operacao, c.fonte, c.mods.join(" ")].join(" ")).indexOf(q) < 0) return false;
+      return true;
+    });
+    filtrados = uf ? semUF.filter(function (c) { return c.uf === uf; }) : semUF;
+    if (doMapa !== true) { mapa.atualizar(semUF); mapa.marcar(uf); }
+    n = 30; render();
+    var s = new URLSearchParams(); if (mod) s.set("mod", mod); if (uf) s.set("uf", uf); if ($("f-q").value.trim()) s.set("q", $("f-q").value.trim()); if (per !== "30") s.set("per", per);
+    history.replaceState(null, "", location.pathname + (s.toString() ? "?" + s : ""));
+  }
+  ["f-mod", "f-uf", "f-per"].forEach(function (i) { $(i).addEventListener("change", function () { filtrar(); }); });
+  var t; $("f-q").addEventListener("input", function () { clearTimeout(t); t = setTimeout(filtrar, 180); });
+  $("mais").addEventListener("click", function () { n += 30; render(); });
+  try { todos = await C.casos(); filtrar(); }
+  catch (e) { console.error(e); $("lista").innerHTML = '<li class="empty">Não foi possível carregar o radar agora. Tente novamente em instantes.</li>'; }
+})();
+</script>
+</body>
+</html>

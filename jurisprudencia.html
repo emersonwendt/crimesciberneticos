@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jurisprudência · Crimes Cibernéticos</title>
+<meta name="description" content="Ementas de STF, STJ e tribunais sobre crimes cibernéticos: competência, fraude eletrônica, invasão de dispositivo, prova digital, exploração sexual infantil online e violência digital.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;1,8..60,500&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icones/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="assets/icones/icone-180.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#0d1626">
+<!-- seo -->
+<link rel="canonical" href="https://crimesciberneticos.com.br/jurisprudencia">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:site_name" content="Crimes Cibernéticos">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://crimesciberneticos.com.br/jurisprudencia">
+<meta property="og:title" content="Jurisprudência · Crimes Cibernéticos">
+<meta property="og:description" content="Ementas de STF, STJ e tribunais sobre crimes cibernéticos: competência, fraude eletrônica, invasão de dispositivo, prova digital, exploração sexual infantil online e violência digital.">
+<meta property="og:image" content="https://crimesciberneticos.com.br/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Crimes Cibernéticos: prevenção, radar de notícias e jurisprudência sobre crimes cibernéticos no Brasil">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Jurisprudência · Crimes Cibernéticos">
+<meta name="twitter:description" content="Ementas de STF, STJ e tribunais sobre crimes cibernéticos: competência, fraude eletrônica, invasão de dispositivo, prova digital, exploração sexual infantil online e violência digital.">
+<meta name="twitter:image" content="https://crimesciberneticos.com.br/assets/og.png">
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<!-- /seo -->
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header id="topo"></header>
+<section class="hero sm">
+  <div class="wrap">
+    <div class="kicker">Jurisprudência</div>
+    <h1>Ementas sobre crimes cibernéticos</h1>
+    <p class="lead" id="sub">Decisões de STF, STJ e tribunais estaduais e federais, classificadas por eixo e por palavras-chave. Confira sempre o inteiro teor no tribunal.</p>
+  </div>
+</section>
+<main id="conteudo">
+<section class="sec">
+  <div class="wrap">
+    <div class="stats" id="stats"></div>
+    <div class="chips" id="eixos" role="group" aria-label="Eixos"></div>
+    <div class="filters">
+      <input class="q" id="f-q" type="search" placeholder="Buscar: termo, número do processo, artigo de lei, relator…" aria-label="Busca">
+      <select id="f-trib" aria-label="Tribunal"><option value="">Todos os tribunais</option></select>
+      <select id="f-tema" aria-label="Palavra-chave"><option value="">Todas as palavras-chave</option></select>
+      <select id="f-st" aria-label="Situação"><option value="">Todas as situações</option><option value="revisado">Revisado pela curadoria</option><option value="conferido_na_fonte">Conferido na fonte oficial</option><option value="ia_nao_revisado">Mapeado por IA, sem revisão</option></select>
+      <select id="f-ord" aria-label="Ordem"><option value="desc">Mais recentes</option><option value="asc">Mais antigas</option></select>
+    </div>
+    <div class="tags" id="sugestoes" style="margin:-4px 0 16px"></div>
+    <div class="count" id="count"></div>
+    <div id="lista"><p class="load">Carregando a base…</p></div>
+    <p class="muted" style="font-size:13.5px;margin-top:24px">Decisões judiciais não são protegidas por direito autoral (Lei 9.610/1998, art. 8º, IV). A tese em destaque é uma síntese editorial; prevalece sempre o texto oficial. Cada decisão traz um selo: <b>Revisado pela curadoria</b> (lida por Emerson Wendt ou Willian Wistuba), <b>Conferido na fonte oficial</b> (número, data e ementa checados no site do tribunal) ou <b>Mapeado por IA, sem revisão</b> (leitura e classificação automáticas, ainda sem conferência humana; confira no tribunal antes de citar). Para o vocabulário usado na classificação, veja <a href="data/palavras-chave.json">palavras-chave por eixo</a>.</p>
+  </div>
+</section>
+</main>
+<footer id="rodape"></footer>
+<script src="assets/site.js"></script>
+<script>
+(async function () {
+  var C = window.CC, $ = function (i) { return document.getElementById(i); };
+  var EM = [], VOC = { eixos: [] }, filtr = [], eixoSel = "";
+  try { VOC = await C.json("data/palavras-chave.json"); } catch (e) {}
+  try { EM = await C.jur(); } catch (e) { $("lista").innerHTML = '<p class="empty">A base de ementas está em carga. Volte em breve.</p>'; return; }
+  // Eixo da ementa → id do vocabulário (nomes podem variar levemente)
+  var ALIAS = { "responsabilidade civil": "provedores", "provedores e remocao": "provedores", "organizacoes e lavagem": "organizacoes" };
+  function eixoId(nome) {
+    var n = C.norm(nome);
+    if (ALIAS[n]) return ALIAS[n];
+    var e = VOC.eixos.find(function (x) { return C.norm(x.nome) === n; });
+    return e ? e.id : C.slug(nome);
+  }
+  EM.forEach(function (e) { e._eixo = eixoId(e.eixo || ""); e._busca = C.norm([e.tribunal, e.classe, e.numero, e.orgao, e.relator, e.eixo, (e.temas || []).join(" "), (e.dispositivos || []).join(" "), e.tese, e.ementa].join(" ")); });
+  var nomes = {}; VOC.eixos.forEach(function (x) { nomes[x.id] = x.nome; });
+  EM.forEach(function (e) { if (!nomes[e._eixo]) nomes[e._eixo] = e.eixo; });
+
+  // Estatísticas por tribunal
+  var porT = {}; EM.forEach(function (e) { porT[e.tribunal] = (porT[e.tribunal] || 0) + 1; });
+  var ordT = Object.keys(porT).sort(function (a, b) { return porT[b] - porT[a]; });
+  $("stats").innerHTML = '<div class="stat"><b>' + C.fmtN(EM.length) + "</b><span>ementas</span></div>" + ordT.map(function (t) { return '<div class="stat"><b>' + porT[t] + "</b><span>" + C.esc(t) + "</span></div>"; }).join("");
+  ordT.forEach(function (t) { var o = document.createElement("option"); o.value = o.textContent = t; $("f-trib").appendChild(o); });
+  var temas = {}; EM.forEach(function (e) { (e.temas || []).forEach(function (t) { temas[t] = (temas[t] || 0) + 1; }); });
+  Object.keys(temas).sort(function (a, b) { return a.localeCompare(b, "pt"); }).forEach(function (t) { var o = document.createElement("option"); o.value = t; o.textContent = t + " (" + temas[t] + ")"; $("f-tema").appendChild(o); });
+
+  // Eixos com contagem
+  var porE = {}; EM.forEach(function (e) { porE[e._eixo] = (porE[e._eixo] || 0) + 1; });
+  var ids = VOC.eixos.map(function (x) { return x.id; }).concat(Object.keys(porE).filter(function (k) { return !VOC.eixos.some(function (x) { return x.id === k; }); }));
+  $("eixos").innerHTML = '<button class="chip" data-e="" aria-pressed="true">Todos</button>' + ids.filter(function (k) { return porE[k]; }).map(function (k) { return '<button class="chip" data-e="' + k + '" aria-pressed="false">' + C.esc(nomes[k]) + " · " + porE[k] + "</button>"; }).join("");
+  $("eixos").addEventListener("click", function (ev) {
+    var b = ev.target.closest(".chip"); if (!b) return;
+    eixoSel = b.dataset.e;
+    $("eixos").querySelectorAll(".chip").forEach(function (c) { c.setAttribute("aria-pressed", String(c === b)); });
+    filtrar();
+  });
+  function sugestoes() {
+    var e = VOC.eixos.find(function (x) { return x.id === eixoSel; });
+    var termos = e ? e.palavras.slice(0, 10) : ["estelionato eletrônico", "invasão de dispositivo", "cadeia de custódia", "competência", "whatsapp", "pix", "quebra de sigilo telemático", "pornografia infantil", "stalking", "deepfake"];
+    $("sugestoes").innerHTML = '<span class="muted" style="font-size:13px;margin-right:4px">Sugestões:</span>' + termos.map(function (t) { return '<a href="#" class="tag juris" data-t="' + C.esc(t) + '">' + C.esc(t) + "</a>"; }).join("");
+  }
+  $("sugestoes").addEventListener("click", function (ev) { var a = ev.target.closest("[data-t]"); if (!a) return; ev.preventDefault(); $("f-q").value = a.dataset.t; filtrar(); });
+
+  function citacao(e) {
+    return "(" + [e.tribunal, e.orgao, (e.classe || "") + " " + (e.numero || ""), e.relator ? "Rel.: " + e.relator : "", e.data_julgamento ? "J. " + C.fmtD(e.data_julgamento) : ""].filter(Boolean).join(" - ") + ")";
+  }
+  function card(e, i) {
+    var txt = e.ementa || "";
+    return '<article class="ementa"><div class="cab"><span class="trib">' + C.esc(e.tribunal) + '</span><span class="proc">' + C.esc((e.classe || "") + " " + (e.numero || "")) + "</span>" +
+      (e.data_julgamento ? "<span>J. " + C.fmtD(e.data_julgamento) + "</span>" : "") + (e.orgao ? '<span class="muted">' + C.esc(e.orgao) + "</span>" : "") + (e.relator ? '<span class="muted">' + C.esc(e.relator) + "</span>" : "") + C.selo(e.status) + "</div>" +
+      (e.teses && e.teses.length ? '<div class="tese"><b>' + (e.teses.length > 1 ? "Teses" : "Tese") + "</b>" + e.teses.map(C.esc).join("<br>") + "</div>" : "") +
+      (e.resumo_ia ? '<div class="resumo-ia"><b>Resumo gerado por IA</b>' + C.esc(e.resumo_ia) + "</div>" : "") +
+      (txt ? '<div class="txt fechado" id="t' + i + '">' + C.esc(txt) + "</div>" : "") +
+      '<div class="cit">' + C.esc(citacao(e)) + "</div>" +
+      '<div class="tags"><span class="tag juris">' + C.esc(e.eixo || "") + "</span>" + (e.temas || []).map(function (t) { return '<a href="#" class="tag" data-t="' + C.esc(t) + '">' + C.esc(t) + "</a>"; }).join("") + (e.dispositivos || []).map(function (d) { return '<span class="tag">' + C.esc(d) + "</span>"; }).join("") + "</div>" +
+      '<div class="acts">' + (txt.length > 380 ? '<button class="btn line sm" data-ver="t' + i + '">Ver mais</button>' : "") + '<button class="btn line sm" data-copiar="' + i + '">Copiar</button>' + (e.url ? '<a class="btn line sm" href="' + C.esc(e.url) + '" target="_blank" rel="noopener noreferrer">Conferir no tribunal ↗</a>' : "") + "</div></article>";
+  }
+  function filtrar() {
+    var q = C.norm($("f-q").value.trim()), st = $("f-st").value, tr = $("f-trib").value, tm = $("f-tema").value, ord = $("f-ord").value;
+    var palavras = q.split(/\s+/).filter(Boolean);
+    filtr = EM.filter(function (e) {
+      if (eixoSel && e._eixo !== eixoSel) return false;
+      if (tr && e.tribunal !== tr) return false;
+      if (st && e.status !== st) return false;
+      if (tm && (e.temas || []).indexOf(tm) < 0) return false;
+      return palavras.every(function (w) { return e._busca.indexOf(w) >= 0; });
+    }).sort(function (a, b) { var x = a.data_julgamento || "", y = b.data_julgamento || ""; return ord === "asc" ? (x < y ? -1 : 1) : (x < y ? 1 : -1); });
+    $("count").textContent = filtr.length + " de " + EM.length + " ementas";
+    $("lista").innerHTML = filtr.map(card).join("") || '<p class="empty">Nenhuma ementa encontrada. Tente outra palavra-chave ou limpe os filtros.</p>';
+    sugestoes();
+    var s = new URLSearchParams(); if ($("f-q").value.trim()) s.set("q", $("f-q").value.trim()); if (eixoSel) s.set("eixo", eixoSel); if (tr) s.set("trib", tr); if (tm) s.set("tema", tm); if (st) s.set("sit", st);
+    history.replaceState(null, "", location.pathname + (s.toString() ? "?" + s : ""));
+  }
+  $("lista").addEventListener("click", function (ev) {
+    var v = ev.target.closest("[data-ver]"), c = ev.target.closest("[data-copiar]"), t = ev.target.closest("[data-t]");
+    if (v) { var el = $(v.dataset.ver), f = el.classList.toggle("fechado"); v.textContent = f ? "Ver mais" : "Ver menos"; }
+    if (c) { var e = filtr[+c.dataset.copiar]; navigator.clipboard.writeText((e.ementa || e.tese || "") + "\n" + citacao(e)).then(function () { c.textContent = "Copiado"; setTimeout(function () { c.textContent = "Copiar"; }, 1500); }); }
+    if (t) { ev.preventDefault(); $("f-tema").value = t.dataset.t; filtrar(); }
+  });
+  var p = new URLSearchParams(location.search);
+  if (p.get("q")) $("f-q").value = p.get("q");
+  if (p.get("trib")) $("f-trib").value = p.get("trib");
+  if (p.get("tema")) $("f-tema").value = p.get("tema");
+  if (p.get("sit")) $("f-st").value = p.get("sit");
+  if (p.get("eixo")) { eixoSel = p.get("eixo"); $("eixos").querySelectorAll(".chip").forEach(function (c) { c.setAttribute("aria-pressed", String(c.dataset.e === eixoSel)); }); }
+  ["f-trib", "f-tema", "f-st", "f-ord"].forEach(function (i) { $(i).addEventListener("change", filtrar); });
+  var tm; $("f-q").addEventListener("input", function () { clearTimeout(tm); tm = setTimeout(filtrar, 180); });
+  filtrar();
+})();
+</script>
+</body>
+</html>

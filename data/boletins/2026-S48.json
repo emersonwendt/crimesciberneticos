@@ -1,0 +1,136 @@
+{
+ "id": "2026-S48",
+ "numero": 1,
+ "periodo_inicio": "2026-11-23",
+ "periodo_fim": "2026-11-29",
+ "publicado_em": "2026-12-04",
+ "titulo": "Exploração sexual infantil online lidera a semana; PF bloqueia R$ 3,2 bilhões ligados a golpes digitais",
+ "linha_fina": "De 23 a 29 de novembro, o Radar registrou 46 ações policiais e judiciais contra crimes cibernéticos em 18 estados.",
+ "numeros": {
+  "casos": 46,
+  "semana_anterior": 45,
+  "presos": 38,
+  "ufs": 18,
+  "bloqueio_rs": 3216000000,
+  "modalidades": [
+   [
+    "Exploração sexual infantil online",
+    14
+   ],
+   [
+    "Invasão de sistemas / dispositivos",
+    8
+   ],
+   [
+    "Clonagem de WhatsApp / perfil falso",
+    8
+   ],
+   [
+    "Golpe do PIX / falsa central",
+    6
+   ],
+   [
+    "Lavagem com cripto",
+    5
+   ]
+  ],
+  "ufs_top": [
+   [
+    "SP",
+    15
+   ],
+   [
+    "RJ",
+    6
+   ],
+   [
+    "BA",
+    3
+   ]
+  ]
+ },
+ "editorial": "A semana manteve o ritmo da anterior (46 notícias, ante 45) e confirmou dois padrões do Radar em novembro: a exploração sexual infantil online como a modalidade com mais ações policiais e a força das operações financeiras, com bloqueios bilionários contra a lavagem de recursos de golpes e apostas ilegais. Os números refletem o que foi noticiado com ação de autoridade, não o total de crimes, e cada registro descreve o que foi publicado, sem juízo sobre a culpa de ninguém.",
+ "destaques": [
+  {
+   "codigo": "C1764",
+   "data": "2026-11-24",
+   "uf": "SP",
+   "municipio": "São Paulo",
+   "orgao": "PF",
+   "titulo": "PF deflagra Operação Narco Oriente contra suposta lavagem de recursos de golpes digitais com empresas de fachada e criptoativos",
+   "resumo": "Segundo a Polícia Federal, a Operação Narco Oriente apura suposta organização criminosa transnacional que usaria empresas de fachada, instituições de pagamento e criptoativos para ocultar recursos que viriam principalmente de golpes digitais, como fraudes com apostas on-line e falsas ofertas de emprego no exterior. Há mandados em SP, PE, GO, RS e DF e bloqueio de bens com limite de até R$ 3,2 bilhões.",
+   "fonte": "Polícia Federal",
+   "url": "https://www.gov.br/pf/pt-br/assuntos/noticias/2026/11/pf-deflagra-tres-operacoes-contra-esquemas-de-lavagem-de-dinheiro-e-movimentacao-de-criptoativos",
+   "nota": "Um único caso responde por quase todo o valor bloqueado na semana."
+  },
+  {
+   "codigo": "C1786",
+   "data": "2026-11-25",
+   "uf": "SP",
+   "municipio": "",
+   "orgao": "PCRS",
+   "titulo": "Polícia Civil do RS deflagra Operação Prima Lex em SP contra suspeitos do golpe do falso advogado",
+   "resumo": "Segundo a Polícia Civil, o Núcleo de Repressão a Crimes Cibernéticos de Pelotas cumpriu mandados de prisão e de busca e apreensão em São Paulo contra suspeitos do golpe do falso advogado; duas pessoas foram presas. A investigação começou após uma vítima de Pelotas perder mais de R$ 100 mil.",
+   "fonte": "A Hora do Sul",
+   "url": "https://ahoradosul.com.br/conteudos/2026/11/25/policia-civil-de-pelotas-deflagra-operacao-contra-golpe-do-falso-advogado-em-sao-paulo/",
+   "nota": "O golpe do falso advogado segue entre os mais citados; veja o guia de prevenção."
+  },
+  {
+   "codigo": "C1791",
+   "data": "2026-11-26",
+   "uf": "PR",
+   "municipio": "Ponta Grossa",
+   "orgao": "PF",
+   "titulo": "PF deflagra operações Anjos da Rede XIII a XXIV nos Campos Gerais contra exploração sexual infantil online",
+   "resumo": "Segundo a PF, foram cumpridos 12 mandados de busca e apreensão em Ponta Grossa e outras seis cidades dos Campos Gerais (PR) contra a suposta disseminação de material de abuso sexual infantojuvenil na internet. Quatro investigados foram presos em flagrante.",
+   "fonte": "Polícia Federal",
+   "url": "https://www.gov.br/pf/pt-br/assuntos/noticias/2026/11/pf-deflagra-operacao-contra-abuso-sexual-infantojuvenil-no-parana",
+   "nota": "A exploração sexual infantil online liderou a semana, com 14 notícias de ação policial."
+  },
+  {
+   "codigo": "C1771",
+   "data": "2026-11-24",
+   "uf": "DF",
+   "municipio": "Brasília",
+   "orgao": "PCDF",
+   "titulo": "PCDF deflagra Operação Last Bet contra suspeitos de promover bets ilegais nas redes sociais",
+   "resumo": "Segundo a Polícia Civil do DF, foram cumpridos mandados de prisão temporária e de busca na Estrutural contra investigados por suspeita de divulgar plataformas de apostas não autorizadas nas redes sociais e de lavagem de dinheiro, com bloqueio judicial de valores e bens.",
+   "fonte": "g1",
+   "url": "https://g1.globo.com/df/distrito-federal/noticia/2026/11/24/suspeitos-de-operar-bets-ilegais-sao-alvos-da-policia-civil-do-df.ghtml",
+   "nota": ""
+  },
+  {
+   "codigo": "C1806",
+   "data": "2026-11-27",
+   "uf": "GO",
+   "municipio": "Goiânia",
+   "orgao": "PCGO",
+   "titulo": "Polícia Civil de GO deflagra Operação Fake Dumbell contra suposta loja virtual falsa de equipamentos de academia",
+   "resumo": "Segundo a Polícia Civil de Goiás, dois investigados foram presos temporariamente em Goiânia por suspeita de integrar grupo que anunciaria em rede social equipamentos de musculação de uma loja virtual fictícia, com vítimas em quatro estados; a Justiça autorizou bloqueio de bens e quebra de sigilos.",
+   "fonte": "Jornal Opção",
+   "url": "https://www.jornalopcao.com.br/ultimas-noticias/policia-investiga-golpe-com-falsa-loja-de-equipamentos-de-academia-e-prende-dois-suspeitos-em-goias-900609/",
+   "nota": ""
+  }
+ ],
+ "golpe": {
+  "guia": "falso-advogado",
+  "titulo": "Golpe do falso advogado",
+  "texto": "Golpistas usam dados públicos de processos e a foto de advogados reais para cobrar \"taxas\" para liberar valores de uma ação. Valores judiciais são liberados por alvará ou transferência judicial, nunca por Pix a terceiros. Na dúvida, confirme por um canal que você já conhecia."
+ },
+ "jurisprudencia": [
+  {
+   "id": "stj-cc-180832",
+   "porque": "Define onde corre a ação no estelionato por transferência ou Pix, tema recorrente nos golpes da semana."
+  },
+  {
+   "id": "stj-resp-1971049-tema-1168",
+   "porque": "Armazenar e compartilhar material de abuso sexual infantil são crimes autônomos, ponto central nas operações da semana."
+  }
+ ],
+ "indicacao": {
+  "tipo": "curso",
+  "slug": "curso-avancado-de-investigacao-de-fraudes-eletronicas-cyberfraud",
+  "nome": "Curso Avançado de Investigação de Fraudes Eletrônicas (#Cyberfraud)",
+  "texto": "Para quem investiga ou previne fraudes eletrônicas."
+ }
+}

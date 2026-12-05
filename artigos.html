@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Artigos · Crimes Cibernéticos</title>
+<meta name="description" content="Artigos, capítulos e livros sobre crimes cibernéticos, investigação digital e cibersegurança, e a futura revista científica da área.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;1,8..60,500&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icones/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="assets/icones/icone-180.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#0d1626">
+<!-- seo -->
+<link rel="canonical" href="https://crimesciberneticos.com.br/artigos">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:site_name" content="Crimes Cibernéticos">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://crimesciberneticos.com.br/artigos">
+<meta property="og:title" content="Artigos · Crimes Cibernéticos">
+<meta property="og:description" content="Artigos, capítulos e livros sobre crimes cibernéticos, investigação digital e cibersegurança, e a futura revista científica da área.">
+<meta property="og:image" content="https://crimesciberneticos.com.br/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Crimes Cibernéticos: prevenção, radar de notícias e jurisprudência sobre crimes cibernéticos no Brasil">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Artigos · Crimes Cibernéticos">
+<meta name="twitter:description" content="Artigos, capítulos e livros sobre crimes cibernéticos, investigação digital e cibersegurança, e a futura revista científica da área.">
+<meta name="twitter:image" content="https://crimesciberneticos.com.br/assets/og.png">
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<!-- /seo -->
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header id="topo"></header>
+<section class="hero sm">
+  <div class="wrap">
+    <div class="kicker">Artigos e pesquisa</div>
+    <h1>Produção científica sobre cibercrime</h1>
+    <p class="lead">Artigos, capítulos, livros e textos de opinião sobre investigação criminal cibernética, prova digital, fraudes e cibersegurança.</p>
+  </div>
+</section>
+<main id="conteudo">
+<section class="sec">
+  <div class="wrap">
+    <div class="card revista" id="revista" style="margin-bottom:28px"></div>
+    <div class="grid" style="grid-template-columns:2fr 1fr;align-items:start" id="cols">
+      <div>
+        <div class="chips" id="tipos"></div>
+        <div class="card" id="lista"></div>
+      </div>
+      <div>
+        <h3><a href="livros.html" style="color:inherit">Livros</a> <a href="livros.html" style="font:600 13px var(--f-sans);margin-left:6px">ver todos</a></h3>
+        <div class="card" id="livros"></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer id="rodape"></footer>
+<style>@media (max-width:860px){#cols{grid-template-columns:1fr!important}}
+.ref .tit a:hover{color:var(--accent,#d9482b)}
+.ref .ler{font:600 13px var(--f-sans);margin-left:auto;white-space:nowrap;align-self:center}
+.ref .tags{display:flex;flex-wrap:wrap;gap:6px;align-items:center}</style>
+<script src="assets/site.js"></script>
+<script>
+(async function () {
+  var C = window.CC, $ = function (i) { return document.getElementById(i); };
+  var A = await C.json("data/artigos.json"), sel = "";
+  $("revista").innerHTML = '<div class="kicker">' + C.esc(A.revista.status) + "</div><h2>" + C.esc(A.revista.nome) + "</h2><p>" + C.esc(A.revista.texto) + "</p>";
+  var tipos = []; A.artigos.forEach(function (a) { if (tipos.indexOf(a.tipo) < 0) tipos.push(a.tipo); });
+  $("tipos").innerHTML = '<button class="chip" data-t="" aria-pressed="true">Todos</button>' + tipos.map(function (t) { return '<button class="chip" data-t="' + C.esc(t) + '" aria-pressed="false">' + C.esc(t) + "</button>"; }).join("") + '<a class="chip" href="livros.html" style="text-decoration:none">Livros</a>';
+  $("tipos").addEventListener("click", function (ev) { var b = ev.target.closest(".chip"); if (!b) return; sel = b.dataset.t; $("tipos").querySelectorAll(".chip").forEach(function (c) { c.setAttribute("aria-pressed", String(c === b)); }); render(); });
+  function render() {
+    $("lista").innerHTML = A.artigos.filter(function (a) { return !sel || a.tipo === sel; }).map(function (a) {
+      var lk = a.link ? ' href="' + C.esc(a.link) + '" target="_blank" rel="noopener"' : "";
+      var tit = a.link ? '<a' + lk + ' style="color:inherit">' + C.esc(a.titulo) + "</a>" : C.esc(a.titulo);
+      var ir = a.link ? '<a class="ler"' + lk + ">" + (a.acesso === "obra" ? "Ver a obra na editora ↗" : "Ler o texto ↗") + "</a>" : "";
+      return '<div class="ref"><span class="ano">' + a.ano + " · " + C.esc(a.tipo) + '</span><div class="tit">' + tit + '</div><div class="det">' + C.esc(a.autores.replace(/\.$/, "")) + ". " + C.esc(a.veiculo) + '.</div><div class="tags">' + a.temas.map(function (t) { return '<span class="tag">' + C.esc(t) + "</span>"; }).join("") + ir + "</div></div>";
+    }).join("");
+  }
+  render();
+  $("livros").innerHTML = A.livros.map(function (l) { return '<div class="ref"><span class="ano">' + l.ano + '</span><div class="tit" style="font-size:16px">' + C.esc(l.titulo) + '</div><div class="det">' + C.esc(l.autores) + ". " + C.esc(l.editora) + ". ISBN " + C.esc(l.isbn) + "</div></div>"; }).join("");
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+# Fora do repositório público (decisão de 05/12/2026)
+.vercel
+ferramentas/
+skill/
+boletim-textos/
+ROADMAP crimesciberneticos.md
+data/casos-snapshot.json
+__pycache__/

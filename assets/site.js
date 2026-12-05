@@ -1,0 +1,161 @@
+/* crimesciberneticos.com.br · cabeçalho, rodapé, tema e utilitários comuns */
+(function () {
+  "use strict";
+  var SB_URL = "https://zagymopbovaerywcgosw.supabase.co/rest/v1/";
+  var SB_KEY = "sb_publishable_cTmiDr95nbJAxyOpJZqJRQ_xUx0m6gK"; // chave publishable (leitura pública via RLS)
+  // Base de jurisprudência: projeto próprio (LattesIA · crimesciberneticos), só a view pública jur_publico
+  var JUR = { url: "https://ylmxtozwjeloizhjzhyh.supabase.co/rest/v1/", key: "sb_publishable_ZlAjuZfo3r1fZpbOO-6dww_5cz5YPBN" };
+  var RADAR_PAINEL = "https://radarciber.osinthunters.com.br";
+
+  var MODS = ["Golpe do PIX / falsa central", "Phishing / site falso", "Clonagem de WhatsApp / perfil falso", "Fraude bancária / conta laranja", "Golpe de investimento / cripto", "Marketplace / loja falsa", "Golpe do falso emprego / falso empréstimo", "Ransomware / extorsão digital", "Invasão de sistemas / dispositivos", "Vazamento / venda de dados", "SIM swap / sequestro de conta", "Deepfake / IA", "Sextorsão", "Exploração sexual infantil online", "Apostas ilegais / bets", "Lavagem com cripto", "Ameaça ou plano de ataque a escola", "Outros cibercrimes"];
+
+  function slug(s) {
+    return String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  }
+  function esc(v) {
+    return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; });
+  }
+  function norm(s) { return String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase(); }
+  function fmtN(n) { return new Intl.NumberFormat("pt-BR").format(n || 0); }
+  function fmtD(d) { if (!d) return ""; var p = String(d).slice(0, 10).split("-"); return p[2] + "/" + p[1] + "/" + p[0]; }
+  function fmtRS(e) {
+    if (e >= 1e9) return "R$ " + (e / 1e9).toLocaleString("pt-BR", { maximumFractionDigits: 1 }) + " bi";
+    if (e >= 1e6) return "R$ " + (e / 1e6).toLocaleString("pt-BR", { maximumFractionDigits: 1 }) + " mi";
+    return "R$ " + fmtN(Math.round(e));
+  }
+  async function sb(path, base) {
+    base = base || { url: SB_URL, key: SB_KEY };
+    var r = await fetch(base.url + path, { headers: { apikey: base.key, Accept: "application/json" }, cache: "no-store" });
+    if (!r.ok) throw new Error("Supabase " + r.status);
+    return r.json();
+  }
+  async function sbAll(table, query, base) {
+    var out = [], step = 1000;
+    for (var off = 0; ; off += step) {
+      var page = await sb(table + "?" + query + "&limit=" + step + "&offset=" + off, base);
+      out = out.concat(page);
+      if (page.length < step) break;
+    }
+    return out;
+  }
+  // Casos do Radar Ciber, normalizados (cache de sessão por 10 min)
+  async function casos() {
+    var KEY = "cc-casos-v1";
+    try {
+      var c = JSON.parse(sessionStorage.getItem(KEY) || "null");
+      if (c && Date.now() - c.t < 6e5) return c.d;
+    } catch (e) {}
+    var rows;
+    try {
+      rows = await sbAll("radar_casos", "select=codigo,data_fato,uf,municipio,titulo,resumo,tipo,orgao,operacao,presos,fonte,fonte_url,fonte_url2,dados&categoria=eq.ciber&order=data_fato.desc");
+    } catch (err) {
+      // Sem acesso ao Supabase (ex.: prévia isolada): usa a cópia local, se houver
+      var snap = await json("data/casos-snapshot.json");
+      rows = snap.casos;
+      window.CC_SNAPSHOT = snap.gerado_em;
+      aviso("Prévia com cópia do Radar de " + fmtD(snap.gerado_em) + ". No site publicado, os dados são lidos ao vivo.");
+    }
+    var d = rows.map(function (e) {
+      var x = e.dados || {};
+      return { id: e.codigo, data: e.data_fato, uf: (e.uf || "").trim(), mun: e.municipio || "", titulo: e.titulo, resumo: e.resumo, tipo: e.tipo, orgao: e.orgao, operacao: e.operacao, presos: e.presos, fonte: e.fonte, link: e.fonte_url, link2: e.fonte_url2 || "", mods: x.modalidades || [], vetor: x.vetor || "outro", alvo: x.alvo || "", prejuizo: x.prejuizo_rs, bloqueio: x.bloqueio_rs };
+    });
+    try { sessionStorage.setItem(KEY, JSON.stringify({ t: Date.now(), d: d })); } catch (e) {}
+    return d;
+  }
+  // Jurisprudência: lê a view pública jur_publico (Supabase); se ainda não existir, usa data/ementas.json.
+  // Devolve sempre o formato antigo (tese = 1ª tese) com o campo status.
+  var JUR_STATUS = {
+    ia_nao_revisado: { rot: "Mapeado por IA, sem revisão", cls: "ia" },
+    conferido_na_fonte: { rot: "Conferido na fonte oficial", cls: "fonte" },
+    revisado: { rot: "Revisado pela curadoria", cls: "rev" }
+  };
+  // Banco e arquivo são somados (o banco prevalece; dedup por id ou CNJ), para que nada gravado
+  // em data/ementas.json antes de existir o .env.jur fique de fora.
+  async function jur() {
+    var banco = [], arq = [];
+    try {
+      banco = (await sbAll("jur_publico", "select=*&order=data_julgamento.desc.nullslast,id", JUR))
+        .map(function (r) { r.tese = (r.teses || [])[0] || null; r._fonte = "banco"; return r; });
+    } catch (err) {}
+    try {
+      arq = (await json("data/ementas.json"))
+        .map(function (e) { e.status = e.status || "conferido_na_fonte"; e.teses = e.teses || (e.tese ? [e.tese] : []); e._fonte = "arquivo"; return e; });
+    } catch (err) { if (!banco.length) throw err; }
+    var ids = {}, cnjs = {};
+    banco.forEach(function (r) { ids[r.id] = 1; if (r.numero_cnj) cnjs[r.numero_cnj] = 1; });
+    var cnj = function (n) { var d = String(n || "").replace(/\D/g, ""); return d.length === 20 ? d : null; };
+    var extra = arq.filter(function (e) { var c = cnj(e.numero); return !ids[e.id] && !(c && cnjs[c]); });
+    if (!extra.length) return banco.length ? banco : arq;
+    return banco.concat(extra).sort(function (x, y) {
+      return String(y.data_julgamento || "").localeCompare(String(x.data_julgamento || "")) || String(x.id).localeCompare(String(y.id));
+    });
+  }
+  function selo(st) {
+    var s = JUR_STATUS[st] || JUR_STATUS.ia_nao_revisado;
+    return '<span class="selo selo-' + s.cls + '" title="' + esc(s.rot) + '">' + esc(s.rot) + "</span>";
+  }
+  async function json(path) {
+    var r = await fetch(path, { cache: "no-store" });
+    if (!r.ok) throw new Error(path + " " + r.status);
+    return r.json();
+  }
+  function aviso(txt) {
+    if (document.getElementById("cc-aviso")) return;
+    var d = document.createElement("div");
+    d.id = "cc-aviso";
+    d.style.cssText = "background:#ffb39f;color:#0d1626;font:600 13px/1.4 Inter,system-ui,sans-serif;text-align:center;padding:7px 12px";
+    d.textContent = txt;
+    document.body.insertBefore(d, document.body.firstChild);
+  }
+  function diasAtras(n) { var d = new Date(); d.setDate(d.getDate() - n); return d.toISOString().slice(0, 10); }
+
+  var LOGO = '<svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><rect x="3" y="3" width="58" height="58" rx="14" fill="#16233a" stroke="#ff7a59" stroke-width="3"/><path d="M32 13 48 19v12c0 10-7 17-16 20-9-3-16-10-16-20V19z" fill="none" stroke="#f4f6fb" stroke-width="3.2" stroke-linejoin="round"/><path d="M25 31h14M25 37h9" stroke="#ff7a59" stroke-width="3.2" stroke-linecap="round"/><circle cx="41" cy="37" r="2.4" fill="#ff7a59"/></svg>';
+  var PAGES = [["index.html", "Início"], ["prevencao.html", "Prevenção"], ["radar.html", "Radar"], ["jurisprudencia.html", "Jurisprudência"], ["boletim.html", "Boletim"], ["artigos.html", "Artigos"], ["cursos.html", "Cursos"], ["livros.html", "Livros"], ["sobre.html", "Sobre"]];
+
+  function shell() {
+    var here = (location.pathname.split("/").pop() || "index.html").replace(/\.html$/, "") || "index";
+    var nav = PAGES.map(function (p) {
+      var cur = p[0].replace(".html", "") === here ? ' aria-current="page"' : "";
+      return '<a href="' + p[0] + '"' + cur + ">" + p[1] + "</a>";
+    }).join("");
+    var top = document.getElementById("topo");
+    if (top) {
+      top.className = "top";
+      top.innerHTML = '<div class="wrap"><a class="brand" href="index.html">' + LOGO + '<span>Crimes Cibernéticos<small>prevenção · radar · jurisprudência</small></span></a>' +
+        '<nav class="nav" id="nav" aria-label="Principal">' + nav + '</nav>' +
+        '<button class="icon-btn menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>' +
+        '<button class="icon-btn" id="temaBtn" aria-label="Alternar tema claro/escuro"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button></div>';
+      var menuBtn = document.getElementById("menuBtn"), navEl = document.getElementById("nav");
+      var fechaMenu = function () { navEl.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); };
+      menuBtn.addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        var o = navEl.classList.toggle("open");
+        this.setAttribute("aria-expanded", String(o));
+      });
+      document.addEventListener("click", function (ev) { if (navEl.classList.contains("open") && !navEl.contains(ev.target)) fechaMenu(); });
+      document.addEventListener("keydown", function (ev) { if (ev.key === "Escape" && navEl.classList.contains("open")) { fechaMenu(); menuBtn.focus(); } });
+      navEl.addEventListener("click", function (ev) { if (ev.target.closest("a")) fechaMenu(); });
+      document.getElementById("temaBtn").addEventListener("click", function () {
+        var cur = document.documentElement.getAttribute("data-theme");
+        var dark = cur ? cur === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+        var nv = dark ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", nv);
+        try { localStorage.setItem("cc-tema", nv); } catch (e) {}
+      });
+    }
+    var ft = document.getElementById("rodape");
+    if (ft) {
+      ft.className = "foot";
+      ft.innerHTML = '<div class="wrap"><div class="cols">' +
+        '<div><a class="brand" href="index.html" style="color:#fff">' + LOGO + '<span>Crimes Cibernéticos</span></a><p style="margin-top:12px;max-width:360px">Informação para a prevenção e jurisprudência sobre crimes cibernéticos e fraudes digitais no Brasil. Pesquisa em fontes abertas, sem caráter oficial.</p><p style="margin-top:8px;max-width:360px">Curadoria: <b style="color:#fff">Emerson Wendt</b> e <b style="color:#fff">Willian Wistuba</b> (<a href="' + RADAR_PAINEL + '" target="_blank" rel="noopener" style="display:inline;color:#ffb39f">Radar Ciber</a>).</p><a href="boletim.html#inscrever" style="color:#ffb39f;font-weight:600">Receba o boletim semanal</a></div>' +
+        '<div><h4>Conteúdo</h4><a href="prevencao.html">Prevenção</a><a href="radar.html">Radar de notícias</a><a href="jurisprudencia.html">Jurisprudência</a><a href="artigos.html">Artigos</a><a href="cursos.html">Cursos</a><a href="boletim.html">Boletim</a></div>' +
+        '<div><h4>Ecossistema</h4><a href="' + RADAR_PAINEL + '" target="_blank" rel="noopener">Painel Radar Ciber Brasil</a><a href="https://osinthunters.com.br" target="_blank" rel="noopener">OsintHunters Brasil</a><a href="https://wbeduca.com.br/pt?utm_source=crimesciberneticos&utm_medium=referral&utm_campaign=site-crimesciberneticos" target="_blank" rel="noopener">WB Educação</a><a href="https://guiadeevidencias.com.br" target="_blank" rel="noopener">Guia de Evidências Digitais</a><a href="https://www.amazon.com.br/s?me=A10A53QBFDEVO4&marketplaceID=A2Q3Y263D00KWC" target="_blank" rel="noopener">Livros</a></div>' +
+        '<div><h4>Projeto</h4><a href="prevencao.html#vitima">Fui vítima: o que fazer</a><a href="sobre.html">Sobre e método</a><a href="sobre.html#correcoes">Correções</a><a href="prevencao.html#denunciar">Onde denunciar</a></div>' +
+        '</div><div class="legal">Os registros descrevem o que foi publicado por veículos e órgãos públicos e não implicam juízo sobre a culpa de ninguém. As ementas reproduzem decisões judiciais, que não são protegidas por direito autoral (Lei 9.610/1998, art. 8º, IV); confira sempre no tribunal. Este site não presta consultoria jurídica individual.</div></div>';
+    }
+  }
+  try { var t = localStorage.getItem("cc-tema"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {}
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", shell); else shell();
+
+  window.CC = { sb: sb, sbAll: sbAll, casos: casos, jur: jur, selo: selo, JUR_STATUS: JUR_STATUS, json: json, esc: esc, norm: norm, slug: slug, fmtN: fmtN, fmtD: fmtD, fmtRS: fmtRS, diasAtras: diasAtras, MODS: MODS, RADAR_PAINEL: RADAR_PAINEL };
+})();

@@ -1,0 +1,20 @@
+{
+  "versao": "2026-12-04",
+  "fonte": "Vitrine do vendedor Polimata na Amazon.com.br (12 títulos em 04/12/2026)",
+  "loja": "https://www.amazon.com.br/s?me=A10A53QBFDEVO4&marketplaceID=A2Q3Y263D00KWC",
+  "livros": [
+    { "asin": "6597563522", "grupo": "ciber", "titulo": "Tratado de Investigação Digital, v. I: prova, técnica e ferramentas", "autores": "Emerson Wendt e Alesandro Gonçalves Barreto", "editora": "WB Editora", "capa": "https://m.media-amazon.com/images/I/61exjAC3HyL._AC_UY218_.jpg" },
+    { "asin": "6597563573", "grupo": "ciber", "titulo": "Tratado de Investigação Forense, v. I: da aquisição de evidências à reconstrução de eventos digitais", "autores": "Emerson Wendt, Alesandro Gonçalves Barreto e outros", "editora": "WB Editora", "capa": "https://m.media-amazon.com/images/I/71f6FZ+ooRL._AC_UY218_.jpg" },
+    { "asin": "659848507X", "grupo": "ciber", "titulo": "Inteligência Artificial na Investigação Criminal: da cena do crime ao relatório final", "autores": "Emerson Wendt, Rafael Faria Domingos e outros", "editora": "WB Editora", "capa": "https://m.media-amazon.com/images/I/61j6pkLUDwL._AC_UY218_.jpg" },
+    { "asin": "857789925X", "grupo": "ciber", "titulo": "Malware 360º: evolução, técnicas e investigação de programas maliciosos", "autores": "Guilherme Gueiros e Emerson Wendt (org.)", "editora": "Mizuno", "capa": "https://m.media-amazon.com/images/I/81e6fm9lpzL._AC_UY218_.jpg" },
+    { "asin": "8577898369", "grupo": "ciber", "titulo": "Cripto 360°", "autores": "Guilherme Gueiros e Emerson Wendt (org.)", "editora": "Mizuno", "capa": "https://m.media-amazon.com/images/I/81WyP1OWbHL._AC_UY218_.jpg" },
+    { "asin": "6597563549", "grupo": "osint", "titulo": "Tratado de OSINT, v. I: técnicas de inteligência e investigação", "autores": "Emerson Wendt", "editora": "WB Editora", "capa": "https://m.media-amazon.com/images/I/71PtIDX-lYL._AC_UY218_.jpg" },
+    { "asin": "6560960145", "grupo": "osint", "titulo": "Inteligência e Investigação Criminal em Fontes Abertas, 4ª edição", "autores": "Emerson Wendt e Alesandro Gonçalves Barreto", "editora": "Brasport", "capa": "https://m.media-amazon.com/images/I/61TLxA7osNL._AC_UY218_.jpg" },
+    { "asin": "6598485061", "grupo": "osint", "titulo": "OSINT by Browser: o poder das extensões", "autores": "Emerson Wendt e Sérgio Luís Oliveira dos Santos", "editora": "WB Editora", "capa": "https://m.media-amazon.com/images/I/51oyVmdBraL._AC_UY218_.jpg" },
+    { "asin": "6598485037", "grupo": "osint", "titulo": "Shell Script para OSINT: guia prático de inteligência de fontes abertas com Linux", "autores": "Emerson Wendt e Eduardo Amaral", "editora": "WB Editora", "capa": "https://m.media-amazon.com/images/I/51S9-ckcoVL._AC_UY218_.jpg" },
+    { "asin": "6598485096", "grupo": "outros", "titulo": "Planejamento Operacional Policial: da operação de inteligência à execução de grandes operações", "autores": "Romano Costa, Elizeu Santos e outros", "editora": "WB Editora", "capa": "https://m.media-amazon.com/images/I/61or1z7l87L._AC_UY218_.jpg" },
+    { "asin": "6588431678", "grupo": "outros", "titulo": "Direito Policial", "autores": "Emerson Wendt, Joaquim Leitão Júnior e outros", "editora": "", "capa": "https://m.media-amazon.com/images/I/71h8hSYdqgL._AC_UY218_.jpg" },
+    { "asin": "6598485029", "grupo": "outros", "titulo": "Sociedade das Vulnerabilidades: desafios de inclusão e proteção", "autores": "Emerson Wendt, Valquiria P. Cirolini Wendt e outros", "editora": "WB Editora", "capa": "https://m.media-amazon.com/images/I/61u2vhn6jwL._AC_UY218_.jpg" }
+  ],
+  "grupos": { "ciber": "Investigação digital e crimes cibernéticos", "osint": "Inteligência e fontes abertas", "outros": "Atividade policial e sociedade" }
+}

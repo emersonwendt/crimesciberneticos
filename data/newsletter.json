@@ -1,0 +1,8 @@
+{
+ "nome": "Boletim Crimes Cibernéticos",
+ "frequencia": "semanal, às segundas",
+ "email_form_url": "",
+ "linkedin_newsletter_url": "",
+ "whatsapp_canal_url": "",
+ "obs": "Preencher os três endereços quando o Brevo (formulário de inscrição), a Newsletter do LinkedIn e o Canal do WhatsApp forem criados. Vazio = o site mostra 'em breve'."
+}

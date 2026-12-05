@@ -1,0 +1,72 @@
+{
+  "versao": "2026-12-04",
+  "uso": "Vocabulário controlado da seção Jurisprudência: orienta a coleta (termos de busca nos portais dos tribunais), a classificação (campo 'temas' de cada ementa) e a busca no site. Cada eixo traz termos de busca, sinônimos e os dispositivos legais típicos.",
+  "eixos": [
+    {
+      "id": "competencia",
+      "nome": "Competência",
+      "descricao": "Qual juízo julga o crime praticado pela internet: Justiça Federal ou Estadual, lugar da consumação, domicílio da vítima.",
+      "palavras": ["competência", "crime pela internet", "justiça federal", "justiça estadual", "transnacionalidade", "domicílio da vítima", "lugar da consumação", "conflito de competência", "tratado internacional", "crime à distância", "conexão probatória"],
+      "sinonimos": ["foro competente", "juízo competente", "competência territorial"],
+      "dispositivos": ["art. 70, §4º, CPP (Lei 14.155/2021)", "art. 109, IV e V, CF", "Súmula 122 STJ", "Tema 393 STF"]
+    },
+    {
+      "id": "invasao",
+      "nome": "Invasão de dispositivo",
+      "descricao": "Acesso indevido a computadores, celulares, contas e sistemas; instalação de vulnerabilidades; interceptação ilícita.",
+      "palavras": ["invasão de dispositivo informático", "acesso indevido", "hacker", "senha", "conta invadida", "e-mail invadido", "instalação de vulnerabilidade", "malware", "vírus", "spyware", "stalkerware", "interceptação telemática ilegal", "Lei Carolina Dieckmann", "dados pessoais obtidos", "sistema informatizado"],
+      "sinonimos": ["intrusão", "acesso não autorizado", "violação de dispositivo"],
+      "dispositivos": ["art. 154-A CP", "art. 154-B CP", "Lei 12.737/2012", "art. 10 Lei 9.296/1996", "art. 313-A CP", "art. 313-B CP"]
+    },
+    {
+      "id": "fraude",
+      "nome": "Fraude eletrônica",
+      "descricao": "Estelionato e furto praticados com uso de meios eletrônicos: golpes por aplicativo, Pix, falsa central, phishing, perfil falso.",
+      "palavras": ["estelionato eletrônico", "fraude eletrônica", "furto mediante fraude", "golpe do pix", "pix", "falsa central de atendimento", "golpe do falso advogado", "golpe do whatsapp", "clonagem de whatsapp", "perfil falso", "phishing", "site falso", "boleto falso", "loja virtual falsa", "marketplace", "engenharia social", "conta laranja", "conta de passagem", "SIM swap", "falso funcionário", "golpe do amor", "golpe do falso emprego", "empréstimo falso", "idoso", "vulnerável"],
+      "sinonimos": ["golpe virtual", "golpe digital", "fraude bancária", "estelionato virtual"],
+      "dispositivos": ["art. 171, §2º-A, CP", "art. 171, §2º-B, CP", "art. 171, §4º, CP", "art. 171, §5º, CP (representação)", "art. 155, §4º-B, CP", "art. 155, §4º-C, CP", "Lei 14.155/2021"]
+    },
+    {
+      "id": "esi",
+      "nome": "Exploração sexual infantil online",
+      "descricao": "Produção, armazenamento, compartilhamento e aliciamento envolvendo crianças e adolescentes na internet.",
+      "palavras": ["pornografia infantil", "abuso sexual infantil", "material de abuso sexual infantil", "armazenamento", "compartilhamento", "P2P", "rede peer-to-peer", "aliciamento", "grooming", "estupro virtual", "estupro de vulnerável virtual", "ECA", "Estatuto Digital da Criança e do Adolescente", "consumação", "crime permanente", "concurso de crimes"],
+      "sinonimos": ["CSAM", "exploração sexual de crianças e adolescentes", "pedofilia online"],
+      "dispositivos": ["art. 240 ECA", "art. 241 ECA", "art. 241-A ECA", "art. 241-B ECA", "art. 241-C ECA", "art. 241-D ECA", "art. 217-A CP", "Lei 15.211/2025"]
+    },
+    {
+      "id": "prova",
+      "nome": "Prova digital",
+      "descricao": "Licitude, integridade e cadeia de custódia das provas digitais; acesso a celulares; quebra de sigilo telemático; dados de provedores.",
+      "palavras": ["prova digital", "cadeia de custódia", "integridade", "hash", "print", "captura de tela", "whatsapp web", "espelhamento", "celular apreendido", "acesso ao celular sem autorização judicial", "extração de dados", "perícia", "quebra de sigilo telemático", "dados telemáticos", "geolocalização", "pessoas indeterminadas", "dados cadastrais", "registros de conexão", "registros de acesso a aplicações", "endereço IP", "porta lógica", "provedor de aplicação", "requisição de dados", "infiltração virtual", "agente infiltrado", "nuvem", "e-mail"],
+      "sinonimos": ["evidência digital", "prova eletrônica", "prova informática"],
+      "dispositivos": ["arts. 158-A a 158-F CPP", "art. 157 CPP", "art. 5º, XII, CF", "arts. 10, 13, 15 e 22 Lei 12.965/2014", "Lei 9.296/1996", "art. 190-A ECA", "art. 10-A Lei 12.850/2013"]
+    },
+    {
+      "id": "organizacoes",
+      "nome": "Organizações e lavagem",
+      "descricao": "Grupos estruturados para fraudes digitais, ransomware, lavagem com criptoativos e apostas ilegais.",
+      "palavras": ["organização criminosa", "associação criminosa", "lavagem de dinheiro", "criptoativos", "bitcoin", "exchange", "ransomware", "extorsão digital", "apostas ilegais", "bets", "jogo de azar online", "pirâmide financeira", "esquema Ponzi", "central de golpes", "call center", "bloqueio de valores", "sequestro de bens"],
+      "sinonimos": ["crime organizado digital", "criptomoedas", "moedas virtuais"],
+      "dispositivos": ["Lei 12.850/2013", "art. 288 CP", "Lei 9.613/1998", "Lei 14.478/2022", "art. 171-A CP", "art. 158 CP", "art. 50 LCP", "Lei 1.521/1951, art. 2º, IX"]
+    },
+    {
+      "id": "violencia",
+      "nome": "Violência digital",
+      "descricao": "Crimes contra a pessoa pela internet: perseguição, ameaça, divulgação de intimidade, crimes contra a honra, deepfakes, ameaças a escolas.",
+      "palavras": ["perseguição", "stalking", "cyberstalking", "ameaça", "ameaça a escola", "ataque a escola", "divulgação de cena íntima", "pornografia de vingança", "nudes", "sextorsão", "extorsão", "deepfake", "inteligência artificial", "montagem", "crimes contra a honra", "calúnia", "difamação", "injúria", "injúria racial", "discurso de ódio", "violência psicológica", "violência doméstica", "medida protetiva", "cyberbullying", "intimidação sistemática"],
+      "sinonimos": ["violência online", "violência de gênero online", "assédio virtual"],
+      "dispositivos": ["art. 147 CP", "art. 147-A CP", "art. 147-B CP", "art. 218-C CP", "art. 216-B CP", "arts. 138 a 141, §3º, CP", "Lei 7.716/1989", "Lei 11.340/2006", "Lei 13.185/2015", "art. 146-A CP"]
+    },
+    {
+      "id": "provedores",
+      "nome": "Provedores e remoção",
+      "descricao": "Deveres de provedores ligados a conteúdo ilícito, guarda e fornecimento de registros, e responsabilidade por fraude digital.",
+      "palavras": ["marco civil da internet", "provedor de aplicação", "remoção de conteúdo", "ordem judicial", "notificação", "guarda de registros", "fornecimento de dados", "responsabilidade objetiva", "fortuito interno", "Súmula 479", "instituição financeira", "falha na segurança", "dever de segurança"],
+      "sinonimos": ["plataforma", "rede social", "big tech"],
+      "dispositivos": ["arts. 19 e 21 Lei 12.965/2014", "Temas 533 e 987 STF", "Súmula 479 STJ", "art. 14 CDC", "Lei 13.709/2018"]
+    }
+  ],
+  "tribunais_prioritarios": ["STF", "STJ", "TJSP", "TJRS", "TJPR", "TJSC", "TJMG", "TJRJ", "TJDFT", "TJMT", "TJBA", "TJGO", "TJPE", "TJCE", "TJES", "TJMS", "TRF1", "TRF3", "TRF4", "TRF5", "TRF6"],
+  "exclusoes": ["direito do consumidor sem fraude digital", "contratos bancários comuns", "telefonia sem fraude", "propriedade intelectual sem crime", "eleitoral sem crime digital"]
+}

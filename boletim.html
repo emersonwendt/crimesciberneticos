@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Boletim semanal · Crimes Cibernéticos</title>
+<meta name="description" content="Boletim semanal com as ações contra crimes cibernéticos no Brasil, o golpe da semana e decisões dos tribunais.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;1,8..60,500&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icones/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="assets/icones/icone-180.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#0d1626">
+<style>
+.ed-nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0}
+.ed-nums div{background:var(--surface-2);border-radius:var(--r-sm);padding:12px 14px}
+.ed-nums b{display:block;font:600 26px/1.1 var(--f-serif);font-variant-numeric:tabular-nums}
+.ed-nums span{font-size:13px;color:var(--muted)}
+@media (max-width:700px){.ed-nums{grid-template-columns:repeat(2,1fr)}}
+.ed h2{font-size:22px;margin-top:28px}
+.ed .nota{font-size:14px;color:var(--accent);font-weight:600;margin-top:4px}
+.insc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:800px){.insc{grid-template-columns:1fr}}
+.insc .canal b{display:flex;align-items:center;gap:8px}
+.breve{font:600 11px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);padding:4px 6px;border-radius:5px}
+</style>
+<!-- seo -->
+<link rel="canonical" href="https://crimesciberneticos.com.br/boletim">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:site_name" content="Crimes Cibernéticos">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://crimesciberneticos.com.br/boletim">
+<meta property="og:title" content="Boletim semanal · Crimes Cibernéticos">
+<meta property="og:description" content="Boletim semanal com as ações contra crimes cibernéticos no Brasil, o golpe da semana e decisões dos tribunais.">
+<meta property="og:image" content="https://crimesciberneticos.com.br/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Crimes Cibernéticos: prevenção, radar de notícias e jurisprudência sobre crimes cibernéticos no Brasil">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Boletim semanal · Crimes Cibernéticos">
+<meta name="twitter:description" content="Boletim semanal com as ações contra crimes cibernéticos no Brasil, o golpe da semana e decisões dos tribunais.">
+<meta name="twitter:image" content="https://crimesciberneticos.com.br/assets/og.png">
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<!-- /seo -->
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header id="topo"></header>
+<section class="hero sm">
+  <div class="wrap">
+    <div class="kicker">Boletim semanal</div>
+    <h1>O que aconteceu na semana, em cinco minutos</h1>
+    <p class="lead">Toda segunda-feira: as ações contra crimes cibernéticos registradas no Radar, o golpe da semana com dicas de prevenção e decisões dos tribunais sobre o tema.</p>
+    <div class="acts"><a class="btn pri" href="#inscrever">Quero receber</a></div>
+  </div>
+</section>
+<main id="conteudo">
+<section class="sec" id="inscrever">
+  <div class="wrap">
+    <div class="sec-head"><div><div class="kicker" style="color:var(--prev)">Inscrição</div><h2>Receba o boletim</h2><p>Escolha onde prefere ler. O e-mail é gratuito, com confirmação de inscrição e descadastro em um clique.</p></div></div>
+    <div class="insc" id="canais"></div>
+  </div>
+</section>
+<section class="sec">
+  <div class="wrap grid" style="grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);align-items:start" id="cols">
+    <article class="card ed" id="edicao"><p class="load">Carregando…</p></article>
+    <aside><h3>Edições</h3><div class="card" id="lista"></div></aside>
+  </div>
+</section>
+</main>
+<footer id="rodape"></footer>
+<style>@media (max-width:900px){#cols{grid-template-columns:1fr!important}}</style>
+<script src="assets/site.js"></script>
+<script>
+(async function () {
+  var C = window.CC, $ = function (i) { return document.getElementById(i); };
+  var cfg = {}, idx = [], EM = [], cursos = null;
+  try { cfg = await C.json("data/newsletter.json"); } catch (e) {}
+  function canal(nome, desc, url, rot) {
+    return url ? '<a class="canal" href="' + C.esc(url) + '" target="_blank" rel="noopener"><b>' + C.esc(nome) + ' ↗</b><span>' + C.esc(desc) + "</span></a>"
+      : '<div class="canal"><b>' + C.esc(nome) + ' <span class="breve">em breve</span></b><span>' + C.esc(desc) + "</span></div>";
+  }
+  $("canais").innerHTML = canal("E-mail", "A edição completa na sua caixa de entrada, toda segunda.", cfg.email_form_url) +
+    canal("LinkedIn", "Newsletter no LinkedIn, com aviso a cada edição.", cfg.linkedin_newsletter_url) +
+    canal("WhatsApp", "Canal no WhatsApp com o resumo e o link da edição.", cfg.whatsapp_canal_url);
+  try { idx = await C.json("data/boletins/index.json"); } catch (e) {}
+  try { EM = await C.jur(); } catch (e) {}
+  try { cursos = await C.json("data/cursos.json"); } catch (e) {}
+  if (!idx.length) { $("edicao").innerHTML = '<p class="empty">A primeira edição sai em breve.</p>'; return; }
+  idx.sort(function (a, b) { return a.id < b.id ? 1 : -1; });
+  function per(e) { return C.fmtD(e.periodo_inicio).slice(0, 5) + " a " + C.fmtD(e.periodo_fim); }
+  function lista(sel) {
+    $("lista").innerHTML = idx.map(function (e) {
+      return '<div class="ref"><span class="ano">Nº ' + e.numero + " · " + per(e) + '</span><div class="tit" style="font-size:15.5px"><a href="#' + C.esc(e.id) + '"' + (e.id === sel ? ' aria-current="true"' : "") + ">" + C.esc(e.titulo) + "</a></div></div>";
+    }).join("");
+  }
+  async function mostra() {
+    var id = location.hash.slice(1);
+    if (!idx.some(function (e) { return e.id === id; })) id = idx[0].id;
+    lista(id);
+    var ed = await C.json("data/boletins/" + id + ".json"), n = ed.numeros;
+    var mods = n.modalidades.map(function (m) { return "<li>" + C.esc(m[0]) + ": <b>" + m[1] + "</b></li>"; }).join("");
+    var dest = ed.destaques.map(function (d) {
+      return '<li><div class="meta"><span>' + C.fmtD(d.data) + "</span><span>" + C.esc((d.municipio ? d.municipio + " / " : "") + d.uf) + "</span>" + (d.orgao ? "<span>" + C.esc(d.orgao) + "</span>" : "") + '</div><div class="t">' + C.esc(d.titulo) + '</div><p class="r">' + C.esc(d.resumo) + "</p>" + (d.nota ? '<div class="nota">' + C.esc(d.nota) + "</div>" : "") + '<div class="src"><a href="' + C.esc(d.url) + '" target="_blank" rel="noopener noreferrer">' + C.esc(d.fonte || "Fonte") + " ↗</a></div></li>";
+    }).join("");
+    var jur = ed.jurisprudencia.map(function (j) {
+      var e = EM.find(function (x) { return x.id === j.id; }); if (!e) return "";
+      return '<div class="ementa"><div class="cab"><span class="trib">' + C.esc(e.tribunal) + '</span><span class="proc">' + C.esc(e.classe + " " + (e.numero || "")) + '</span>' + C.selo(e.status) + '</div><div class="tese"><b>Tese</b>' + C.esc(e.tese) + '</div><p class="muted" style="font-size:14.5px;margin:6px 0">' + C.esc(j.porque) + '</p><div class="acts"><a class="btn line sm" href="jurisprudencia.html?q=' + encodeURIComponent(e.numero || "") + '">Ver na base</a>' + (e.url ? '<a class="btn line sm" href="' + C.esc(e.url) + '" target="_blank" rel="noopener">Conferir no tribunal ↗</a>' : "") + "</div></div>";
+    }).join("");
+    var ind = ed.indicacao, indHtml = "";
+    if (ind && ind.tipo === "curso" && cursos) indHtml = '<a class="curso" style="max-width:420px" href="' + C.esc(cursos.base + ind.slug + "?" + cursos.utm) + '" target="_blank" rel="noopener"><span class="rot">Indicação · curso WB Educação</span><b>' + C.esc(ind.nome) + '</b><span class="muted" style="font-size:14px">' + C.esc(ind.texto) + '</span><span class="ir">Ver na WB ↗</span></a>';
+    if (ind && ind.tipo === "livro") indHtml = '<a class="curso" style="max-width:420px" href="https://www.amazon.com.br/dp/' + C.esc(ind.asin) + '" target="_blank" rel="noopener"><span class="rot">Indicação · livro</span><b>' + C.esc(ind.nome) + '</b><span class="muted" style="font-size:14px">' + C.esc(ind.texto) + '</span><span class="ir">Ver na Amazon ↗</span></a>';
+    $("edicao").innerHTML = '<div class="kicker">Boletim nº ' + ed.numero + " · " + per(ed) + "</div>" +
+      (ed.status ? '<p class="aviso" style="margin:10px 0">' + C.esc(ed.status) + "</p>" : "") +
+      '<h1 style="font-size:clamp(26px,3.4vw,36px);margin-top:8px">' + C.esc(ed.titulo) + '</h1><p class="muted" style="font-size:17px">' + C.esc(ed.linha_fina) + "</p>" +
+      '<div class="ed-nums"><div><b>' + n.casos + "</b><span>ações na semana (" + (n.casos >= n.semana_anterior ? "+" : "") + (n.casos - n.semana_anterior) + ")</span></div><div><b>" + n.presos + "</b><span>presos informados</span></div><div><b>" + n.ufs + "</b><span>estados</span></div><div><b>" + (n.bloqueio_rs ? C.fmtRS(n.bloqueio_rs) : "–") + "</b><span>bloqueios informados</span></div></div>" +
+      "<p>" + C.esc(ed.editorial) + "</p><h2>Modalidades mais citadas</h2><ul>" + mods + "</ul>" +
+      '<h2>Destaques do Radar</h2><ul class="news">' + dest + "</ul>" +
+      '<h2>Golpe da semana: ' + C.esc(ed.golpe.titulo) + "</h2><p>" + C.esc(ed.golpe.texto) + '</p><a class="btn line sm" href="prevencao.html#' + C.esc(ed.golpe.guia) + '">Ver o guia completo</a>' +
+      "<h2>Nos tribunais</h2>" + jur + (indHtml ? "<h2>Para se aprofundar</h2>" + indHtml : "") +
+      '<p class="muted" style="font-size:13px;margin-top:24px">Fonte dos casos: Radar Ciber Brasil, pesquisa em fontes abertas. Os registros descrevem o que foi publicado e não implicam juízo sobre a culpa de ninguém.</p>';
+  }
+  window.addEventListener("hashchange", mostra);
+  mostra();
+})();
+</script>
+</body>
+</html>

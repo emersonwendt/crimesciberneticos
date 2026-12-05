@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "Se usar este material, cite-o conforme abaixo."
+title: "Crimes Cibernéticos: prevenção, radar de notícias e jurisprudência"
+type: software
+version: 1.0.0
+date-released: 2026-12-05
+repository-code: "https://github.com/emersonwendt/crimesciberneticos"
+url: "https://crimesciberneticos.com.br"
+abstract: >-
+  Código e dados do site crimesciberneticos.com.br, dedicado à informação para
+  a prevenção e à jurisprudência sobre crimes cibernéticos e fraudes digitais
+  no Brasil. Reúne guias de prevenção por tipo de golpe, um radar diário de
+  ações policiais e judiciais noticiadas em fontes abertas, com mapa de calor
+  por estado, uma base de jurisprudência do STF, do STJ e de tribunais
+  estaduais e federais com selo de conferência, e um boletim semanal.
+keywords:
+  - crimes cibernéticos
+  - fraudes digitais
+  - jurisprudência
+  - investigação digital
+  - prevenção
+  - cibersegurança
+authors:
+  - family-names: Wendt
+    given-names: Emerson
+    orcid: "https://orcid.org/0000-0002-0195-5445"
+    affiliation: "Universidade La Salle"
+  - family-names: Wistuba
+    given-names: Willian
+    affiliation: "Radar Ciber"

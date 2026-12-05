@@ -1,0 +1,370 @@
+{
+  "versao": "2026-12-04",
+  "status": "rascunho para revisão do Emerson",
+  "guias": [
+    {
+      "id": "pix-falsa-central",
+      "titulo": "Golpe do Pix e da falsa central",
+      "modalidades": [
+        "Golpe do PIX / falsa central"
+      ],
+      "resumo": "Alguém se passa pelo banco, por um órgão público ou por uma empresa e convence a vítima a fazer um Pix. Em outros casos, o pedido é para instalar um aplicativo ou passar códigos.",
+      "sinais": [
+        "Ligação ou mensagem dizendo que houve compra suspeita, invasão ou bloqueio na sua conta.",
+        "Pedido de pressa: \"se não fizer agora, perde o dinheiro\".",
+        "Pedido para transferir para uma \"conta segura\", instalar aplicativo de acesso remoto ou informar código recebido por SMS.",
+        "Número na tela igual ao do banco (o número pode ser falsificado)."
+      ],
+      "protecao": [
+        "Banco não pede Pix, senha, código nem instalação de aplicativo por telefone.",
+        "Desligue e ligue você mesmo para o número do verso do cartão ou use o aplicativo oficial.",
+        "Ative limites de Pix noturno e por transação e o cadastro de dispositivos confiáveis.",
+        "Combine com a família uma palavra-código para pedidos de dinheiro."
+      ],
+      "fazer": [
+        "Avise o banco imediatamente e peça a contestação pelo Mecanismo Especial de Devolução (MED) do Pix.",
+        "Registre ocorrência policial (delegacia online do seu estado) com comprovantes, números e horários.",
+        "Troque senhas e remova aplicativos de acesso remoto instalados a pedido do golpista."
+      ]
+    },
+    {
+      "id": "falso-advogado",
+      "titulo": "Golpe do falso advogado",
+      "modalidades": [
+        "Golpe do PIX / falsa central",
+        "Clonagem de WhatsApp / perfil falso"
+      ],
+      "resumo": "Golpistas usam dados públicos de processos e a foto de advogados reais para cobrar \"custas\" ou \"taxas\" para liberar valores de uma ação.",
+      "sinais": [
+        "Mensagem de número desconhecido com foto do seu advogado ou do escritório.",
+        "Notícia de que você \"ganhou\" a ação e precisa pagar uma taxa para receber.",
+        "Pagamento para conta de pessoa física ou de empresa sem relação com o escritório.",
+        "Pressão por prazo curto."
+      ],
+      "protecao": [
+        "Confirme sempre por um canal que você já conhecia (telefone do escritório, reunião, e-mail antigo).",
+        "Lembre que valores judiciais são liberados por alvará ou transferência judicial, não por Pix a terceiros.",
+        "Advogado pode orientar o cliente a ficar atento: combine um procedimento de confirmação."
+      ],
+      "fazer": [
+        "Não pague; avise seu advogado e a OAB da sua seccional.",
+        "Se pagou, contate o banco (MED do Pix) e registre ocorrência.",
+        "Guarde prints com número, data e conversa completa."
+      ]
+    },
+    {
+      "id": "whatsapp-perfil-falso",
+      "titulo": "Clonagem de WhatsApp e perfil falso",
+      "modalidades": [
+        "Clonagem de WhatsApp / perfil falso",
+        "SIM swap / sequestro de conta"
+      ],
+      "resumo": "O golpista assume a sua conta ou cria um perfil com sua foto e pede dinheiro aos seus contatos.",
+      "sinais": [
+        "Pedido de código de seis dígitos \"enviado por engano\".",
+        "Contato com número novo dizendo que \"trocou de celular\".",
+        "Pedido de dinheiro com urgência e desculpa para não poder falar por voz.",
+        "Celular sem sinal de repente (possível troca de chip)."
+      ],
+      "protecao": [
+        "Ative a confirmação em duas etapas do WhatsApp e um PIN na operadora.",
+        "Nunca repasse códigos recebidos por SMS.",
+        "Desconfie de \"número novo\": ligue para o número antigo ou faça uma pergunta que só a pessoa saberia.",
+        "Deixe a foto do perfil visível só para contatos."
+      ],
+      "fazer": [
+        "Avise seus contatos por outro canal e peça que denunciem o perfil falso.",
+        "Recupere a conta reinstalando o WhatsApp com seu número; se não conseguir, escreva ao suporte do aplicativo.",
+        "Se o chip foi trocado, procure a operadora e registre ocorrência."
+      ]
+    },
+    {
+      "id": "phishing",
+      "titulo": "Phishing, sites falsos e boletos falsos",
+      "modalidades": [
+        "Phishing / site falso"
+      ],
+      "resumo": "Mensagens e páginas que imitam bancos, lojas, órgãos públicos ou entregas. O objetivo é capturar senhas e dados de cartão ou fazer você pagar um boleto adulterado.",
+      "sinais": [
+        "Link encurtado ou endereço com erro de grafia do site oficial.",
+        "Mensagem de multa, taxa de entrega, restituição ou prêmio que você não esperava.",
+        "Boleto com beneficiário diferente da empresa.",
+        "Página que pede senha e dados do cartão de uma vez."
+      ],
+      "protecao": [
+        "Digite o endereço do site oficial ou use o aplicativo; não clique em link de mensagem.",
+        "Antes de pagar boleto, confira o nome do beneficiário no aplicativo do banco.",
+        "Use autenticação em dois fatores e gerenciador de senhas.",
+        "Consulte a Cartilha de Segurança do CERT.br."
+      ],
+      "fazer": [
+        "Se informou senha, troque-a e avise o banco ou o serviço.",
+        "Bloqueie o cartão se digitou os dados.",
+        "Registre ocorrência e denuncie o site ao serviço imitado."
+      ]
+    },
+    {
+      "id": "loja-falsa",
+      "titulo": "Loja falsa e golpe em marketplace",
+      "modalidades": [
+        "Marketplace / loja falsa"
+      ],
+      "resumo": "Anúncios com preços muito abaixo do mercado, lojas que não existem ou vendedores que tiram a conversa da plataforma para receber fora dela.",
+      "sinais": [
+        "Preço muito abaixo do normal e estoque \"acabando\".",
+        "Pagamento só por Pix para pessoa física.",
+        "Pedido para conversar e pagar fora da plataforma.",
+        "Loja sem CNPJ, endereço ou avaliações verificáveis."
+      ],
+      "protecao": [
+        "Pague dentro da plataforma, que oferece mediação.",
+        "Pesquise o CNPJ e a reputação da loja antes de comprar.",
+        "Prefira cartão (inclusive virtual) a Pix para lojas desconhecidas.",
+        "Na venda de usados, desconfie de comprovantes enviados por imagem: confira o saldo."
+      ],
+      "fazer": [
+        "Abra reclamação na plataforma e no Consumidor.gov.br.",
+        "Peça ao banco a contestação (MED do Pix ou chargeback do cartão).",
+        "Registre ocorrência com anúncio, conversa e comprovante."
+      ]
+    },
+    {
+      "id": "falso-emprego-emprestimo",
+      "titulo": "Falso emprego e falso empréstimo",
+      "modalidades": [
+        "Golpe do falso emprego / falso empréstimo"
+      ],
+      "resumo": "Ofertas de trabalho fácil (curtir vídeos, avaliar produtos) ou de crédito facilitado que exigem pagamento antecipado.",
+      "sinais": [
+        "Ganho alto por tarefas simples, com contato por WhatsApp ou Telegram.",
+        "Pedido para \"investir\" ou pagar taxa para sacar os ganhos.",
+        "Empréstimo aprovado sem análise, mas com taxa antecipada.",
+        "Empresa que não se identifica."
+      ],
+      "protecao": [
+        "Empresa séria não cobra para contratar nem para liberar crédito.",
+        "Confira se a instituição de crédito é autorizada pelo Banco Central.",
+        "Desconfie de grupos de tarefas que crescem com convites."
+      ],
+      "fazer": [
+        "Pare de pagar: os \"ganhos\" não serão liberados.",
+        "Registre ocorrência e avise o banco.",
+        "Denuncie o perfil ou grupo à plataforma."
+      ]
+    },
+    {
+      "id": "investimento-cripto",
+      "titulo": "Golpe de investimento e de criptoativos",
+      "modalidades": [
+        "Golpe de investimento / cripto",
+        "Lavagem com cripto"
+      ],
+      "resumo": "Promessas de rendimento alto e garantido, robôs de investimento, pirâmides e falsas corretoras de criptoativos.",
+      "sinais": [
+        "Rentabilidade garantida muito acima do mercado.",
+        "Ganho por indicar novas pessoas.",
+        "Plataforma que mostra lucros mas cria obstáculos para o saque.",
+        "Uso de celebridades ou vídeos manipulados por IA na propaganda."
+      ],
+      "protecao": [
+        "Consulte se a empresa é autorizada pela CVM ou pelo Banco Central.",
+        "Desconfie de \"gerente de conta\" que aborda pelo WhatsApp ou Instagram.",
+        "Nunca compartilhe a frase de recuperação (seed) da carteira."
+      ],
+      "fazer": [
+        "Junte comprovantes, carteiras, endereços de transação e conversas.",
+        "Registre ocorrência e comunique a CVM.",
+        "Cuidado com quem promete \"recuperar\" o dinheiro mediante pagamento: é outro golpe."
+      ]
+    },
+    {
+      "id": "invasao-vazamento",
+      "titulo": "Invasão de contas e vazamento de dados",
+      "modalidades": [
+        "Invasão de sistemas / dispositivos",
+        "Vazamento / venda de dados"
+      ],
+      "resumo": "Acesso indevido a contas, celulares e sistemas, e uso de dados vazados para fraudes e abertura de contas.",
+      "sinais": [
+        "Aviso de login de lugar ou aparelho desconhecido.",
+        "Senha alterada sem sua ação.",
+        "Contas, empréstimos ou chaves Pix em seu nome que você não abriu.",
+        "Mensagens enviadas da sua conta sem você saber."
+      ],
+      "protecao": [
+        "Use senhas diferentes por serviço e autenticação em dois fatores.",
+        "Mantenha sistema e aplicativos atualizados.",
+        "Consulte o Registrato do Banco Central para ver contas e chaves em seu nome.",
+        "Cadastre o celular no programa Celular Seguro."
+      ],
+      "fazer": [
+        "Recupere as contas, troque senhas e encerre sessões abertas.",
+        "Peça o cancelamento do que foi aberto em seu nome e registre ocorrência.",
+        "Empresas: comuniquem o incidente à ANPD e aos titulares quando a lei exigir."
+      ]
+    },
+    {
+      "id": "ransomware",
+      "titulo": "Ransomware e extorsão digital contra empresas",
+      "modalidades": [
+        "Ransomware / extorsão digital"
+      ],
+      "resumo": "Sequestro de dados por criptografia e ameaça de divulgação, com pedido de resgate.",
+      "sinais": [
+        "Arquivos que não abrem e nota de resgate.",
+        "Acessos remotos estranhos fora do horário.",
+        "Contas de administrador criadas sem pedido."
+      ],
+      "protecao": [
+        "Cópias de segurança offline e testadas.",
+        "Autenticação em dois fatores em acessos remotos e e-mail.",
+        "Atualizações em dia e plano de resposta a incidentes.",
+        "Acompanhe o Ransomware Semanal do Radar Ciber."
+      ],
+      "fazer": [
+        "Isole as máquinas afetadas sem desligar tudo às pressas (preserva evidências).",
+        "Acione a equipe de resposta e registre ocorrência.",
+        "Avalie as comunicações obrigatórias (ANPD, reguladores, clientes)."
+      ]
+    },
+    {
+      "id": "sextorsao-intimidade",
+      "titulo": "Sextorsão e divulgação de intimidade",
+      "modalidades": [
+        "Sextorsão",
+        "Deepfake / IA"
+      ],
+      "resumo": "Ameaça de divulgar imagens íntimas, reais ou fabricadas por IA, para obter dinheiro ou mais imagens.",
+      "sinais": [
+        "Contato que avança rápido para conversa íntima e chamada de vídeo.",
+        "Ameaça de enviar imagens a familiares, colegas ou escola.",
+        "Pedido de pagamento em Pix ou criptoativos para \"apagar\" o material."
+      ],
+      "protecao": [
+        "Não envie imagens íntimas a quem você não conhece pessoalmente.",
+        "Configure perfis como privados e limite quem vê sua lista de amigos.",
+        "Converse em família sobre o tema sem culpar a vítima."
+      ],
+      "fazer": [
+        "Não pague: o pagamento costuma gerar novas cobranças.",
+        "Guarde provas e bloqueie o contato depois de registrar tudo.",
+        "Registre ocorrência; peça a remoção nas plataformas e procure a SaferNet."
+      ]
+    },
+    {
+      "id": "criancas",
+      "titulo": "Proteção de crianças e adolescentes online",
+      "modalidades": [
+        "Exploração sexual infantil online"
+      ],
+      "resumo": "Aliciamento, pedido de imagens e exploração sexual de crianças e adolescentes por meio de jogos, redes e aplicativos de mensagem.",
+      "sinais": [
+        "Adulto desconhecido que oferece presentes, créditos em jogos ou segredos.",
+        "Pedido para mudar a conversa para aplicativo privado.",
+        "Mudança brusca de comportamento, isolamento, medo do celular."
+      ],
+      "protecao": [
+        "Use os recursos de supervisão parental e as regras do Estatuto Digital da Criança e do Adolescente.",
+        "Mantenha diálogo aberto: a criança precisa saber que pode contar sem ser punida.",
+        "Ensine que segredo pedido por adulto é sinal de alerta."
+      ],
+      "fazer": [
+        "Não confronte o suspeito nem apague as conversas.",
+        "Denuncie à SaferNet, ao Disque 100 e à polícia.",
+        "Procure apoio do Conselho Tutelar e de profissionais de saúde."
+      ]
+    },
+    {
+      "id": "escolas",
+      "titulo": "Ameaças a escolas",
+      "modalidades": [
+        "Ameaça ou plano de ataque a escola"
+      ],
+      "resumo": "Mensagens de ameaça e boatos sobre ataques que circulam em redes e grupos, gerando medo na comunidade escolar.",
+      "sinais": [
+        "Mensagem anônima com data e escola citadas.",
+        "Correntes pedindo para \"repassar a todos\"."
+      ],
+      "protecao": [
+        "Não compartilhe ameaças nem boatos: isso amplia o pânico.",
+        "Combine com a escola um canal oficial de comunicados.",
+        "Fique atento a mudanças de comportamento e a discursos de ódio."
+      ],
+      "fazer": [
+        "Leve a mensagem à direção da escola e à polícia, com print e data.",
+        "Use os canais oficiais de denúncia do seu estado e do Ministério da Justiça.",
+        "Aguarde os comunicados oficiais da escola e da polícia."
+      ]
+    },
+    {
+      "id": "apostas",
+      "titulo": "Apostas ilegais e jogos de azar online",
+      "modalidades": [
+        "Apostas ilegais / bets"
+      ],
+      "resumo": "Sites de apostas sem autorização, \"jogos do tigrinho\" e influenciadores que prometem ganhos fáceis.",
+      "sinais": [
+        "Site sem domínio .bet.br.",
+        "Promessa de \"plataforma pagante\" ou bônus para depositar mais.",
+        "Saque bloqueado sob pretexto de taxa ou verificação."
+      ],
+      "protecao": [
+        "Confira se a empresa consta da lista de autorizadas do Ministério da Fazenda.",
+        "Estabeleça limites e procure ajuda se perder o controle.",
+        "Desconfie de influenciadores que exibem ganhos."
+      ],
+      "fazer": [
+        "Guarde comprovantes de depósito e conversas.",
+        "Registre ocorrência e reclame no Consumidor.gov.br.",
+        "Peça ajuda profissional em caso de jogo compulsivo."
+      ]
+    }
+  ],
+  "canais": [
+    {
+      "nome": "Guia de Evidências Digitais",
+      "desc": "Como preservar as provas antes de registrar a ocorrência, com a lista de delegacias virtuais por estado.",
+      "url": "https://guiadeevidencias.com.br/vitimas"
+    },
+    {
+      "nome": "Delegacia online do seu estado",
+      "desc": "Registro de ocorrência pela internet. A lista das delegacias virtuais por estado está no Guia de Evidências Digitais.",
+      "url": "https://guiadeevidencias.com.br"
+    },
+    {
+      "nome": "SaferNet Brasil",
+      "desc": "Denúncia anônima de crimes contra direitos humanos na internet e canal de ajuda.",
+      "url": "https://new.safernet.org.br/denuncie"
+    },
+    {
+      "nome": "Disque 100",
+      "desc": "Violações de direitos de crianças, adolescentes, idosos e outros grupos.",
+      "url": "https://www.gov.br/mdh/pt-br/ondh"
+    },
+    {
+      "nome": "Disque 180",
+      "desc": "Central de Atendimento à Mulher, para violência contra a mulher, inclusive online.",
+      "url": ""
+    },
+    {
+      "nome": "Registrato (Banco Central)",
+      "desc": "Veja contas, chaves Pix e empréstimos em seu nome.",
+      "url": "https://www.bcb.gov.br/cidadaniafinanceira/registrato"
+    },
+    {
+      "nome": "Celular Seguro",
+      "desc": "Bloqueio rápido de celular, bancos e aplicativos em caso de roubo ou perda.",
+      "url": "https://celularseguro.mj.gov.br"
+    },
+    {
+      "nome": "Consumidor.gov.br",
+      "desc": "Reclamações contra empresas, lojas e plataformas.",
+      "url": "https://www.consumidor.gov.br"
+    },
+    {
+      "nome": "Cartilha de Segurança (CERT.br)",
+      "desc": "Orientações de segurança para internet, em linguagem simples.",
+      "url": "https://cartilha.cert.br"
+    }
+  ]
+}

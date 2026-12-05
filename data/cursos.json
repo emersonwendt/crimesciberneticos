@@ -1,0 +1,102 @@
+{
+  "versao": "2026-12-04",
+  "fonte": "Catálogo de wbeduca.com.br/pt em 04/12/2026 (sem preços nem descontos, que mudam)",
+  "base": "https://wbeduca.com.br/pt/cursos/",
+  "utm": "utm_source=crimesciberneticos&utm_medium=referral&utm_campaign=site-crimesciberneticos",
+  "catalogo": "https://wbeduca.com.br/pt/cursos",
+  "pos_catalogo": "https://wbeduca.com.br/pt/pos-graduacoes",
+  "pos": [
+    { "slug": "pos-graduacao-em-investigacao-de-crimes-ciberneticos", "nome": "Investigação de Crimes Cibernéticos" },
+    { "slug": "pos-graduacao-em-investigacao-digital-turma-6", "nome": "Investigação Digital" },
+    { "slug": "pos-graduacao-em-inteligencia-e-investigacao-em-fontes-abertas-osint-turma-3", "nome": "Inteligência e Investigação em Fontes Abertas (OSINT)" },
+    { "slug": "pos-graduacao-em-analise-de-inteligencia-avancada", "nome": "Análise de Inteligência Avançada" },
+    { "slug": "pos-graduacao-em-inteligencia-artificial-aplicada-a-investigacao-digital", "nome": "Inteligência Artificial Aplicada à Investigação Digital" },
+    { "slug": "pos-graduacao-em-investigacao-forense-aplicada-a-dispositivos-moveis-iot", "nome": "Investigação Forense Aplicada a Dispositivos Móveis e IoT" },
+    { "slug": "pos-graduacao-em-inteligencia-e-enfrentamento-ao-crime-organizado-turma-2", "nome": "Inteligência e Enfrentamento ao Crime Organizado" },
+    { "slug": "pos-graduacao-em-seguranca-ofensiva", "nome": "Segurança Ofensiva (OffSec)" }
+  ],
+  "areas": [
+    {
+      "id": "crimes-ciberneticos",
+      "nome": "Investigação de crimes cibernéticos",
+      "desc": "Fraudes eletrônicas, criptoativos, dark web, infostealers e as técnicas de apuração de crimes praticados pela internet.",
+      "cursos": [
+        { "slug": "curso-investigacao-de-crimes-ciberneticos-8a-edicao", "nome": "Investigação de Crimes Cibernéticos, 8ª edição" },
+        { "slug": "combo-de-investigacao-de-crimes-ciberneticos", "nome": "Combo Investigação de Crimes Cibernéticos" },
+        { "slug": "curso-investigacao-de-crimes-na-internet-ferramentas-e-tecnologias-aplicadas-a-investigacao-digital", "nome": "Investigação de Crimes na Internet: ferramentas e tecnologias" },
+        { "slug": "curso-avancado-de-investigacao-de-fraudes-eletronicas-cyberfraud", "nome": "Curso Avançado de Investigação de Fraudes Eletrônicas (#Cyberfraud)" },
+        { "slug": "rastreamento-e-bloqueio-de-criptoativos-na-pratica", "nome": "Rastreamento e Bloqueio de Criptoativos na Prática" },
+        { "slug": "curso-letramento-digital-em-bitcoin", "nome": "Letramento Digital em Bitcoin" },
+        { "slug": "curso-infostealers-e-credenciais-comprometidas", "nome": "Infostealers e Credenciais Comprometidas" },
+        { "slug": "curso-de-fundamentos-da-investigacao-na-deep-e-dark-web", "nome": "Fundamentos da Investigação na Deep e Dark Web" },
+        { "slug": "curso-avancado-de-investigacao-na-surface-deep-e-dark-web", "nome": "Curso Avançado de Investigação na Surface, Deep e Dark Web" },
+        { "slug": "curso-de-tor-como-framework-de-investigacao-inteligencia-e-privacidade-2a-edicao", "nome": "Tor como Framework de Investigação, Inteligência e Privacidade" },
+        { "slug": "curso-de-pedidos-emergenciais-para-policiais-e-agentes-de-inteligencia", "nome": "Pedidos Emergenciais para Policiais e Agentes de Inteligência" },
+        { "slug": "trilha-de-investigacao-digital-para-policiais-e-servidores-do-ministerio-publico", "nome": "Trilha de Investigação Digital para Policiais e Servidores do MP" },
+        { "slug": "masterclass-recuperacao-de-dispositivos-eletronicos-roubados-ou-furtados", "nome": "Masterclass Recuperação de Dispositivos Roubados ou Furtados" }
+      ]
+    },
+    {
+      "id": "investigacao-digital",
+      "nome": "Investigação digital, perícia e prova",
+      "desc": "Cadeia de custódia, perícia em informática, forense de celulares e imagens, e uso de IA na investigação.",
+      "cursos": [
+        { "slug": "curso-cadeia-de-custodia-para-evidencias-tecnologicas", "nome": "Cadeia de Custódia para Evidências Tecnológicas" },
+        { "slug": "curso-de-cadeia-de-custodia-em-dispositivos-telematicos", "nome": "Cadeia de Custódia em Dispositivos Telemáticos" },
+        { "slug": "curso-investigacoes-internas-corporativas-e-cadeia-de-custodia-da-prova-digital", "nome": "Investigações Internas Corporativas e Cadeia de Custódia da Prova Digital" },
+        { "slug": "curso-de-formacao-de-peritos-em-informatica-e-telematica-2a-edicao", "nome": "Formação de Peritos em Informática e Telemática" },
+        { "slug": "curso-pericias-em-informatica", "nome": "Perícias em Informática" },
+        { "slug": "combo-investigacao-e-pericia-digital", "nome": "Combo Investigação e Perícia Digital" },
+        { "slug": "analista-de-iped-2a-edicao", "nome": "Analista de IPED, 2ª edição" },
+        { "slug": "curso-certificacao-examinador-forense-android-com-a-ferramenta-afe-koda-210", "nome": "Certificação Examinador Forense Android (AFE-KODA)" },
+        { "slug": "curso-analise-forense-de-imagens-tecnicas-profissionais-com-imagej", "nome": "Análise Forense de Imagens com ImageJ" },
+        { "slug": "nocoes-de-tecnologia-aplicaveis-a-investigacao-criminal", "nome": "Noções de Tecnologia Aplicáveis à Investigação Criminal" },
+        { "slug": "preparacao-de-ambiente-seguro-opsec-para-investigacao-criminal", "nome": "Preparação de Ambiente Seguro (OPSEC) para Investigação Criminal" },
+        { "slug": "ia-para-investigacao-criminal", "nome": "IA para Investigação Criminal" },
+        { "slug": "combo-inteligencia-artificial-na-investigacao", "nome": "Combo Inteligência Artificial na Investigação" },
+        { "slug": "curso-claude-para-policiais-do-zero-a-ia-operacional", "nome": "Claude para Policiais: do zero à IA operacional" },
+        { "slug": "curso-gemini-notebook-na-investigacao-criminal", "nome": "Gemini Notebook na Investigação Criminal" }
+      ]
+    },
+    {
+      "id": "inteligencia-osint",
+      "nome": "Inteligência e fontes abertas (OSINT)",
+      "desc": "Coleta e análise de informação em fontes abertas, redes sociais, geolocalização, análise de vínculos e inteligência patrimonial.",
+      "cursos": [
+        { "slug": "fundamentos-em-osint", "nome": "Fundamentos em OSINT" },
+        { "slug": "combo-osint-essencial", "nome": "Combo OSINT Essencial" },
+        { "slug": "combo-especial-em-osint-geoint-e-imint", "nome": "Combo Especialista em OSINT, GEOINT e IMINT" },
+        { "slug": "osint-by-browser-padroes-pivos-e-cadeia-de-custodia", "nome": "OSINT by Browser: padrões, pivôs e cadeia de custódia" },
+        { "slug": "curso-de-socmint-do-fbi-ao-real-madrid-2-edicao-virtual", "nome": "SOCMINT: do FBI ao Real Madrid" },
+        { "slug": "vhumint-inteligencia-humana-virtual-aplicada-a-investigacoes-em-fontes-abertas", "nome": "VHUMINT: inteligência humana virtual em fontes abertas" },
+        { "slug": "curso-investigacao-digital-aplicada-ao-tiktok", "nome": "Investigação Digital Aplicada ao TikTok" },
+        { "slug": "curso-osint-no-discord-investigacao-na-pratica", "nome": "OSINT no Discord: investigação na prática" },
+        { "slug": "masterclass-osint-by-telegram", "nome": "Masterclass OSINT by Telegram" },
+        { "slug": "certificacao-crivelaro-tools-whatsapp-tools", "nome": "Certificação Crivelaro Tools (WhatsApp Tools)" },
+        { "slug": "fundamentos-de-geoint-analise-de-imagens-de-satelite-e-geolocalizacao", "nome": "Fundamentos de GEOINT: imagens de satélite e geolocalização" },
+        { "slug": "curso-shell-script-para-osint-desenvolver-ferramentas-de-pesquisa", "nome": "Shell Script para OSINT" },
+        { "slug": "raspagem-de-dados-na-internet-obtencao-de-dados-em-grandes-quantidades", "nome": "Raspagem de Dados na Internet" },
+        { "slug": "inteligencia-e-investigacao-patrimonial-com-fontes-abertas", "nome": "Inteligência e Investigação Patrimonial com Fontes Abertas" },
+        { "slug": "curso-de-introducao-a-analise-de-vinculos-em-investigacoes-complexas", "nome": "Introdução à Análise de Vínculos em Investigações Complexas" },
+        { "slug": "curso-de-analise-investigativa-com-yed", "nome": "Análise Investigativa com yEd" }
+      ]
+    },
+    {
+      "id": "prevencao-seguranca",
+      "nome": "Prevenção, antifraude e segurança",
+      "desc": "Para empresas, profissionais e equipes que precisam prevenir fraudes, remover conteúdo ilícito e reforçar a segurança.",
+      "cursos": [
+        { "slug": "antifraude-360-fraudprevention", "nome": "Antifraude 360 (#FraudPrevention)" },
+        { "slug": "curso-de-remocao-de-conteudo-da-na-internet", "nome": "Remoção de Conteúdo na Internet" },
+        { "slug": "trilha-de-seguranca-cibernetica", "nome": "Trilha de Segurança Cibernética" }
+      ]
+    }
+  ],
+  "ebooks": [
+    { "slug": "ebook-tratado-de-investigacao-digital-volume-i-prova-tecnica-e-ferramentas", "nome": "Tratado de Investigação Digital, v. I: prova, técnica e ferramentas" },
+    { "slug": "ebook-tratado-de-osint-volume-i-tecnicas-de-inteligencia-e-investigacao-e-limites-eticos-e-legais", "nome": "Tratado de OSINT, v. I" },
+    { "slug": "ebook-tratado-de-investigacao-forense", "nome": "Tratado de Investigação Forense" },
+    { "slug": "ebook-inteligencia-artificial-na-investigacao-criminal", "nome": "Inteligência Artificial na Investigação Criminal" },
+    { "slug": "ebook-osint-ferramentas-metodologias", "nome": "OSINT: ferramentas & metodologias" }
+  ]
+}

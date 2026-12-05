@@ -1,0 +1,14 @@
+{
+  "title": "Crimes Cibernéticos: prevenção, radar de notícias e jurisprudência",
+  "upload_type": "software",
+  "description": "<p>Código e dados do site <a href=\"https://crimesciberneticos.com.br\">crimesciberneticos.com.br</a>, dedicado à informação para a prevenção e à jurisprudência sobre crimes cibernéticos e fraudes digitais no Brasil.</p><p>Reúne guias de prevenção por tipo de golpe, um radar diário de ações policiais e judiciais noticiadas em fontes abertas, com mapa de calor por estado, uma base de jurisprudência do STF, do STJ e de tribunais estaduais e federais com selo de conferência, e um boletim semanal.</p><p>© 2026 Emerson Wendt e Willian Wistuba. Todos os direitos reservados.</p>",
+  "creators": [
+    {"name": "Wendt, Emerson", "affiliation": "Universidade La Salle", "orcid": "0000-0002-0195-5445"},
+    {"name": "Wistuba, Willian", "affiliation": "Radar Ciber"}
+  ],
+  "keywords": ["crimes cibernéticos", "fraudes digitais", "jurisprudência", "investigação digital", "prevenção", "cibersegurança"],
+  "language": "por",
+  "related_identifiers": [
+    {"identifier": "https://crimesciberneticos.com.br", "relation": "isSupplementTo", "resource_type": "other"}
+  ]
+}

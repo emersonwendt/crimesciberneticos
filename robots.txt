@@ -1,0 +1,5 @@
+# crimesciberneticos.com.br
+User-agent: *
+Allow: /
+
+Sitemap: https://crimesciberneticos.com.br/sitemap.xml
