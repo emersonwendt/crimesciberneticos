@@ -1,6 +1,27 @@
 {
   "versao": "2026-12-04",
   "status": "rascunho para revisão do Emerson",
+  "guia_da_modalidade_nota": "Guia principal de cada modalidade do Radar (capa e boletim). null = ainda sem guia próprio: o link vai para o radar filtrado.",
+  "guia_da_modalidade": {
+    "Golpe do PIX / falsa central": "pix-falsa-central",
+    "Clonagem de WhatsApp / perfil falso": "whatsapp-perfil-falso",
+    "SIM swap / sequestro de conta": "whatsapp-perfil-falso",
+    "Phishing / site falso": "phishing",
+    "Marketplace / loja falsa": "loja-falsa",
+    "Golpe do falso emprego / falso empréstimo": "falso-emprego-emprestimo",
+    "Golpe de investimento / cripto": "investimento-cripto",
+    "Lavagem com cripto": "investimento-cripto",
+    "Invasão de sistemas / dispositivos": "invasao-vazamento",
+    "Vazamento / venda de dados": "invasao-vazamento",
+    "Ransomware / extorsão digital": "ransomware",
+    "Sextorsão": "sextorsao-intimidade",
+    "Deepfake / IA": "sextorsao-intimidade",
+    "Exploração sexual infantil online": "criancas",
+    "Ameaça ou plano de ataque a escola": "escolas",
+    "Apostas ilegais / bets": "apostas",
+    "Fraude bancária / conta laranja": null,
+    "Outros cibercrimes": null
+  },
   "guias": [
     {
       "id": "pix-falsa-central",
@@ -344,7 +365,7 @@
     {
       "nome": "Disque 180",
       "desc": "Central de Atendimento à Mulher, para violência contra a mulher, inclusive online.",
-      "url": ""
+      "url": "https://www.gov.br/mulheres/pt-br/ligue180"
     },
     {
       "nome": "Registrato (Banco Central)",

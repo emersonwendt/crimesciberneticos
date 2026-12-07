@@ -1,0 +1,520 @@
+{
+ "versao": "2026-12-07",
+ "uso": "Gerado por ferramentas/links_jur.py. status: ok | bloqueado (o tribunal recusou o robô ou falhou; pode estar no ar) | quebrado (404/410 ou domínio inexistente). arquivo = cópia no Wayback Machine.",
+ "resumo": {
+  "ok": 23,
+  "bloqueado": 34,
+  "quebrado": 0,
+  "total": 57,
+  "com_copia": 8
+ },
+ "links": {
+  "https://consulta.tjrs.jus.br/consulta-processual/processo/resumo?numeroProcesso=50235545220248210073": {
+   "ids": [
+    "tjrs-apcrim-5023554-52-2024"
+   ],
+   "status": "bloqueado",
+   "http": null,
+   "testado_em": "2026-12-07",
+   "desde": "2026-12-07"
+  },
+  "https://consulta.tjrs.jus.br/consulta-processual/processo/resumo?numeroProcesso=53294414720268217000": {
+   "ids": [
+    "tjrs-cj-5329441-47-2026"
+   ],
+   "status": "bloqueado",
+   "http": null,
+   "testado_em": "2026-12-07",
+   "desde": "2026-12-07"
+  },
+  "https://eprocwebcon.tjsc.jus.br/consulta1g/externo_controlador.php?acao=jurisprudencia@jurisprudencia/pesquisar": {
+   "ids": [
+    "tjsc-apcrim-5000162-19-2025"
+   ],
+   "status": "ok",
+   "http": 200,
+   "testado_em": "2026-12-07",
+   "arquivo": "https://web.archive.org/web/20261122001844/https://eprocwebcon.tjsc.jus.br/consulta1g/externo_controlador.php?acao=jurisprudencia%40jurisprudencia%2Fpesquisar",
+   "arquivo_em": "2026-11-22"
+  },
+  "https://esaj.tjsp.jus.br/cjsg/getArquivo.do?cdAcordao=19876142&cdForo=0": {
+   "ids": [
+    "tjsp-apcrim-1500091-60-2022"
+   ],
+   "status": "ok",
+   "http": 200,
+   "testado_em": "2026-12-07",
+   "arquivo": "https://web.archive.org/web/20261207143411/https://esaj.tjsp.jus.br/cjsg/getArquivo.do?cdAcordao=19876142&cdForo=0&casChecked=true",
+   "arquivo_em": "2026-12-07"
+  },
+  "https://esaj.tjsp.jus.br/cjsg/getArquivo.do?cdAcordao=20679170&cdForo=0": {
+   "ids": [
+    "tjsp-apcrim-0013261-70-2025"
+   ],
+   "status": "ok",
+   "http": 200,
+   "testado_em": "2026-12-07",
+   "arquivo": "https://web.archive.org/web/20260718152907/https://esaj.tjsp.jus.br/cjsg/getArquivo.do?cdAcordao=20679170&cdForo=0&casChecked=true",
+   "arquivo_em": "2026-12-07"
+  },
+  "https://jurisdf.tjdft.jus.br/acordaos/1203a2f2-f92e-4456-9efb-2ac5d38820cb": {
+   "ids": [
+    "tjdft-apr-0708418-71-2020"
+   ],
+   "status": "bloqueado",
+   "http": 503,
+   "testado_em": "2026-12-07",
+   "desde": "2026-12-07"
+  },
+  "https://jurisdf.tjdft.jus.br/acordaos/24abefbd-4df7-4596-8290-9bad49b36aea": {
+   "ids": [
+    "tjdft-apr-0701346-38-2026"
+   ],
+   "status": "bloqueado",
+   "http": 503,
+   "testado_em": "2026-12-07",
+   "desde": "2026-12-07"
+  },
+  "https://jurisdf.tjdft.jus.br/acordaos/2535d3d8-9978-4d19-94b3-1ede6803cc9e": {
+   "ids": [
+    "tjdft-apr-0713651-26-2023"
+   ],
+   "status": "bloqueado",
+   "http": 503,
+   "testado_em": "2026-12-07",
+   "desde": "2026-12-07"
+  },
+  "https://jurisdf.tjdft.jus.br/acordaos/499dc280-cc85-40a4-abef-7bcbfaca4892": {
+   "ids": [
+    "tjdft-cj-0742686-86-2026"
+   ],
+   "status": "bloqueado",
+   "http": 503,
+   "testado_em": "2026-12-07",
+   "desde": "2026-12-07"
+  },
+  "https://jurisdf.tjdft.jus.br/acordaos/61eebf08-c048-4ed1-9562-44ebb87feb50": {
+   "ids": [
+    "tjdft-hc-0745211-41-2026"
+   ],
+   "status": "bloqueado",
+   "http": 503,
+   "testado_em": "2026-12-07",
+   "desde": "2026-12-07"
+  },
+  "https://jurisdf.tjdft.jus.br/acordaos/83093c1b-cd3f-410b-a9a7-919a0fd67227": {
+   "ids": [
+    "tjdft-apr-0763455-72-2023"
+   ],
+   "status": "bloqueado",
+   "http": 503,
+   "testado_em": "2026-12-07",
+   "desde": "2026-12-07"
+  },
+  "https://jurisdf.tjdft.jus.br/acordaos/b1303a2d-5a52-4d1e-8c09-6defd8df962a": {
+   "ids": [
+    "tjdft-apr-0729818-26-2024"
+   ],
+   "status": "bloqueado",
+   "http": 503,
+   "testado_em": "2026-12-07",
+   "desde": "2026-12-07"
+  },
+  "https://jurisdf.tjdft.jus.br/acordaos/d967e639-6fa8-401d-b5c1-d2f3a5de7c39": {
+   "ids": [
+    "tjdft-apr-0722075-28-2025"
+   ],
+   "status": "bloqueado",
+   "http": 503,
+   "testado_em": "2026-12-07",
+   "desde": "2026-12-07"
+  },
+  "https://jurisdf.tjdft.jus.br/acordaos/f6cfdb04-f94f-4a2d-9b96-a0756cbecd54": {
+   "ids": [
+    "tjdft-apr-0702479-77-2024"
+   ],
+   "status": "bloqueado",
+   "http": 503,
+   "testado_em": "2026-12-07",
+   "desde": "2026-12-07"
+  },
+  "https://jurisprudencia.stf.jus.br/pages/search/sjur579800/false": {
+   "ids": [
+    "stf-hc-278748"
+   ],
+   "status": "ok",
+   "http": 200,
+   "testado_em": "2026-12-07"
+  },
+  "https://jurisprudencia.tjmt.jus.br/ementario/consulta?edicao=25&ano=2025": {
+   "ids": [
+    "tjmt-apcrim-1026023-08-2022"
+   ],
+   "status": "ok",
+   "http": 200,
+   "testado_em": "2026-12-07"
+  },
+  "https://jurisprudencia.tjmt.jus.br/ementario/consulta?edicao=33&ano=2026": {
+   "ids": [
+    "tjmt-hc-1021322-71-2026"
+   ],
+   "status": "ok",
+   "http": 200,
+   "testado_em": "2026-12-07"
+  },
+  "https://portal.stf.jus.br/jurisprudenciaRepercussao/tema.asp?num=393": {
+   "ids": [
+    "stf-re-628624-tema-393"
+   ],
+   "status": "bloqueado",
+   "http": 403,
+   "testado_em": "2026-12-07",
+   "desde": "2026-12-07"
+  },
+  "https://portal.stf.jus.br/jurisprudenciaRepercussao/tema.asp?num=987": {
+   "ids": [
+    "stf-re-1037396-tema-987"
+   ],
+   "status": "bloqueado",
+   "http": 403,
+   "testado_em": "2026-12-07",
+   "desde": "2026-12-07"
+  },
+  "https://portal.tjpr.jus.br/jurisprudencia/j/4100000034736681/Ac%C3%B3rd%C3%A3o-0017995-26.2025.8.16.0035": {
+   "ids": [
+    "tjpr-cc-0017995-26-2025"
+   ],
+   "status": "ok",
+   "http": 200,
+   "testado_em": "2026-12-07"
+  },
+  "https://portal.tjpr.jus.br/jurisprudencia/j/4100000037777811/Ac%C3%B3rd%C3%A3o-0004124-64.2026.8.16.0011": {
+   "ids": [
+    "tjpr-rse-0004124-64-2026"
+   ],
+   "status": "ok",
+   "http": 200,
+   "testado_em": "2026-12-07"
+  },
+  "https://portal.tjpr.jus.br/jurisprudencia/j/4100000039884421/Ac%C3%B3rd%C3%A3o-0119889-19.2026.8.16.0000": {
+   "ids": [
+    "tjpr-hc-0119889-19-2026"
+   ],
+   "status": "ok",
+   "http": 200,
+   "testado_em": "2026-12-07"
+  },
+  "https://portal.trf6.jus.br/wp-content/uploads/2024/11/Boletim-JURISP-novembro-2024.pdf": {
+   "ids": [
+    "trf6-apcrim-0000533-17-2017",
+    "trf6-apcrim-0000592-56-2018"
+   ],
+   "status": "bloqueado",
+   "http": null,
+   "testado_em": "2026-12-07",
+   "arquivo": "https://web.archive.org/web/20260616032742/https://portal.trf6.jus.br/wp-content/uploads/2024/11/Boletim-JURISP-novembro-2024.pdf",
+   "arquivo_em": "2026-06-16",
+   "desde": "2026-12-07"
+  },
+  "https://processo.stj.jus.br/jurisprudencia/externo/informativo/?acao=pesquisar&livre=%221014212%22&operador=e&b=INFJ&thesaurus=JURIDICO": {
+   "ids": [
+    "stj-agrg-hc-1014212"
+   ],
+   "status": "bloqueado",
+   "http": 403,
+   "testado_em": "2026-12-07",
+   "desde": "2026-12-07"
+  },
+  "https://processo.stj.jus.br/jurisprudencia/externo/informativo/?acao=pesquisar&livre=%2268119%22&operador=e&b=INFJ&thesaurus=JURIDICO": {
+   "ids": [
+    "stj-agrg-rms-68119"
+   ],
+   "status": "bloqueado",
+   "http": 403,
+   "testado_em": "2026-12-07",
+   "desde": "2026-12-07"
+  },
+  "https://processo.stj.jus.br/jurisprudencia/externo/informativo/?acao=pesquisar&livre=%2274604%22&operador=e&b=INFJ&thesaurus=JURIDICO": {
+   "ids": [
+    "stj-agrg-rms-74604"
+   ],
+   "status": "bloqueado",
+   "http": 403,
+   "testado_em": "2026-12-07",
+   "desde": "2026-12-07"
+  },
+  "https://processo.stj.jus.br/jurisprudencia/externo/informativo/?livre=@CNOT=015906": {
+   "ids": [
+    "stj-rhc-51531"
+   ],
+   "status": "bloqueado",
+   "http": 403,
+   "testado_em": "2026-12-07",
+   "desde": "2026-12-07"
+  },
+  "https://processo.stj.jus.br/jurisprudencia/externo/informativo/?livre=@CNOT=016289": {
+   "ids": [
+    "stj-cc-150564"
+   ],
+   "status": "bloqueado",
+   "http": 403,
+   "testado_em": "2026-12-07",
+   "desde": "2026-12-07"
+  },
+  "https://processo.stj.jus.br/jurisprudencia/externo/informativo/?livre=@CNOT=016910": {
+   "ids": [
+    "stj-rhc-99735"
+   ],
+   "status": "bloqueado",
+   "http": 403,
+   "testado_em": "2026-12-07",
+   "desde": "2026-12-07"
+  },
+  "https://processo.stj.jus.br/jurisprudencia/externo/informativo/?livre=@CNOT=017871": {
+   "ids": [
+    "stj-rms-61302"
+   ],
+   "status": "bloqueado",
+   "http": 403,
+   "testado_em": "2026-12-07",
+   "desde": "2026-12-07"
+  },
+  "https://processo.stj.jus.br/jurisprudencia/externo/informativo/?livre=@CNOT=018505": {
+   "ids": [
+    "stj-cc-180832"
+   ],
+   "status": "bloqueado",
+   "http": 403,
+   "testado_em": "2026-12-07",
+   "desde": "2026-12-07"
+  },
+  "https://processo.stj.jus.br/jurisprudencia/externo/informativo/?livre=@CNOT=018827": {
+   "ids": [
+    "stj-cc-184269"
+   ],
+   "status": "bloqueado",
+   "http": 403,
+   "testado_em": "2026-12-07",
+   "desde": "2026-12-07"
+  },
+  "https://processo.stj.jus.br/jurisprudencia/externo/informativo/?livre=@CNOT=020139": {
+   "ids": [
+    "stj-resp-1971049-tema-1168"
+   ],
+   "status": "bloqueado",
+   "http": 403,
+   "testado_em": "2026-12-07",
+   "desde": "2026-12-07"
+  },
+  "https://processo.stj.jus.br/jurisprudencia/externo/informativo/?livre=@CNOT=020687": {
+   "ids": [
+    "stj-agrg-aresp-2318334"
+   ],
+   "status": "bloqueado",
+   "http": 403,
+   "testado_em": "2026-12-07",
+   "desde": "2026-12-07"
+  },
+  "https://processo.stj.jus.br/jurisprudencia/externo/informativo/?livre=@CNOT=020706": {
+   "ids": [
+    "stj-agrg-hc-828054"
+   ],
+   "status": "bloqueado",
+   "http": 403,
+   "testado_em": "2026-12-07",
+   "desde": "2026-12-07"
+  },
+  "https://processo.stj.jus.br/jurisprudencia/externo/informativo/?livre=@CNOT=021915": {
+   "ids": [
+    "stj-inf-870-ronda-virtual-crc"
+   ],
+   "status": "bloqueado",
+   "http": 403,
+   "testado_em": "2026-12-07",
+   "desde": "2026-12-07"
+  },
+  "https://processo.stj.jus.br/jurisprudencia/externo/informativo/?livre=@CNOT=021993": {
+   "ids": [
+    "stj-inf-874-218a-virtual"
+   ],
+   "status": "bloqueado",
+   "http": 403,
+   "testado_em": "2026-12-07",
+   "desde": "2026-12-07"
+  },
+  "https://processo.stj.jus.br/jurisprudencia/externo/informativo/?livre=@CNOT=022245": {
+   "ids": [
+    "stj-hc-1059475"
+   ],
+   "status": "bloqueado",
+   "http": 403,
+   "testado_em": "2026-12-07",
+   "desde": "2026-12-07"
+  },
+  "https://processo.stj.jus.br/jurisprudencia/externo/informativo/?livre=@CNOT=022365": {
+   "ids": [
+    "stj-inq-1674"
+   ],
+   "status": "bloqueado",
+   "http": 403,
+   "testado_em": "2026-12-07",
+   "desde": "2026-12-07"
+  },
+  "https://processo.stj.jus.br/jurisprudencia/externo/informativo/?livre=@CNOT=022474": {
+   "ids": [
+    "stj-agint-resp-2221112"
+   ],
+   "status": "bloqueado",
+   "http": 403,
+   "testado_em": "2026-12-07",
+   "desde": "2026-12-07"
+  },
+  "https://web.trf3.jus.br/noticias-intranet/Noticiar/ExibirNoticia/435178-trf3-confirma-condenacoes-de-sete-homens-por-invasao": {
+   "ids": [
+    "trf3-apcrim-5006837-13-2021"
+   ],
+   "status": "bloqueado",
+   "http": null,
+   "testado_em": "2026-12-07",
+   "desde": "2026-12-07"
+  },
+  "https://web.trf3.jus.br/noticias/Noticiar/ExibirNoticia/444727-caixa-deve-indenizar-idosa-vitima-de-golpe-por-aplicativo": {
+   "ids": [
+    "trf3-apciv-5004270-15-2022"
+   ],
+   "status": "bloqueado",
+   "http": null,
+   "testado_em": "2026-12-07",
+   "desde": "2026-12-07"
+  },
+  "https://www.stj.jus.br/docs_internet/revista/eletronica/stj-revista-eletronica-2012_227_2_capSumulas.pdf": {
+   "ids": [
+    "stj-sumula-479"
+   ],
+   "status": "bloqueado",
+   "http": 403,
+   "testado_em": "2026-12-07",
+   "desde": "2026-12-07"
+  },
+  "https://www.tjdft.jus.br/consultas/jurisprudencia/informativos/2018/informativo-de-jurisprudencia-n-366/apropriacao-indevida-de-celular-em-ambiente-de-trabalho-2013-crimes-de-furto-e-de-invasao-de-dispositivo-informatico-alheio": {
+   "ids": [
+    "tjdft-apr-20160110600413"
+   ],
+   "status": "ok",
+   "http": 200,
+   "testado_em": "2026-12-07",
+   "arquivo": "https://web.archive.org/web/20260415191026/https://www.tjdft.jus.br/consultas/jurisprudencia/informativos/2018/informativo-de-jurisprudencia-n-366/apropriacao-indevida-de-celular-em-ambiente-de-trabalho-2013-crimes-de-furto-e-de-invasao-de-dispositivo-informatico-alheio",
+   "arquivo_em": "2026-04-15"
+  },
+  "https://www.tjdft.jus.br/consultas/jurisprudencia/informativos/2019/informativo-de-jurisprudencia-n-401/instalacao-de-programa-espiao-em-computador-2013-monitoracao-remota-de-dados-privados-2013-invasao-de-dispositivo-informatico-qualificada": {
+   "ids": [
+    "tjdft-apr-20160110635069"
+   ],
+   "status": "ok",
+   "http": 200,
+   "testado_em": "2026-12-07",
+   "arquivo": "https://web.archive.org/web/20260713101728/https://www.tjdft.jus.br/consultas/jurisprudencia/informativos/2019/informativo-de-jurisprudencia-n-401/instalacao-de-programa-espiao-em-computador-2013-monitoracao-remota-de-dados-privados-2013-invasao-de-dispositivo-informatico-qualificada",
+   "arquivo_em": "2026-07-13"
+  },
+  "https://www.tjdft.jus.br/consultas/jurisprudencia/informativos/2024/informativo-de-jurisprudencia-n-501/publicacao-8-de-maio-de-2024": {
+   "ids": [
+    "tjdft-apr-07111889020228070006"
+   ],
+   "status": "ok",
+   "http": 200,
+   "testado_em": "2026-12-07"
+  },
+  "https://www.tjsc.jus.br/web/imprensa/-/tjsc-mantem-condenacao-de-mulher-por-stalking-e-divulgacao-de-intimidades-nas-redes": {
+   "ids": [
+    "tjsc-apcrim-5016425-45-2022"
+   ],
+   "status": "ok",
+   "http": 200,
+   "testado_em": "2026-12-07"
+  },
+  "https://www.trf4.jus.br/trf4/boletimjuridico/arquivos/bol273.pdf": {
+   "ids": [
+    "trf4-apcrim-5054315-55-2021"
+   ],
+   "status": "ok",
+   "http": 200,
+   "testado_em": "2026-12-07"
+  },
+  "https://www.trf4.jus.br/trf4/boletimjuridico/arquivos/bol276.pdf": {
+   "ids": [
+    "trf4-apcrim-5002016-40-2022"
+   ],
+   "status": "ok",
+   "http": 200,
+   "testado_em": "2026-12-07"
+  },
+  "https://www.trf4.jus.br/trf4/boletimjuridico/arquivos/bol277.pdf": {
+   "ids": [
+    "trf4-apcrim-5009887-74-2024"
+   ],
+   "status": "ok",
+   "http": 200,
+   "testado_em": "2026-12-07"
+  },
+  "https://www.trf5.jus.br/index.php/noticias/leitura-de-noticias?%2Fid=327512": {
+   "ids": [
+    "trf5-apcrim-0801654-71-2025"
+   ],
+   "status": "ok",
+   "http": 200,
+   "testado_em": "2026-12-07",
+   "arquivo": "https://web.archive.org/web/20260211055521/https://www.trf5.jus.br/index.php/noticias/leitura-de-noticias?/id=327512",
+   "arquivo_em": "2026-02-11"
+  },
+  "https://www.trf5.jus.br/index.php/noticias/leitura-de-noticias?%2Fid=328156": {
+   "ids": [
+    "trf5-apcrim-0800350-16-2025"
+   ],
+   "status": "ok",
+   "http": 200,
+   "testado_em": "2026-12-07"
+  },
+  "https://www.trf5.jus.br/index.php/noticias/leitura-de-noticias?%2Fid=328422": {
+   "ids": [
+    "trf5-apcrim-0803218-44-2023"
+   ],
+   "status": "ok",
+   "http": 200,
+   "testado_em": "2026-12-07",
+   "arquivo": "https://web.archive.org/web/20261015065458/https://www.trf5.jus.br/index.php/noticias/leitura-de-noticias?/id=328422",
+   "arquivo_em": "2026-10-15"
+  },
+  "https://www3.tjrj.jus.br/gedcacheweb/default.aspx?UZIP=1&GEDID=00047A57A2A812B90BFE993DDE3C343B4823C519410C5117&USER=": {
+   "ids": [
+    "tjrj-apcrim-0040904-25-2021"
+   ],
+   "status": "ok",
+   "http": 200,
+   "testado_em": "2026-12-07"
+  },
+  "https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?inteiroTeor=true&ano=25&ttriCodigo=1&codigoOrigem=0000&sequencial=001&sequencialAcordao=0&numero=023607": {
+   "ids": [
+    "tjmg-apcrim-1-0000-25-023607-2-001"
+   ],
+   "status": "ok",
+   "http": 200,
+   "testado_em": "2026-12-07"
+  },
+  "https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?inteiroTeor=true&ano=25&ttriCodigo=1&codigoOrigem=0000&sequencial=001&sequencialAcordao=0&numero=049820": {
+   "ids": [
+    "tjmg-apcrim-1-0000-25-049820-1-001"
+   ],
+   "status": "ok",
+   "http": 200,
+   "testado_em": "2026-12-07"
+  },
+  "https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?inteiroTeor=true&ano=25&ttriCodigo=1&codigoOrigem=0000&sequencial=001&sequencialAcordao=0&numero=261572": {
+   "ids": [
+    "tjmg-apcrim-1-0000-25-261572-9-001"
+   ],
+   "status": "ok",
+   "http": 200,
+   "testado_em": "2026-12-07"
+  }
+ }
+}

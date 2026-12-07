@@ -109,7 +109,7 @@
     }).join("");
     var jur = ed.jurisprudencia.map(function (j) {
       var e = EM.find(function (x) { return x.id === j.id; }); if (!e) return "";
-      return '<div class="ementa"><div class="cab"><span class="trib">' + C.esc(e.tribunal) + '</span><span class="proc">' + C.esc(e.classe + " " + (e.numero || "")) + '</span>' + C.selo(e.status) + '</div><div class="tese"><b>Tese</b>' + C.esc(e.tese) + '</div><p class="muted" style="font-size:14.5px;margin:6px 0">' + C.esc(j.porque) + '</p><div class="acts"><a class="btn line sm" href="jurisprudencia.html?q=' + encodeURIComponent(e.numero || "") + '">Ver na base</a>' + (e.url ? '<a class="btn line sm" href="' + C.esc(e.url) + '" target="_blank" rel="noopener">Conferir no tribunal ↗</a>' : "") + "</div></div>";
+      return '<div class="ementa"><div class="cab"><span class="trib">' + C.esc(e.tribunal) + '</span><span class="proc">' + C.esc(e.classe + " " + (e.numero || "")) + '</span>' + C.selo(e.status) + '</div><div class="tese"><b>Tese</b>' + C.esc(e.tese) + '</div><p class="muted" style="font-size:14.5px;margin:6px 0">' + C.esc(j.porque) + '</p><div class="acts"><a class="btn line sm" href="/jurisprudencia?q=' + encodeURIComponent(e.numero || "") + '">Ver na base</a>' + (e.url ? '<a class="btn line sm" href="' + C.esc(e.url) + '" target="_blank" rel="noopener">Conferir no tribunal ↗</a>' : "") + "</div></div>";
     }).join("");
     var ind = ed.indicacao, indHtml = "";
     if (ind && ind.tipo === "curso" && cursos) indHtml = '<a class="curso" style="max-width:420px" href="' + C.esc(cursos.base + ind.slug + "?" + cursos.utm) + '" target="_blank" rel="noopener"><span class="rot">Indicação · curso WB Educação</span><b>' + C.esc(ind.nome) + '</b><span class="muted" style="font-size:14px">' + C.esc(ind.texto) + '</span><span class="ir">Ver na WB ↗</span></a>';
@@ -120,7 +120,7 @@
       '<div class="ed-nums"><div><b>' + n.casos + "</b><span>ações na semana (" + (n.casos >= n.semana_anterior ? "+" : "") + (n.casos - n.semana_anterior) + ")</span></div><div><b>" + n.presos + "</b><span>presos informados</span></div><div><b>" + n.ufs + "</b><span>estados</span></div><div><b>" + (n.bloqueio_rs ? C.fmtRS(n.bloqueio_rs) : "–") + "</b><span>bloqueios informados</span></div></div>" +
       "<p>" + C.esc(ed.editorial) + "</p><h2>Modalidades mais citadas</h2><ul>" + mods + "</ul>" +
       '<h2>Destaques do Radar</h2><ul class="news">' + dest + "</ul>" +
-      '<h2>Golpe da semana: ' + C.esc(ed.golpe.titulo) + "</h2><p>" + C.esc(ed.golpe.texto) + '</p><a class="btn line sm" href="prevencao.html#' + C.esc(ed.golpe.guia) + '">Ver o guia completo</a>' +
+      '<h2>Golpe da semana: ' + C.esc(ed.golpe.titulo) + "</h2><p>" + C.esc(ed.golpe.texto) + '</p><a class="btn line sm" href="/prevencao#' + C.esc(ed.golpe.guia) + '">Ver o guia completo</a>' +
       "<h2>Nos tribunais</h2>" + jur + (indHtml ? "<h2>Para se aprofundar</h2>" + indHtml : "") +
       '<p class="muted" style="font-size:13px;margin-top:24px">Fonte dos casos: Radar Ciber Brasil, pesquisa em fontes abertas. Os registros descrevem o que foi publicado e não implicam juízo sobre a culpa de ninguém.</p>';
   }

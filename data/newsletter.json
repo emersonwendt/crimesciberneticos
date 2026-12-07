@@ -1,8 +1,8 @@
 {
  "nome": "Boletim Crimes Cibernéticos",
  "frequencia": "semanal, às segundas",
- "email_form_url": "",
+ "email_form_url": "https://b9264012.sibforms.com/serve/MUIFAM9_aX9SNSMG-rXz6hbJau1gWQrTLplTXrp423uTn8ALsI0Ftzft3ake1yRTctRS1DysG8qZ385qWhkolokW8e8HsTIIhdJo4_d6VO_wLU_egjW5LDLzNzPx_rwZIMmj07nYIGeyvaWkSDOUh_HDZ3Yhh6zz9VLXxBN0dsbu5-UicwpOokyIfIFp_XTAD8iP14hiOTYvSebd0w==",
  "linkedin_newsletter_url": "",
  "whatsapp_canal_url": "",
- "obs": "Preencher os três endereços quando o Brevo (formulário de inscrição), a Newsletter do LinkedIn e o Canal do WhatsApp forem criados. Vazio = o site mostra 'em breve'."
+ "obs": "E-mail: formulário 'Inscrição no boletim' do Brevo (lista Boletim, confirmação dupla), ligado em 07/12/2026. Preencher LinkedIn e WhatsApp quando forem criados. Vazio = o site mostra 'em breve'."
 }

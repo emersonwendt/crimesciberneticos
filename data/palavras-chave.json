@@ -1,6 +1,45 @@
 {
   "versao": "2026-12-04",
   "uso": "Vocabulário controlado da seção Jurisprudência: orienta a coleta (termos de busca nos portais dos tribunais), a classificação (campo 'temas' de cada ementa) e a busca no site. Cada eixo traz termos de busca, sinônimos e os dispositivos legais típicos.",
+  "tesauro_uso": "Termos equivalentes: nas decisões e no site vale o 'preferido'; as 'variantes' continuam servindo de termo de busca nos portais e na busca do site (quem busca uma variante acha as decisões do termo preferido). Ao classificar uma decisão, grave em 'temas' só o preferido. O jur_gravar.py troca as variantes automaticamente. Não são equivalentes: 'registro não autorizado da intimidade' (art. 216-B CP, registrar a cena) e 'divulgação de cena íntima' (art. 218-C CP, divulgar); se a decisão tratar dos dois, grave os dois.",
+  "tesauro": [
+    {
+      "preferido": "redes sociais",
+      "variantes": ["rede social"]
+    },
+    {
+      "preferido": "invasão de dispositivo",
+      "variantes": ["invasão de dispositivo informático"]
+    },
+    {
+      "preferido": "computação em nuvem",
+      "variantes": ["nuvem"]
+    },
+    {
+      "preferido": "espelhamento de dados",
+      "variantes": ["espelhamento"]
+    },
+    {
+      "preferido": "pessoa idosa",
+      "variantes": ["idoso"]
+    },
+    {
+      "preferido": "perseguição",
+      "variantes": ["stalking", "cyberstalking"]
+    },
+    {
+      "preferido": "captura de tela",
+      "variantes": ["print"]
+    },
+    {
+      "preferido": "material de abuso sexual infantil",
+      "variantes": ["pornografia infantil"]
+    },
+    {
+      "preferido": "divulgação de cena íntima",
+      "variantes": ["pornografia de vingança", "divulgação de cena de nudez ou pornográfica sem autorização"]
+    }
+  ],
   "eixos": [
     {
       "id": "competencia",
@@ -53,8 +92,8 @@
     {
       "id": "violencia",
       "nome": "Violência digital",
-      "descricao": "Crimes contra a pessoa pela internet: perseguição, ameaça, divulgação de intimidade, crimes contra a honra, deepfakes, ameaças a escolas.",
-      "palavras": ["perseguição", "stalking", "cyberstalking", "ameaça", "ameaça a escola", "ataque a escola", "divulgação de cena íntima", "pornografia de vingança", "nudes", "sextorsão", "extorsão", "deepfake", "inteligência artificial", "montagem", "crimes contra a honra", "calúnia", "difamação", "injúria", "injúria racial", "discurso de ódio", "violência psicológica", "violência doméstica", "medida protetiva", "cyberbullying", "intimidação sistemática"],
+      "descricao": "Crimes contra a pessoa pela internet: perseguição, ameaça, registro e divulgação de intimidade, crimes contra a honra, deepfakes, ameaças a escolas.",
+      "palavras": ["perseguição", "stalking", "cyberstalking", "ameaça", "ameaça a escola", "ataque a escola", "registro não autorizado da intimidade", "divulgação de cena íntima", "pornografia de vingança", "nudes", "sextorsão", "extorsão", "deepfake", "inteligência artificial", "montagem", "crimes contra a honra", "calúnia", "difamação", "injúria", "injúria racial", "discurso de ódio", "violência psicológica", "violência doméstica", "medida protetiva", "cyberbullying", "intimidação sistemática"],
       "sinonimos": ["violência online", "violência de gênero online", "assédio virtual"],
       "dispositivos": ["art. 147 CP", "art. 147-A CP", "art. 147-B CP", "art. 218-C CP", "art. 216-B CP", "arts. 138 a 141, §3º, CP", "Lei 7.716/1989", "Lei 11.340/2006", "Lei 13.185/2015", "art. 146-A CP"]
     },

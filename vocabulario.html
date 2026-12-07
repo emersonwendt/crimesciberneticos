@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vocabulário da jurisprudência · Crimes Cibernéticos</title>
+<meta name="description" content="Os eixos e as palavras-chave usados para classificar as decisões sobre crimes cibernéticos, com os termos equivalentes e os dispositivos legais de cada eixo.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;1,8..60,500&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icones/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="assets/icones/icone-180.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#0d1626">
+<style>
+.voc-eixo h2{margin:0 0 4px;font-size:1.35rem}
+.voc-eixo .n{font-size:13px;color:var(--muted);margin:0 0 6px}
+.voc-eixo h3{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:16px 0 4px}
+.voc-eixo .tag b{font-weight:700;margin-left:4px;color:var(--juris)}
+.voc-eixo a.tag:hover{border-color:var(--juris)}
+.voc-eq{width:100%;border-collapse:collapse;font-size:15px}
+.voc-eq th,.voc-eq td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.voc-eq th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.voc-idx{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.voc-idx .chip{text-decoration:none}
+</style>
+<!-- seo -->
+<link rel="canonical" href="https://crimesciberneticos.com.br/vocabulario">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:site_name" content="Crimes Cibernéticos">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://crimesciberneticos.com.br/vocabulario">
+<meta property="og:title" content="Vocabulário da jurisprudência · Crimes Cibernéticos">
+<meta property="og:description" content="Os eixos e as palavras-chave usados para classificar as decisões sobre crimes cibernéticos, com os termos equivalentes e os dispositivos legais de cada eixo.">
+<meta property="og:image" content="https://crimesciberneticos.com.br/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Crimes Cibernéticos: prevenção, radar de notícias e jurisprudência sobre crimes cibernéticos no Brasil">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Vocabulário da jurisprudência · Crimes Cibernéticos">
+<meta name="twitter:description" content="Os eixos e as palavras-chave usados para classificar as decisões sobre crimes cibernéticos, com os termos equivalentes e os dispositivos legais de cada eixo.">
+<meta name="twitter:image" content="https://crimesciberneticos.com.br/assets/og.png">
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<!-- /seo -->
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header id="topo"></header>
+<section class="hero sm"><div class="wrap"><div class="kicker">Jurisprudência</div><h1>Vocabulário da jurisprudência</h1></div></section>
+<main id="conteudo">
+<section class="sec"><div class="wrap">
+  <div class="prose">
+    <p>Cada decisão da <a href="/jurisprudencia">base de jurisprudência</a> recebe um eixo temático e algumas palavras-chave. Esta página mostra o vocabulário usado nessa classificação: os eixos, os termos de cada um, os sinônimos que a busca também reconhece e os dispositivos legais mais citados.</p>
+    <p>Quando dois termos dizem a mesma coisa, o site usa só um deles (o termo preferido). Assim, quem procura “stalking” encontra as decisões marcadas como “perseguição”, e o filtro de temas não repete a mesma ideia com grafias diferentes. O número ao lado de cada termo é a quantidade de decisões que o usam; clique para ver essas decisões.</p>
+  </div>
+  <nav class="voc-idx" id="idx" aria-label="Eixos"></nav>
+</div></section>
+<section class="sec" style="padding-top:0"><div class="wrap"><div class="grid g2" id="eixos"><p class="muted">Carregando o vocabulário…</p></div></div></section>
+<section class="sec" style="padding-top:0"><div class="wrap prose">
+  <h2 id="equivalentes">Termos equivalentes</h2>
+  <p>Variantes que o site troca automaticamente pelo termo preferido, na classificação e na busca.</p>
+  <div id="eq"></div>
+  <p class="muted" style="font-size:13.5px;margin-top:24px">O vocabulário é revisto pela curadoria (Emerson Wendt e Willian Wistuba) conforme a base cresce. Os dados brutos estão em <a href="/data/palavras-chave.json">palavras-chave.json</a>.</p>
+</div></section>
+</main>
+<footer id="rodape"></footer>
+<script src="assets/site.js"></script>
+<script>
+(async function () {
+  var C = window.CC, $ = function (id) { return document.getElementById(id); };
+  var VOC, EM = [];
+  try { VOC = await C.json("data/palavras-chave.json"); } catch (e) { $("eixos").innerHTML = '<p class="empty">Não foi possível carregar o vocabulário.</p>'; return; }
+  try { EM = await C.jur(); } catch (e) {}
+  var TS = C.tesauro(VOC);
+  var ALIAS = { "responsabilidade civil": "provedores", "provedores e remocao": "provedores", "organizacoes e lavagem": "organizacoes" };
+  function eixoId(nome) {
+    var n = C.norm(nome);
+    if (ALIAS[n]) return ALIAS[n];
+    var e = VOC.eixos.find(function (x) { return C.norm(x.nome) === n; });
+    return e ? e.id : C.slug(nome);
+  }
+  var porE = {}, porT = {};
+  EM.forEach(function (e) {
+    var id = eixoId(e.eixo || ""); porE[id] = (porE[id] || 0) + 1;
+    TS.temas(e.temas).forEach(function (t) { porT[t] = (porT[t] || 0) + 1; });
+  });
+  function tag(t) {
+    var n = porT[t] || 0, vs = TS.variantes(t);
+    var tit = vs.length ? ' title="também: ' + C.esc(vs.join(", ")) + '"' : "";
+    if (!n) return '<span class="tag"' + tit + ">" + C.esc(t) + "</span>";
+    return '<a class="tag" href="/jurisprudencia?tema=' + encodeURIComponent(t) + '"' + tit + ">" + C.esc(t) + "<b>" + n + "</b></a>";
+  }
+  function lista(arr) { return '<div class="tags">' + arr.map(function (x) { return '<span class="tag">' + C.esc(x) + "</span>"; }).join("") + "</div>"; }
+  $("idx").innerHTML = VOC.eixos.map(function (x) { return '<a class="chip" href="#' + C.esc(x.id) + '">' + C.esc(x.nome) + "</a>"; }).join("") + '<a class="chip" href="#equivalentes">Termos equivalentes</a>';
+  $("eixos").innerHTML = VOC.eixos.map(function (x) {
+    var termos = TS.temas(x.palavras), n = porE[x.id] || 0;
+    var sin = TS.temas(x.sinonimos).filter(function (s) { return termos.indexOf(s) < 0; });
+    return '<article class="card voc-eixo" id="' + C.esc(x.id) + '"><h2>' + C.esc(x.nome) + "</h2>" +
+      '<p class="n">' + (n ? '<a href="/jurisprudencia?eixo=' + encodeURIComponent(x.id) + '">' + C.plural(n, "decisão", "decisões") + "</a>" : "ainda sem decisões na base") + "</p>" +
+      "<p>" + C.esc(x.descricao || "") + "</p>" +
+      "<h3>Palavras-chave</h3>" + '<div class="tags">' + termos.map(tag).join("") + "</div>" +
+      (sin.length ? "<h3>A busca também reconhece</h3>" + lista(sin) : "") +
+      ((x.dispositivos || []).length ? "<h3>Dispositivos</h3>" + lista(x.dispositivos) : "") +
+      "</article>";
+  }).join("");
+  var eq = VOC.tesauro || [];
+  $("eq").innerHTML = eq.length ? '<table class="voc-eq"><thead><tr><th>Termo preferido</th><th>Variantes</th></tr></thead><tbody>' +
+    eq.map(function (g) { return "<tr><td><b>" + C.esc(g.preferido) + "</b></td><td>" + C.esc((g.variantes || []).join(", ")) + "</td></tr>"; }).join("") +
+    "</tbody></table>" : '<p class="muted">Nenhuma equivalência cadastrada.</p>';
+  if (location.hash) { var a = document.getElementById(location.hash.slice(1)); if (a) a.scrollIntoView(); }
+})();
+</script>
+</body>
+</html>

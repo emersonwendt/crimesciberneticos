@@ -95,7 +95,7 @@
       return !q || C.norm([g.titulo, g.resumo, g.sinais.join(" "), g.protecao.join(" "), g.modalidades.join(" ")].join(" ")).indexOf(q) >= 0;
     }).map(function (g, i) {
       var n = g.modalidades.reduce(function (s, m) { return s + (cont[m] || 0); }, 0);
-      var radar = g.modalidades.map(function (m) { return '<a class="tag radar" href="radar.html?mod=' + encodeURIComponent(m) + '">' + C.esc(m) + "</a>"; }).join("");
+      var radar = g.modalidades.map(function (m) { return '<a class="tag radar" href="/radar?mod=' + encodeURIComponent(m) + '">' + C.esc(m) + "</a>"; }).join("");
       return '<details class="card guia" id="' + g.id + '"><summary><span class="n">' + String(P.guias.indexOf(g) + 1).padStart(2, "0") + '</span><div><h3>' + C.esc(g.titulo) + "</h3><p>" + C.esc(g.resumo) + "</p></div>" +
         '<span class="seta" aria-hidden="true">▾</span></summary><div class="corpo">' +
         '<div class="c-sinais"><h4>Sinais de alerta</h4><ul>' + li(g.sinais) + "</ul></div>" +

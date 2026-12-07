@@ -1,6 +1,6 @@
 {
-  "versao": "2026-12-04",
-  "fonte": "Catálogo de wbeduca.com.br/pt em 04/12/2026 (sem preços nem descontos, que mudam)",
+  "versao": "2026-12-07",
+  "fonte": "Catálogo de wbeduca.com.br/pt e /pt/cursos em 07/12/2026 (sem preços nem descontos, que mudam)",
   "base": "https://wbeduca.com.br/pt/cursos/",
   "utm": "utm_source=crimesciberneticos&utm_medium=referral&utm_campaign=site-crimesciberneticos",
   "catalogo": "https://wbeduca.com.br/pt/cursos",
@@ -13,7 +13,8 @@
     { "slug": "pos-graduacao-em-inteligencia-artificial-aplicada-a-investigacao-digital", "nome": "Inteligência Artificial Aplicada à Investigação Digital" },
     { "slug": "pos-graduacao-em-investigacao-forense-aplicada-a-dispositivos-moveis-iot", "nome": "Investigação Forense Aplicada a Dispositivos Móveis e IoT" },
     { "slug": "pos-graduacao-em-inteligencia-e-enfrentamento-ao-crime-organizado-turma-2", "nome": "Inteligência e Enfrentamento ao Crime Organizado" },
-    { "slug": "pos-graduacao-em-seguranca-ofensiva", "nome": "Segurança Ofensiva (OffSec)" }
+    { "slug": "pos-graduacao-em-seguranca-ofensiva", "nome": "Segurança Ofensiva (OffSec)" },
+    { "slug": "pos-graduacao-em-inteligencia-cibernetica", "nome": "Inteligência Cibernética" }
   ],
   "areas": [
     {
@@ -33,7 +34,8 @@
         { "slug": "curso-de-tor-como-framework-de-investigacao-inteligencia-e-privacidade-2a-edicao", "nome": "Tor como Framework de Investigação, Inteligência e Privacidade" },
         { "slug": "curso-de-pedidos-emergenciais-para-policiais-e-agentes-de-inteligencia", "nome": "Pedidos Emergenciais para Policiais e Agentes de Inteligência" },
         { "slug": "trilha-de-investigacao-digital-para-policiais-e-servidores-do-ministerio-publico", "nome": "Trilha de Investigação Digital para Policiais e Servidores do MP" },
-        { "slug": "masterclass-recuperacao-de-dispositivos-eletronicos-roubados-ou-furtados", "nome": "Masterclass Recuperação de Dispositivos Roubados ou Furtados" }
+        { "slug": "masterclass-recuperacao-de-dispositivos-eletronicos-roubados-ou-furtados", "nome": "Masterclass Recuperação de Dispositivos Roubados ou Furtados" },
+        { "slug": "combo-investigacao-na-deep-e-dark-web", "nome": "Combo Investigação na Deep e Dark Web" }
       ]
     },
     {
@@ -64,6 +66,7 @@
       "desc": "Coleta e análise de informação em fontes abertas, redes sociais, geolocalização, análise de vínculos e inteligência patrimonial.",
       "cursos": [
         { "slug": "fundamentos-em-osint", "nome": "Fundamentos em OSINT" },
+        { "slug": "curso-de-inteligencia-e-investigacao-em-fontes-abertas-osint-10a-edicao", "nome": "Inteligência e Investigação em Fontes Abertas (OSINT), 10ª edição" },
         { "slug": "combo-osint-essencial", "nome": "Combo OSINT Essencial" },
         { "slug": "combo-especial-em-osint-geoint-e-imint", "nome": "Combo Especialista em OSINT, GEOINT e IMINT" },
         { "slug": "osint-by-browser-padroes-pivos-e-cadeia-de-custodia", "nome": "OSINT by Browser: padrões, pivôs e cadeia de custódia" },
@@ -88,7 +91,8 @@
       "cursos": [
         { "slug": "antifraude-360-fraudprevention", "nome": "Antifraude 360 (#FraudPrevention)" },
         { "slug": "curso-de-remocao-de-conteudo-da-na-internet", "nome": "Remoção de Conteúdo na Internet" },
-        { "slug": "trilha-de-seguranca-cibernetica", "nome": "Trilha de Segurança Cibernética" }
+        { "slug": "trilha-de-seguranca-cibernetica", "nome": "Trilha de Segurança Cibernética" },
+        { "slug": "curso-de-analise-de-malware", "nome": "Análise de Malware" }
       ]
     }
   ],
@@ -97,6 +101,11 @@
     { "slug": "ebook-tratado-de-osint-volume-i-tecnicas-de-inteligencia-e-investigacao-e-limites-eticos-e-legais", "nome": "Tratado de OSINT, v. I" },
     { "slug": "ebook-tratado-de-investigacao-forense", "nome": "Tratado de Investigação Forense" },
     { "slug": "ebook-inteligencia-artificial-na-investigacao-criminal", "nome": "Inteligência Artificial na Investigação Criminal" },
-    { "slug": "ebook-osint-ferramentas-metodologias", "nome": "OSINT: ferramentas & metodologias" }
+    { "slug": "ebook-osint-ferramentas-metodologias", "nome": "OSINT: ferramentas & metodologias" },
+    { "slug": "ebook-osint-by-browser-o-poder-das-extensoes", "nome": "OSINT by Browser: o poder das extensões" },
+    { "slug": "ebook-shell-script-para-osint", "nome": "Shell Script para OSINT" },
+    { "slug": "ebook-tiktok-intelligence", "nome": "TikTok Intelligence" },
+    { "slug": "ebook-law-enforcement-guia-de-contatos-para-forcas-de-seguranca-publica", "nome": "Law Enforcement: guia de contatos para Forças de Segurança Pública" },
+    { "slug": "adb-book-o-guia-definitivo-da-maior-ferramenta-hacking-de-android", "nome": "ADB Book: o guia do Android Debug Bridge" }
   ]
 }

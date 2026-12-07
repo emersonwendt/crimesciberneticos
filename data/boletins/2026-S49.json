@@ -1,0 +1,136 @@
+{
+ "id": "2026-S49",
+ "numero": 2,
+ "periodo_inicio": "2026-11-30",
+ "periodo_fim": "2026-12-06",
+ "publicado_em": "2026-12-07",
+ "titulo": "Fraude bancária e exploração sexual infantil online lideram a semana; operação no MS cumpre 16 prisões contra golpes na venda de veículos",
+ "linha_fina": "De 30 de novembro a 6 de dezembro, o Radar registrou 43 ações policiais e judiciais contra crimes cibernéticos em 18 estados.",
+ "numeros": {
+  "casos": 43,
+  "semana_anterior": 46,
+  "presos": 63,
+  "ufs": 18,
+  "bloqueio_rs": 104650854.89,
+  "modalidades": [
+   [
+    "Fraude bancária / conta laranja",
+    10
+   ],
+   [
+    "Exploração sexual infantil online",
+    10
+   ],
+   [
+    "Marketplace / loja falsa",
+    6
+   ],
+   [
+    "Clonagem de WhatsApp / perfil falso",
+    4
+   ],
+   [
+    "Invasão de sistemas / dispositivos",
+    4
+   ]
+  ],
+  "ufs_top": [
+   [
+    "SP",
+    9
+   ],
+   [
+    "PR",
+    5
+   ],
+   [
+    "DF",
+    5
+   ]
+  ]
+ },
+ "editorial": "A semana teve volume próximo ao da anterior (43 notícias, ante 46) e um empate no topo: a fraude bancária com uso de contas de terceiros e a exploração sexual infantil online, com 10 notícias cada. Os golpes em marketplaces e lojas virtuais falsas vieram em seguida, com 6, e os bloqueios somaram R$ 104,7 milhões, a maior parte numa investigação sobre divulgação de apostas ilegais. Os números refletem o que foi noticiado com ação de autoridade, não o total de crimes, e cada registro descreve o que foi publicado, sem juízo sobre a culpa de ninguém.",
+ "destaques": [
+  {
+   "codigo": "C1816",
+   "data": "2026-12-01",
+   "uf": "MS",
+   "municipio": "Campo Grande",
+   "orgao": "MPMS",
+   "titulo": "MPMS deflagra Operação Marketfake contra grupos suspeitos de golpes na venda de veículos pela internet a partir de presídio",
+   "resumo": "Segundo o MPMS, três grupos que atuariam de dentro de um presídio de Campo Grande copiariam anúncios reais de veículos na internet para enganar compradores e vendedores, com valores enviados a contas de terceiros; foram cumpridos 16 mandados de prisão preventiva e 8 de busca.",
+   "fonte": "g1 MS",
+   "url": "https://g1.globo.com/ms/mato-grosso-do-sul/noticia/2026/12/01/de-dentro-de-presidio-grupos-tentaram-aplicar-mais-de-360-golpes-na-venda-de-veiculos-pela-internet.ghtml",
+   "nota": "Golpes em marketplaces e lojas falsas foram a terceira modalidade da semana; veja o guia de prevenção."
+  },
+  {
+   "codigo": "C1841",
+   "data": "2026-12-04",
+   "uf": "DF",
+   "municipio": "Brasília",
+   "orgao": "PCSP",
+   "titulo": "Casal investigado na Operação Jogo de Influência por divulgação de apostas ilegais é preso após deportação",
+   "resumo": "Segundo a investigação da Deic de São José do Rio Preto, com cooperação internacional, um casal suspeito de promover plataformas de apostas ilegais e lavar valores foi preso pela PF em Brasília ao desembarcar; a Justiça teria determinado bloqueio de ativos.",
+   "fonte": "g1",
+   "url": "https://g1.globo.com/sp/sao-jose-do-rio-preto-aracatuba/noticia/2026/12/04/prisao-influenciadora-esquema-apostas.ghtml",
+   "nota": "O caso responde por R$ 86 milhões dos R$ 104,7 milhões bloqueados na semana."
+  },
+  {
+   "codigo": "C1831",
+   "data": "2026-12-02",
+   "uf": "AM",
+   "municipio": "Manaus",
+   "orgao": "PF",
+   "titulo": "PF deflagra operações Carteira Sombria e Pharos Digital em Manaus contra exploração sexual infantil online",
+   "resumo": "A Polícia Federal cumpriu mandados de busca em Manaus contra suspeitos de exploração sexual infantil online; dois investigados foram presos em flagrante durante as diligências.",
+   "fonte": "Polícia Federal",
+   "url": "https://www.gov.br/pf/pt-br/assuntos/noticias/2026/12/policia-federal-deflagra-operacoes-carteira-sombria-e-pharos-digital-contra-o-abuso-sexual-infantojuvenil-em-manaus-am",
+   "nota": "A exploração sexual infantil online dividiu a liderança da semana, com 10 notícias de ação policial."
+  },
+  {
+   "codigo": "C1835",
+   "data": "2026-12-02",
+   "uf": "PR",
+   "municipio": "Curitiba",
+   "orgao": "PCPR",
+   "titulo": "Polícia Civil do PR cumpre 71 mandados no PR, CE e RN contra grupo suspeito do golpe do falso advogado",
+   "resumo": "Segundo a Polícia Civil do Paraná, a Delegacia de Estelionato de Curitiba conduz investigação sobre grupo suspeito de aplicar o golpe do falso advogado em diferentes estados; um dos investigados teria movimentado mais de R$ 3,2 milhões.",
+   "fonte": "Banda B",
+   "url": "https://www.bandab.com.br/seguranca/golpe-falso-advogado-operacao-71-mandados-parana/",
+   "nota": "Na mesma semana, a Polícia Civil do RJ também agiu contra o golpe do falso advogado."
+  },
+  {
+   "codigo": "C1852",
+   "data": "2026-12-01",
+   "uf": "PE",
+   "municipio": "São José do Egito",
+   "orgao": "PCBA",
+   "titulo": "Polícia Civil da BA deflagra Operação Falso Mercado contra suposta falsa corretora de investimentos",
+   "resumo": "Segundo a Polícia Civil da Bahia, com apoio da Polícia Civil de Pernambuco, o grupo investigado usaria plataformas digitais, aplicativos e uma falsa corretora para oferecer supostos investimentos e desviar os valores; cinco pessoas foram presas e houve bloqueio de criptomoedas.",
+   "fonte": "Correio",
+   "url": "https://www.correio24horas.com.br/bahia/falsa-corretora-usava-acoes-e-petrodolares-para-aplicar-golpe-de-r-200-milhoes-na-bahia-1226",
+   "nota": ""
+  }
+ ],
+ "golpe": {
+  "guia": "loja-falsa",
+  "titulo": "Loja falsa e golpe em marketplace",
+  "texto": "Anúncios com preço muito abaixo do mercado, lojas sem CNPJ verificável e vendedores que tiram a conversa da plataforma para receber por Pix fora dela são os sinais mais comuns. Pague dentro da plataforma, que oferece mediação, e prefira cartão a Pix em lojas desconhecidas. Na venda de usados, desconfie de comprovantes enviados por imagem e confira o saldo."
+ },
+ "jurisprudencia": [
+  {
+   "id": "tjsp-apcrim-0013261-70-2025",
+   "porque": "Trata de grupo que clona sites de empresas e espalha os valores em contas de terceiros, padrão das lojas falsas e da fraude bancária da semana."
+  },
+  {
+   "id": "tjdft-apr-0713651-26-2023",
+   "porque": "Julga o golpe do anúncio falso de venda de veículo, o mesmo da Operação Marketfake: quem cede ou opera a conta que recebe os valores responde pela fraude eletrônica, mesmo sem contato com a vítima."
+  }
+ ],
+ "indicacao": {
+  "tipo": "livro",
+  "asin": "6597563522",
+  "nome": "Tratado de Investigação Digital, v. I: prova, técnica e ferramentas",
+  "texto": "Para quem investiga fraudes eletrônicas e precisa preservar a prova digital."
+ }
+}

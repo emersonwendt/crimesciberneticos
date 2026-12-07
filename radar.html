@@ -87,7 +87,7 @@
     var tags = c.mods.map(function (m) { return '<span class="tag radar">' + C.esc(m) + "</span>"; }).join("");
     if (c.operacao) tags += '<span class="tag">Op. ' + C.esc(c.operacao) + "</span>";
     var nums = [];
-    if (c.presos != null) nums.push(C.fmtN(c.presos) + " presos");
+    if (c.presos != null) nums.push(C.plural(c.presos, "preso", "presos"));
     if (c.prejuizo != null) nums.push(C.fmtRS(c.prejuizo) + " de prejuízo");
     if (c.bloqueio != null) nums.push(C.fmtRS(c.bloqueio) + " bloqueados");
     return '<li><div class="meta"><span>' + C.fmtD(c.data) + "</span><span>" + C.esc((c.mun ? c.mun + " / " : "") + c.uf) + "</span><span>" + C.esc(TIPOS[c.tipo] || c.tipo || "") + "</span>" + (c.orgao ? "<span>" + C.esc(c.orgao) + "</span>" : "") + "<span>" + C.esc(c.id) + "</span></div>" +

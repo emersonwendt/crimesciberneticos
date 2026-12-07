@@ -54,7 +54,7 @@
         <div class="card" id="lista"></div>
       </div>
       <div>
-        <h3><a href="livros.html" style="color:inherit">Livros</a> <a href="livros.html" style="font:600 13px var(--f-sans);margin-left:6px">ver todos</a></h3>
+        <h3><a href="/livros" style="color:inherit">Livros</a> <a href="/livros" style="font:600 13px var(--f-sans);margin-left:6px">ver todos</a></h3>
         <div class="card" id="livros"></div>
       </div>
     </div>
@@ -73,7 +73,7 @@
   var A = await C.json("data/artigos.json"), sel = "";
   $("revista").innerHTML = '<div class="kicker">' + C.esc(A.revista.status) + "</div><h2>" + C.esc(A.revista.nome) + "</h2><p>" + C.esc(A.revista.texto) + "</p>";
   var tipos = []; A.artigos.forEach(function (a) { if (tipos.indexOf(a.tipo) < 0) tipos.push(a.tipo); });
-  $("tipos").innerHTML = '<button class="chip" data-t="" aria-pressed="true">Todos</button>' + tipos.map(function (t) { return '<button class="chip" data-t="' + C.esc(t) + '" aria-pressed="false">' + C.esc(t) + "</button>"; }).join("") + '<a class="chip" href="livros.html" style="text-decoration:none">Livros</a>';
+  $("tipos").innerHTML = '<button class="chip" data-t="" aria-pressed="true">Todos</button>' + tipos.map(function (t) { return '<button class="chip" data-t="' + C.esc(t) + '" aria-pressed="false">' + C.esc(t) + "</button>"; }).join("") + '<a class="chip" href="/livros" style="text-decoration:none">Livros</a>';
   $("tipos").addEventListener("click", function (ev) { var b = ev.target.closest(".chip"); if (!b) return; sel = b.dataset.t; $("tipos").querySelectorAll(".chip").forEach(function (c) { c.setAttribute("aria-pressed", String(c === b)); }); render(); });
   function render() {
     $("lista").innerHTML = A.artigos.filter(function (a) { return !sel || a.tipo === sel; }).map(function (a) {
