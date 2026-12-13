@@ -57,9 +57,9 @@
       <select id="f-ord" aria-label="Ordem"><option value="desc">Mais recentes</option><option value="asc">Mais antigas</option></select>
     </div>
     <div class="tags" id="sugestoes" style="margin:-4px 0 16px"></div>
-    <div class="count" id="count"></div>
+    <div class="count-bar"><div class="count" id="count" aria-live="polite"></div><div class="exportar" id="exportar" hidden><span class="muted">Baixar o recorte:</span><button class="btn line sm" data-fmt="csv">CSV</button><button class="btn line sm" data-fmt="json">JSON</button><a href="/termos#arquivos" class="muted">condições de uso</a></div></div>
     <div id="lista"><p class="load">Carregando a base…</p></div>
-    <p class="muted" style="font-size:13.5px;margin-top:24px">Decisões judiciais não são protegidas por direito autoral (Lei 9.610/1998, art. 8º, IV). A tese em destaque é uma síntese editorial; prevalece sempre o texto oficial. Cada decisão traz um selo: <b>Revisado pela curadoria</b> (lida por Emerson Wendt ou Willian Wistuba), <b>Conferido na fonte oficial</b> (número, data e ementa checados no site do tribunal) ou <b>Mapeado por IA, sem revisão</b> (leitura e classificação automáticas, ainda sem conferência humana; confira no tribunal antes de citar). Para o vocabulário usado na classificação, veja <a href="/vocabulario">palavras-chave por eixo</a>.</p>
+    <p class="muted" style="font-size:13.5px;margin-top:24px">Decisões judiciais não são protegidas por direito autoral (Lei 9.610/1998, art. 8º, IV). A tese em destaque é uma síntese editorial; prevalece sempre o texto oficial. Cada decisão traz um selo: <b>Revisado pela curadoria</b> (lida por Emerson Wendt ou Willian Wistuba), <b>Conferido na fonte oficial</b> (número, data e ementa checados no site do tribunal) ou <b>Mapeado por IA, sem revisão</b> (leitura e classificação automáticas, ainda sem conferência humana; confira no tribunal antes de citar). Para o vocabulário usado na classificação, veja <a href="/vocabulario">palavras-chave por eixo</a>. Viu um erro numa decisão? Use o link <b>Reportar erro</b> do próprio cartão ou escreva para <a href="mailto:sugestoes@crimesciberneticos.com.br">sugestoes@crimesciberneticos.com.br</a> com o número do processo. O recorte filtrado pode ser baixado em CSV ou JSON, com a forma de citar e o aviso de direitos; veja os <a href="/termos#arquivos">termos de uso</a>.</p>
   </div>
 </section>
 </main>
@@ -130,7 +130,7 @@
       (txt ? '<div class="txt fechado" id="t' + i + '">' + C.esc(txt) + "</div>" : "") +
       '<div class="cit">' + C.esc(citacao(e)) + "</div>" +
       '<div class="tags"><span class="tag juris">' + C.esc(e.eixo || "") + "</span>" + (e.temas || []).map(function (t) { return '<a href="#" class="tag" data-t="' + C.esc(t) + '">' + C.esc(t) + "</a>"; }).join("") + (e.dispositivos || []).map(function (d) { return '<span class="tag">' + C.esc(d) + "</span>"; }).join("") + "</div>" +
-      '<div class="acts">' + (txt.length > 380 ? '<button class="btn line sm" data-ver="t' + i + '">Ver mais</button>' : "") + '<button class="btn line sm" data-copiar="' + i + '">Copiar</button>' + linkBtn(e.url) + "</div></article>";
+      '<div class="acts">' + (txt.length > 380 ? '<button class="btn line sm" data-ver="t' + i + '">Ver mais</button>' : "") + '<button class="btn line sm" data-copiar="' + i + '">Copiar</button>' + linkBtn(e.url) + '<span class="rep-wrap">' + C.reportar("decisão " + [e.tribunal, e.classe, e.numero].filter(Boolean).join(" "), e.id ? "id " + e.id : "") + "</span></div></article>";
   }
   function linkBtn(url) {
     if (!url) return "";
@@ -152,11 +152,24 @@
       return palavras.every(function (w) { return e._busca.indexOf(w) >= 0; });
     }).sort(function (a, b) { var x = a.data_julgamento || "", y = b.data_julgamento || ""; return ord === "asc" ? (x < y ? -1 : 1) : (x < y ? 1 : -1); });
     $("count").textContent = filtr.length + " de " + EM.length + " ementas";
+    $("exportar").hidden = !filtr.length;
     $("lista").innerHTML = filtr.map(card).join("") || '<p class="empty">Nenhuma ementa encontrada. Tente outra palavra-chave ou limpe os filtros.</p>';
     sugestoes();
     var s = new URLSearchParams(); if ($("f-q").value.trim()) s.set("q", $("f-q").value.trim()); if (eixoSel) s.set("eixo", eixoSel); if (tr) s.set("trib", tr); if (tm) s.set("tema", tm); if (st) s.set("sit", st);
     history.replaceState(null, "", location.pathname + (s.toString() ? "?" + s : ""));
   }
+  $("exportar").addEventListener("click", function (ev) {
+    var b = ev.target.closest("[data-fmt]"); if (!b) return;
+    var f = [];
+    if ($("f-q").value.trim()) f.push("busca \"" + $("f-q").value.trim() + "\"");
+    if (eixoSel) f.push("eixo " + (nomes[eixoSel] || eixoSel));
+    if ($("f-trib").value) f.push("tribunal " + $("f-trib").value);
+    if ($("f-tema").value) f.push("palavra-chave " + $("f-tema").value);
+    if ($("f-st").value) f.push("situação " + C.JUR_STATUS[$("f-st").value].rot);
+    C.exportar({ base: "Base de jurisprudência sobre crimes cibernéticos", arquivo: "crimesciberneticos-jurisprudencia", formato: b.dataset.fmt, filtros: f.join("; "),
+      colunas: [["id", "Id"], ["tribunal", "Tribunal"], ["orgao", "Órgão julgador"], ["classe", "Classe"], ["numero", "Número"], ["relator", "Relator"], ["data_julgamento", "Data do julgamento"], ["data_publicacao", "Data da publicação"], ["eixo", "Eixo"], ["temas", "Palavras-chave"], ["dispositivos", "Dispositivos"], ["teses", "Teses (síntese editorial)"], ["ementa", "Ementa"], ["situacao", "Situação"], ["citacao", "Citação"], ["url", "Link oficial"]],
+      linhas: filtr.map(function (e) { return { id: e.id, tribunal: e.tribunal, orgao: e.orgao, classe: e.classe, numero: e.numero, relator: e.relator, data_julgamento: e.data_julgamento, data_publicacao: e.data_publicacao, eixo: e.eixo, temas: e.temas, dispositivos: e.dispositivos, teses: e.teses, ementa: e.ementa, situacao: (C.JUR_STATUS[e.status] || {}).rot || e.status, citacao: citacao(e), url: e.url }; }) });
+  });
   $("lista").addEventListener("click", function (ev) {
     var v = ev.target.closest("[data-ver]"), c = ev.target.closest("[data-copiar]"), t = ev.target.closest("[data-t]");
     if (v) { var el = $(v.dataset.ver), f = el.classList.toggle("fechado"); v.textContent = f ? "Ver mais" : "Ver menos"; }

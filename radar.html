@@ -56,10 +56,10 @@
     </div>
     <div class="sec-head" style="margin:6px 0 12px"><div><div class="kicker">Mapa de calor</div><h2>Onde as ações foram noticiadas</h2><p>O mapa segue os filtros acima (período, modalidade e busca). Escolha um estado para filtrar a lista.</p></div></div>
     <div id="mapa"></div>
-    <div class="count" id="count"></div>
+    <div class="count-bar"><div class="count" id="count" aria-live="polite"></div><div class="exportar" id="exportar" hidden><span class="muted">Baixar o recorte:</span><button class="btn line sm" data-fmt="csv">CSV</button><button class="btn line sm" data-fmt="json">JSON</button><a href="/termos#arquivos" class="muted">condições de uso</a></div></div>
     <ul class="news" id="lista"><li class="load">Carregando o radar…</li></ul>
     <div style="text-align:center;margin-top:16px"><button class="btn line" id="mais" hidden>Mostrar mais</button></div>
-    <p class="muted" style="font-size:13.5px;margin-top:24px">Dados: Radar Ciber Brasil (ecossistema OsintHunters Brasil), pesquisa em fontes abertas, sem caráter oficial. Encontrou um erro? Escreva para o projeto informando o código do caso.</p>
+    <p class="muted" style="font-size:13.5px;margin-top:24px">Dados: Radar Ciber Brasil (ecossistema OsintHunters Brasil), pesquisa em fontes abertas, sem caráter oficial. Encontrou um erro? Use o link <b>Reportar erro</b> do próprio registro ou escreva para <a href="mailto:sugestoes@crimesciberneticos.com.br">sugestoes@crimesciberneticos.com.br</a> com o código do caso. O recorte filtrado pode ser baixado em CSV ou JSON, com a forma de citar e o aviso de direitos; veja os <a href="/termos#arquivos">termos de uso</a>.</p>
   </div>
 </section>
 </main>
@@ -92,13 +92,26 @@
     if (c.bloqueio != null) nums.push(C.fmtRS(c.bloqueio) + " bloqueados");
     return '<li><div class="meta"><span>' + C.fmtD(c.data) + "</span><span>" + C.esc((c.mun ? c.mun + " / " : "") + c.uf) + "</span><span>" + C.esc(TIPOS[c.tipo] || c.tipo || "") + "</span>" + (c.orgao ? "<span>" + C.esc(c.orgao) + "</span>" : "") + "<span>" + C.esc(c.id) + "</span></div>" +
       '<div class="t">' + C.esc(c.titulo) + '</div><p class="r">' + C.esc(c.resumo) + "</p>" + (nums.length ? '<p class="r" style="margin-top:4px"><b>' + nums.join(" · ") + "</b></p>" : "") +
-      '<div class="tags">' + tags + '</div><div class="src"><a href="' + C.esc(c.link) + '" target="_blank" rel="noopener noreferrer">' + C.esc(c.fonte || "Fonte") + " ↗</a>" + (c.link2 ? ' · <a href="' + C.esc(c.link2) + '" target="_blank" rel="noopener noreferrer">2ª fonte ↗</a>' : "") + "</div></li>";
+      '<div class="tags">' + tags + '</div><div class="src"><a href="' + C.esc(c.link) + '" target="_blank" rel="noopener noreferrer">' + C.esc(c.fonte || "Fonte") + " ↗</a>" + (c.link2 ? ' · <a href="' + C.esc(c.link2) + '" target="_blank" rel="noopener noreferrer">2ª fonte ↗</a>' : "") + " · " + C.reportar("caso " + c.id, c.titulo) + "</div></li>";
   }
   function render() {
     $("lista").innerHTML = filtrados.slice(0, n).map(item).join("") || '<li class="empty">Nenhuma notícia neste recorte. Amplie o período ou limpe os filtros.</li>';
     $("count").textContent = C.fmtN(filtrados.length) + " notícias no recorte" + (filtrados.length > n ? " · mostrando " + n : "");
     $("mais").hidden = filtrados.length <= n;
+    $("exportar").hidden = !filtrados.length;
   }
+  var TIPO_ROT = TIPOS;
+  $("exportar").addEventListener("click", function (ev) {
+    var b = ev.target.closest("[data-fmt]"); if (!b) return;
+    var f = [];
+    if ($("f-q").value.trim()) f.push("busca \"" + $("f-q").value.trim() + "\"");
+    if ($("f-mod").value) f.push("modalidade " + $("f-mod").value);
+    if ($("f-uf").value) f.push("UF " + $("f-uf").value);
+    f.push($("f-per").value ? "últimos " + $("f-per").value + " dias" : "toda a base");
+    C.exportar({ base: "Radar de notícias (dados do Radar Ciber Brasil)", arquivo: "crimesciberneticos-radar", formato: b.dataset.fmt, filtros: f.join("; "),
+      colunas: [["codigo", "Código"], ["data", "Data"], ["uf", "UF"], ["municipio", "Município"], ["tipo", "Tipo de ação"], ["orgao", "Órgão"], ["operacao", "Operação"], ["modalidades", "Modalidades"], ["presos", "Presos"], ["prejuizo_rs", "Prejuízo (R$)"], ["bloqueio_rs", "Bloqueio (R$)"], ["titulo", "Título"], ["resumo", "Resumo"], ["fonte", "Fonte"], ["link", "Link"], ["link2", "2ª fonte"], ["endereco_no_site", "Endereço no site"]],
+      linhas: filtrados.map(function (c) { return { codigo: c.id, data: c.data, uf: c.uf, municipio: c.mun, tipo: TIPO_ROT[c.tipo] || c.tipo, orgao: c.orgao, operacao: c.operacao, modalidades: c.mods, presos: c.presos, prejuizo_rs: c.prejuizo, bloqueio_rs: c.bloqueio, titulo: c.titulo, resumo: c.resumo, fonte: c.fonte, link: c.link, link2: c.link2 || null, endereco_no_site: "https://crimesciberneticos.com.br/radar?q=" + encodeURIComponent(c.id) + "&per=" }; }) });
+  });
   function filtrar(doMapa) {
     var q = C.norm($("f-q").value.trim()), mod = $("f-mod").value, uf = $("f-uf").value, per = $("f-per").value, d = per ? C.diasAtras(+per) : "";
     var semUF = todos.filter(function (c) {

@@ -1,0 +1,7 @@
+# Crimes Cibernéticos (crimesciberneticos.com.br)
+# Encontrou uma vulnerabilidade neste site? Escreva para o contato abaixo, com a descrição e os passos para reproduzir.
+# Não teste ataques de negação de serviço, não acesse dados de terceiros e não divulgue a falha antes da correção.
+Contact: mailto:contato@crimesciberneticos.com.br
+Expires: 2027-12-08T23:59:59.000Z
+Preferred-Languages: pt, en
+Canonical: https://crimesciberneticos.com.br/.well-known/security.txt

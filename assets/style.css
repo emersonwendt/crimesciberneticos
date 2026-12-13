@@ -3,7 +3,7 @@
   --ink:#0d1626; --ink-2:#16233a;
   --bg:#f5f4f0; --surface:#ffffff; --surface-2:#eeede7; --line:#dedcd3;
   --fg:#121a26; --muted:#5a6272; --link:#1f4fd1;
-  --accent:#d9482b; --accent-soft:#fbe7e1;
+  --accent:#bf3b1f; --accent-soft:#fbe7e1;
   --prev:#0f7a5c; --prev-soft:#e0f2eb;
   --juris:#7a5a12; --juris-soft:#f6eed9;
   --radar:#1f4fd1; --radar-soft:#e3eafc;
@@ -50,6 +50,7 @@ h3{font-size:19px;font-weight:600}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .skip{position:absolute;left:-999px;top:8px;background:var(--surface);padding:8px 12px;border-radius:8px;z-index:99}
 .skip:focus{left:8px}
+:focus-visible{outline:2px solid var(--link);outline-offset:2px}.top :focus-visible,.foot :focus-visible,.hero :focus-visible{outline-color:#ffb39f}
 
 /* Cabeçalho */
 .top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--ink) 96%,transparent);backdrop-filter:blur(8px);color:var(--hero-fg);border-bottom:1px solid rgba(255,255,255,.08)}
@@ -149,6 +150,9 @@ a.tag:hover{color:var(--fg)}
 .chip{font:600 13px/1 var(--f-sans);padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer}
 .chip[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
 .count{font:500 12.5px/1.4 var(--f-mono);color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:4px 0 12px}
+.count-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin:4px 0 12px}.count-bar .count{margin:0}
+.exportar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px}.exportar[hidden]{display:none}.exportar a{font-size:12.5px}
+.reportar{font-size:12.5px;color:var(--muted)}.reportar:hover{color:var(--link)}.rep-wrap{align-self:center;margin-left:auto}
 
 /* Estatísticas da jurisprudência */
 .stats{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}

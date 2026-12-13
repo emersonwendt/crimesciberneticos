@@ -50,13 +50,34 @@
   <p>Os registros vêm do <a href="https://radarciber.osinthunters.com.br" target="_blank" rel="noopener">Radar Ciber Brasil</a>, do ecossistema OsintHunters Brasil. Entram apenas fatos com ação concreta de autoridade (prisão, operação, mandados, denúncia, bloqueio, derrubada) e ameaças a escolas frustradas pela polícia ou pelo Ministério Público. Cada registro descreve o que foi publicado, sem nomes de investigados ou vítimas, e não implica juízo sobre a culpa de ninguém. O aumento de volume a partir de outubro de 2026 reflete o início do monitoramento diário, e não necessariamente aumento de crimes.</p>
 
   <h2>Jurisprudência</h2>
-  <p>A base reúne apenas decisões relacionadas a crimes cibernéticos: competência, tipos penais digitais, prova digital e investigação, exploração sexual infantil online, organizações criminosas e lavagem, violência digital e, no campo civil, só o que se liga diretamente a fraude digital ou à remoção de conteúdo ilícito. A classificação segue um <a href="/vocabulario">vocabulário controlado por eixos</a>, com termos de busca, sinônimos e dispositivos legais. Cada item é conferido na fonte oficial antes de entrar; a tese em destaque é síntese editorial e o texto oficial sempre prevalece.</p>
+  <p>A base reúne apenas decisões relacionadas a crimes cibernéticos: competência, tipos penais digitais, prova digital e investigação, exploração sexual infantil online, organizações criminosas e lavagem, violência digital e, no campo civil, só o que se liga diretamente a fraude digital ou à remoção de conteúdo ilícito. A classificação segue um <a href="/vocabulario">vocabulário controlado por eixos</a>, com termos de busca, sinônimos e dispositivos legais. A ementa vem sempre do portal oficial do tribunal, e o selo de cada decisão mostra se ela já foi conferida na fonte e lida pela curadoria (veja o <a href="#metodo">método</a>); a tese em destaque é síntese editorial e o texto oficial sempre prevalece.</p>
 
   <h2>Prevenção</h2>
   <p>Os guias descrevem como os golpes funcionam em termos gerais, sem detalhar técnicas, e indicam medidas de proteção e os primeiros passos depois do fato. Não substituem a orientação do banco, da polícia ou de um advogado.</p>
 
+  <h2 id="metodo">Método</h2>
+  <p>Esta nota metodológica descreve como cada item chega ao site. O trabalho segue cinco etapas:</p>
+  <ol>
+    <li><b>Coleta.</b> O Radar Ciber Brasil lê todos os dias notícias e notas oficiais de polícias, Ministérios Públicos, tribunais e veículos de imprensa. Para a jurisprudência, uma rotina diária consulta os portais oficiais dos tribunais, informativos e notícias com número do processo.</li>
+    <li><b>Triagem.</b> Fica só o que está no recorte: ação concreta de autoridade, no caso do Radar, e decisão sobre crime cibernético, no caso da jurisprudência. Duplicatas, notícias sem fonte identificável e assuntos de fronteira (por exemplo, eleitoral sem crime digital) são descartados.</li>
+    <li><b>Classificação.</b> Cada registro recebe modalidade, UF, tipo de ação e órgão; cada decisão recebe eixo, palavras-chave e dispositivos legais, conforme o <a href="/vocabulario">vocabulário controlado</a>.</li>
+    <li><b>Conferência.</b> A decisão é conferida na fonte oficial (número, data e ementa literal) e, depois, lida por um dos curadores. O selo de cada decisão mostra em que ponto ela está.</li>
+    <li><b>Publicação.</b> O site lê as bases ao vivo; os textos editoriais (guias, boletim, artigos) só são publicados depois da aprovação dos curadores.</li>
+  </ol>
+  <div class="aviso" id="metodo-numeros"><b>Números de hoje</b><br><span class="load">Carregando…</span></div>
+
+  <h2 id="ia">Uso de inteligência artificial</h2>
+  <p>O projeto usa inteligência artificial generativa como ferramenta de trabalho, sempre com regras e sob a responsabilidade dos curadores:</p>
+  <ul>
+    <li><b>Onde entra:</b> na busca e leitura inicial de notícias e decisões, na classificação por modalidade e por eixo, no resumo marcado como "Resumo gerado por IA" nas decisões e no primeiro rascunho do boletim e dos guias.</li>
+    <li><b>Onde não entra:</b> a ementa é sempre o texto literal do tribunal, copiado da fonte oficial; nenhum número, nome de órgão ou dado de processo é criado pela IA; nada é publicado como "revisado" sem a leitura de um curador.</li>
+    <li><b>Como aparece:</b> decisões classificadas só pela IA levam o selo <b>Mapeado por IA, sem revisão</b>, e o boletim não usa essas decisões. Os resumos gerados por IA vêm sempre identificados.</li>
+  </ul>
+
   <h2 id="correcoes">Correções</h2>
-  <p>Encontrou um erro, um link quebrado ou uma decisão mal classificada? Escreva para <a href="mailto:sugestoes@crimesciberneticos.com.br">sugestoes@crimesciberneticos.com.br</a> informando o código do caso ou o número do processo. As correções são feitas e registradas.</p>
+  <p>Encontrou um erro, um link quebrado ou uma decisão mal classificada? Use o link <b>Reportar erro</b> que aparece em cada registro do Radar e em cada decisão, ou escreva para <a href="mailto:sugestoes@crimesciberneticos.com.br">sugestoes@crimesciberneticos.com.br</a> informando o código do caso ou o número do processo.</p>
+  <p><b>Política de correções.</b> Todo aviso é lido pela curadoria e respondido. Erros de dado (número, data, órgão, link) são corrigidos assim que confirmados na fonte oficial. Erros que mudam o sentido de um registro, de uma decisão ou de um texto publicado são corrigidos e anotados abaixo, com a data e o que mudou. Registros do Radar são corrigidos na base de origem, o Radar Ciber Brasil. Pedidos de retirada de informação pessoal têm prioridade.</p>
+  <div id="registro-correcoes"><p class="muted">Carregando o registro de correções…</p></div>
 
   <h2 id="privacidade">Privacidade</h2>
   <p>O site não usa cookies nem pede cadastro. Para saber quantas pessoas o visitam e quais páginas são mais lidas, usamos o Vercel Web Analytics, que conta as visitas de forma agregada e anônima, sem identificar o visitante nem acompanhá-lo em outros sites.</p>
@@ -71,5 +92,26 @@
 </main>
 <footer id="rodape"></footer>
 <script src="assets/site.js"></script>
+<script>
+(async function () {
+  var C = window.CC, el = document.getElementById("metodo-numeros"), partes = [];
+  try {
+    var J = await C.jur(), cont = {};
+    J.forEach(function (e) { cont[e.status] = (cont[e.status] || 0) + 1; });
+    var ult = J.reduce(function (m, e) { var d = String(e.criado_em || e.atualizado_em || "").slice(0, 10); return d > m ? d : m; }, "");
+    partes.push("<b>Jurisprudência:</b> " + C.plural(J.length, "decisão", "decisões") + ": " + [["revisado", "revisadas pela curadoria"], ["conferido_na_fonte", "conferidas na fonte oficial"], ["ia_nao_revisado", "mapeadas por IA, sem revisão"]].map(function (k) { return k[1] + ", " + C.fmtN(cont[k[0]] || 0); }).join("; ") + "." + (ult ? " Última atualização da base em " + C.fmtD(ult) + "." : ""));
+  } catch (e) {}
+  try {
+    var R = await C.casos(), ultR = R.reduce(function (m, c) { return c.data > m ? c.data : m; }, "");
+    partes.push("<b>Radar:</b> " + C.plural(R.length, "registro", "registros") + "; notícia mais recente de " + C.fmtD(ultR) + ".");
+  } catch (e) {}
+  el.innerHTML = "<b>Números de hoje</b><br>" + (partes.join("<br>") || "Não foi possível ler as bases agora.");
+  var rc = document.getElementById("registro-correcoes");
+  try {
+    var L = (await C.json("data/correcoes.json")).correcoes || [];
+    rc.innerHTML = "<h3>Registro de correções</h3>" + (L.length ? "<ul>" + L.map(function (x) { return "<li><b>" + C.fmtD(x.data) + "</b> · " + C.esc(x.onde) + ": " + C.esc(x.o_que) + "</li>"; }).join("") + "</ul>" : '<p class="muted">Nenhuma correção de sentido registrada até agora.</p>');
+  } catch (e) { rc.innerHTML = ""; }
+})();
+</script>
 </body>
 </html>

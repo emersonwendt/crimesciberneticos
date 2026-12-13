@@ -3,8 +3,8 @@
   "fonte": "Currículo Lattes de Emerson Wendt (XML do CNPq), seleção por tema",
   "revista": {
     "nome": "Revista científica de cibercrime e cibersegurança",
-    "status": "em preparação",
-    "texto": "Periódico acadêmico revisado por pares dedicado a cibercrime, investigação digital e cibersegurança, com chamadas em português, inglês e espanhol. Título definitivo, ISSN e primeira chamada serão anunciados aqui."
+    "status": "prevista para 2027",
+    "texto": "Periódico acadêmico revisado por pares dedicado a cibercrime, investigação digital e cibersegurança, com chamadas em português, inglês e espanhol. Título, ISSN e primeira chamada serão anunciados em 2027. Até lá, veja abaixo onde submeter artigos acadêmicos e como enviar um short article para o site."
   },
   "artigos": [
     {
@@ -25,10 +25,13 @@
       "tipo": "Artigo",
       "autores": "WENDT, E.; GRASEL, C. H.",
       "titulo": "Segurança digital e a resiliência cibernética nacional",
-      "veiculo": "Revista Jurídica da FA7, v. 22, p. 157-177",
+      "veiculo": "Revista Jurídica da FA7, v. 22, n. 1, p. 157-177",
       "temas": [
         "cibersegurança"
-      ]
+      ],
+      "link": "https://web.archive.org/web/20260414185921/https://periodicos.uni7.edu.br/index.php/revistajuridica/article/view/1843",
+      "link_oficial": "https://periodicos.uni7.edu.br/index.php/revistajuridica/article/view/1843",
+      "obs": "Sem DOI. Publicado em 07/04/2026. Em 07/12/2026 o site da revista redirecionava para um login da Ser Educacional; o link aponta para a cópia do Wayback Machine até a página oficial voltar."
     },
     {
       "ano": 2026,

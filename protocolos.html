@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Protocolos e guias · Crimes Cibernéticos</title>
+<meta name="description" content="Protocolos operacionais, guias e normas oficiais, do Brasil e do exterior, sobre atendimento, coleta de evidência digital, cadeia de custódia, perícia, requisição de dados e resposta a incidentes.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;1,8..60,500&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/icones/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="assets/icones/icone-180.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#0d1626">
+<!-- seo -->
+<link rel="canonical" href="https://crimesciberneticos.com.br/protocolos">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:site_name" content="Crimes Cibernéticos">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://crimesciberneticos.com.br/protocolos">
+<meta property="og:title" content="Protocolos e guias · Crimes Cibernéticos">
+<meta property="og:description" content="Protocolos operacionais, guias e normas oficiais, do Brasil e do exterior, sobre atendimento, coleta de evidência digital, cadeia de custódia, perícia, requisição de dados e resposta a incidentes.">
+<meta property="og:image" content="https://crimesciberneticos.com.br/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Crimes Cibernéticos: prevenção, radar de notícias e jurisprudência sobre crimes cibernéticos no Brasil">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Protocolos e guias · Crimes Cibernéticos">
+<meta name="twitter:description" content="Protocolos operacionais, guias e normas oficiais, do Brasil e do exterior, sobre atendimento, coleta de evidência digital, cadeia de custódia, perícia, requisição de dados e resposta a incidentes.">
+<meta name="twitter:image" content="https://crimesciberneticos.com.br/assets/og.png">
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<!-- /seo -->
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header id="topo"></header>
+<section class="hero sm">
+  <div class="wrap">
+    <div class="kicker">Protocolos</div>
+    <h1>Protocolos e guias de investigação digital</h1>
+    <p class="lead">Procedimentos operacionais, guias e normas publicados por instituições oficiais, no Brasil e no exterior, para o atendimento da ocorrência, a coleta e a guarda da prova digital, a perícia, a requisição de dados a provedores e a resposta a incidentes.</p>
+  </div>
+</section>
+<main id="conteudo">
+<section class="sec">
+  <div class="wrap">
+    <a class="card guia-ev" id="destaque" target="_blank" rel="noopener"></a>
+  </div>
+</section>
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head"><div><div class="kicker">Biblioteca</div><h2>Documentos oficiais</h2><p>Cada item leva à página ou ao arquivo da própria instituição. O resumo é nosso; a versão que vale é sempre a da fonte.</p></div></div>
+    <div class="chips" id="temas" role="group" aria-label="Temas"></div>
+    <div class="filters">
+      <input class="q" id="busca" type="search" placeholder="Buscar: celular, custódia, ransomware, provedor, Pix…" aria-label="Buscar protocolo">
+      <select id="publico" aria-label="Público"><option value="">Todo público</option></select>
+      <select id="origem" aria-label="Origem"><option value="">Brasil e exterior</option><option value="br">Brasil</option><option value="ex">Exterior e internacional</option></select>
+      <select id="idioma" aria-label="Idioma"><option value="">Qualquer idioma</option><option value="PT">Português</option><option value="ES">Espanhol</option><option value="EN">Inglês</option></select>
+    </div>
+    <p class="count" id="contagem" aria-live="polite"></p>
+    <div class="cursos protos" id="lista"><p class="load">Carregando…</p></div>
+  </div>
+</section>
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head"><div><div class="kicker">Normas técnicas</div><h2>Normas pagas (só a referência)</h2><p>Normas da ABNT e da ISO citadas nos protocolos acima. O texto é vendido pelas próprias entidades e não é reproduzido aqui.</p></div></div>
+    <div class="cursos" id="normas"></div>
+    <p class="muted" style="font-size:13.5px;margin-top:20px">Lista conferida em <span id="data"></span>. Achou um link quebrado ou uma versão mais nova? Escreva para a curadoria pelo endereço da página <a href="/sobre#correcoes">Sobre</a>. Veja também os <a href="/prevencao">guias de prevenção</a> e a <a href="/jurisprudencia">jurisprudência</a> sobre prova digital.</p>
+  </div>
+</section>
+</main>
+<footer id="rodape"></footer>
+<script src="assets/site.js"></script>
+<script>
+(async function () {
+  var C = window.CC, $ = function (i) { return document.getElementById(i); };
+  var D = await C.json("data/protocolos.json"), tema = "";
+  var d = D.destaque;
+  $("destaque").href = d.url;
+  $("destaque").innerHTML = '<div><div class="kicker" style="color:var(--prev)">' + C.esc(d.instituicao) + '</div><h3>' + C.esc(d.titulo) + '</h3><p class="muted">' + C.esc(d.resumo) + '</p></div><span class="btn pri">Abrir o protocolo ↗</span>';
+  var p = D.atualizado_em.split("-"); $("data").textContent = p[2] + "/" + p[1] + "/" + p[0];
+  Object.keys(D.publicos).forEach(function (k) { var o = document.createElement("option"); o.value = k; o.textContent = D.publicos[k]; $("publico").appendChild(o); });
+  function conta(k) { return D.protocolos.filter(function (x) { return x.temas.indexOf(k) >= 0; }).length; }
+  $("temas").innerHTML = '<button class="chip" data-t="" aria-pressed="true">Todos · ' + D.protocolos.length + '</button>' + Object.keys(D.temas).filter(conta).map(function (k) {
+    return '<button class="chip" data-t="' + k + '" aria-pressed="false">' + C.esc(D.temas[k]) + " · " + conta(k) + "</button>";
+  }).join("");
+  $("temas").addEventListener("click", function (ev) {
+    var b = ev.target.closest(".chip"); if (!b) return; tema = b.dataset.t;
+    $("temas").querySelectorAll(".chip").forEach(function (c) { c.setAttribute("aria-pressed", String(c === b)); }); render();
+  });
+  function card(x) {
+    var tags = x.temas.map(function (t) { return '<span class="tag">' + C.esc(D.temas[t]) + "</span>"; }).join("");
+    return '<a class="curso" href="' + C.esc(x.url) + '" target="_blank" rel="noopener">' +
+      '<span class="rot">' + C.esc(x.tipo) + " · " + C.esc(x.pais) + " · " + C.esc(x.ano) + "</span>" +
+      "<b>" + C.esc(x.titulo) + "</b>" +
+      '<span class="muted" style="font-size:13px">' + C.esc(x.instituicao) + " · " + x.idiomas.join(", ") + "</span>" +
+      '<span style="font-size:14px;line-height:1.5">' + C.esc(x.resumo) + "</span>" +
+      '<span class="tags">' + tags + "</span>" +
+      '<span class="ir">Abrir na fonte oficial ↗</span></a>';
+  }
+  function render() {
+    var q = C.norm($("busca").value.trim()), pub = $("publico").value, ori = $("origem").value, idi = $("idioma").value;
+    var r = D.protocolos.filter(function (x) {
+      if (tema && x.temas.indexOf(tema) < 0) return false;
+      if (pub && x.publico.indexOf(pub) < 0) return false;
+      if (ori === "br" && x.pais !== "Brasil") return false;
+      if (ori === "ex" && x.pais === "Brasil") return false;
+      if (idi && x.idiomas.indexOf(idi) < 0) return false;
+      return !q || C.norm([x.titulo, x.instituicao, x.pais, x.resumo, x.tipo].concat(x.temas.map(function (t) { return D.temas[t]; })).join(" ")).indexOf(q) >= 0;
+    });
+    $("contagem").textContent = r.length + (r.length === 1 ? " documento" : " documentos");
+    $("lista").innerHTML = r.length ? r.map(card).join("") : '<p class="empty">Nenhum documento com esses filtros.</p>';
+  }
+  ["busca", "publico", "origem", "idioma"].forEach(function (i) { $(i).addEventListener(i === "busca" ? "input" : "change", render); });
+  $("normas").innerHTML = D.normas_pagas.map(function (n) {
+    return '<div class="curso"><span class="rot">Norma paga</span><b>' + C.esc(n.titulo) + '</b><span style="font-size:14px">' + C.esc(n.assunto) + '</span><span class="muted" style="font-size:13px">' + C.esc(n.instituicao) + "</span></div>";
+  }).join("");
+  render();
+})();
+</script>
+</body>
+</html>

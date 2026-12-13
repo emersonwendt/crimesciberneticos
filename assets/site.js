@@ -135,8 +135,41 @@
   }
   function diasAtras(n) { var d = new Date(); d.setDate(d.getDate() - n); return d.toISOString().slice(0, 10); }
 
+  // Exportação do recorte filtrado (CSV ou JSON) com data, filtros, forma de citar e aviso de direitos (termos, seção 6)
+  var AVISO_EXPORT = "© 2026 Emerson Wendt e Willian Wistuba. Todos os direitos reservados. Arquivo para estudo e pesquisa de quem o baixou: pode ser citado, mas não redistribuído nem usado comercialmente sem autorização. Não remova este aviso. Termos de uso: https://crimesciberneticos.com.br/termos";
+  function hoje() { var d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+  var MESES = ["jan.", "fev.", "mar.", "abr.", "maio", "jun.", "jul.", "ago.", "set.", "out.", "nov.", "dez."];
+  function exportar(o) {
+    // o: { base, arquivo, formato: "csv"|"json", colunas: [[chave, rótulo]], linhas: [{}], filtros: "texto" }
+    var d = new Date(), quando = hoje();
+    var cit = "WENDT, Emerson; WISTUBA, Willian. Crimes Cibernéticos: prevenção, radar e jurisprudência. " + o.base + ". Zenodo, 2026. DOI: https://doi.org/10.5281/zenodo.24867753. Recorte exportado de https://crimesciberneticos.com.br em " + d.getDate() + " " + MESES[d.getMonth()] + " " + d.getFullYear() + (o.filtros ? " (filtros: " + o.filtros + ")" : " (sem filtros)") + ".";
+    var conteudo, tipo;
+    if (o.formato === "json") {
+      var regs = o.linhas.map(function (l) { var r = {}; o.colunas.forEach(function (c) { r[c[0]] = l[c[0]] == null ? null : l[c[0]]; }); return r; });
+      conteudo = JSON.stringify({ fonte: "Crimes Cibernéticos (crimesciberneticos.com.br)", base: o.base, exportado_em: quando, filtros: o.filtros || "", total: regs.length, como_citar: cit, aviso: AVISO_EXPORT, registros: regs }, null, 2);
+      tipo = "application/json";
+    } else {
+      var cel = function (v) { if (v == null) return ""; if (Array.isArray(v)) v = v.join(" | "); v = String(v).replace(/\r?\n+/g, " "); return /[";\n]/.test(v) || /^[=+\-@]/.test(v) ? '"' + (/^[=+\-@]/.test(v) ? "'" : "") + v.replace(/"/g, '""') + '"' : v; };
+      var cab = [["Fonte", "Crimes Cibernéticos (crimesciberneticos.com.br)"], ["Base", o.base], ["Exportado em", quando], ["Filtros", o.filtros || "nenhum"], ["Registros", o.linhas.length], ["Como citar", cit], ["Aviso", AVISO_EXPORT]]
+        .map(function (p) { return "# " + p[0] + ";" + cel(p[1]); });
+      conteudo = "﻿" + cab.concat([""], [o.colunas.map(function (c) { return cel(c[1]); }).join(";")], o.linhas.map(function (l) { return o.colunas.map(function (c) { return cel(l[c[0]]); }).join(";"); })).join("\r\n") + "\r\n";
+      tipo = "text/csv;charset=utf-8";
+    }
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([conteudo], { type: tipo }));
+    a.download = o.arquivo + "-" + quando + "." + (o.formato === "json" ? "json" : "csv");
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+  }
+  // Link "Reportar erro": e-mail para sugestoes@ com o código do caso ou o número do processo
+  function reportar(ref, contexto) {
+    var assunto = "Reportar erro: " + ref;
+    var corpo = "Referência: " + ref + "\nPágina: " + location.href + (contexto ? "\nItem: " + contexto : "") + "\n\nO que está errado (dado, link, classificação ou texto):\n\nCorreção sugerida e fonte, se houver:\n";
+    return '<a class="reportar" href="mailto:sugestoes@crimesciberneticos.com.br?subject=' + encodeURIComponent(assunto) + "&body=" + encodeURIComponent(corpo) + '" title="Avisar a curadoria sobre um erro neste item">Reportar erro</a>';
+  }
+
   var LOGO = '<svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><rect x="3" y="3" width="58" height="58" rx="14" fill="#16233a" stroke="#ff7a59" stroke-width="3"/><path d="M32 13 48 19v12c0 10-7 17-16 20-9-3-16-10-16-20V19z" fill="none" stroke="#f4f6fb" stroke-width="3.2" stroke-linejoin="round"/><path d="M25 31h14M25 37h9" stroke="#ff7a59" stroke-width="3.2" stroke-linecap="round"/><circle cx="41" cy="37" r="2.4" fill="#ff7a59"/></svg>';
-  var PAGES = [["/", "Início"], ["/prevencao", "Prevenção"], ["/radar", "Radar"], ["/jurisprudencia", "Jurisprudência"], ["/boletim", "Boletim"], ["/artigos", "Artigos"], ["/cursos", "Cursos"], ["/livros", "Livros"], ["/sobre", "Sobre"]];
+  var PAGES = [["/", "Início"], ["/prevencao", "Prevenção"], ["/radar", "Radar"], ["/jurisprudencia", "Jurisprudência"], ["/protocolos", "Protocolos"], ["/boletim", "Boletim"], ["/artigos", "Artigos"], ["/cursos", "Cursos"], ["/livros", "Livros"], ["/sobre", "Sobre"]];
 
   function shell() {
     var here = "/" + location.pathname.split("/").pop().replace(/\.html$/, "").replace(/^index$/, "");
@@ -174,8 +207,8 @@
       ft.className = "foot";
       ft.innerHTML = '<div class="wrap"><div class="cols">' +
         '<div><a class="brand" href="/" style="color:#fff">' + LOGO + '<span>Crimes Cibernéticos</span></a><p style="margin-top:12px;max-width:360px">Informação para a prevenção e jurisprudência sobre crimes cibernéticos e fraudes digitais no Brasil. Pesquisa em fontes abertas, sem caráter oficial.</p><p style="margin-top:8px;max-width:360px">Curadoria: <b style="color:#fff">Emerson Wendt</b> e <b style="color:#fff">Willian Wistuba</b> (<a href="' + RADAR_PAINEL + '" target="_blank" rel="noopener" style="display:inline;color:#ffb39f">Radar Ciber</a>).</p><a href="/boletim#inscrever" style="color:#ffb39f;font-weight:600">Receba o boletim semanal</a></div>' +
-        '<div><h4>Conteúdo</h4><a href="/prevencao">Prevenção</a><a href="/radar">Radar de notícias</a><a href="/jurisprudencia">Jurisprudência</a><a href="/artigos">Artigos</a><a href="/cursos">Cursos</a><a href="/boletim">Boletim</a></div>' +
-        '<div><h4>Ecossistema</h4><a href="' + RADAR_PAINEL + '" target="_blank" rel="noopener">Painel Radar Ciber Brasil</a><a href="https://osinthunters.com.br" target="_blank" rel="noopener">OsintHunters Brasil</a><a href="https://wbeduca.com.br/pt?utm_source=crimesciberneticos&utm_medium=referral&utm_campaign=site-crimesciberneticos" target="_blank" rel="noopener">WB Educação</a><a href="https://guiadeevidencias.com.br" target="_blank" rel="noopener">Guia de Evidências Digitais</a><a href="https://www.amazon.com.br/s?me=A10A53QBFDEVO4&marketplaceID=A2Q3Y263D00KWC" target="_blank" rel="noopener">Livros</a></div>' +
+        '<div><h4>Conteúdo</h4><a href="/prevencao">Prevenção</a><a href="/radar">Radar de notícias</a><a href="/jurisprudencia">Jurisprudência</a><a href="/protocolos">Protocolos e guias</a><a href="/artigos">Artigos</a><a href="/cursos">Cursos</a><a href="/boletim">Boletim</a></div>' +
+        '<div><h4>Ecossistema</h4><a href="/protocolos">Protocolos e guias</a><a href="' + RADAR_PAINEL + '" target="_blank" rel="noopener">Painel Radar Ciber Brasil</a><a href="https://osinthunters.com.br" target="_blank" rel="noopener">OsintHunters Brasil</a><a href="https://wbeduca.com.br/pt?utm_source=crimesciberneticos&utm_medium=referral&utm_campaign=site-crimesciberneticos" target="_blank" rel="noopener">WB Educação</a><a href="https://guiadeevidencias.com.br" target="_blank" rel="noopener">Guia de Evidências Digitais</a><a href="https://www.amazon.com.br/s?me=A10A53QBFDEVO4&marketplaceID=A2Q3Y263D00KWC" target="_blank" rel="noopener">Livros</a></div>' +
         '<div><h4>Projeto</h4><a href="/prevencao#vitima">Fui vítima: o que fazer</a><a href="/sobre">Sobre e método</a><a href="/sobre#correcoes">Correções</a><a href="/termos">Termos de uso</a><a href="/prevencao#denunciar">Onde denunciar</a></div>' +
         '</div><div class="legal">Os registros descrevem o que foi publicado por veículos e órgãos públicos e não implicam juízo sobre a culpa de ninguém. As ementas reproduzem decisões judiciais, que não são protegidas por direito autoral (Lei 9.610/1998, art. 8º, IV); confira sempre no tribunal. Este site não presta consultoria jurídica individual.</div></div>';
     }
@@ -183,5 +216,5 @@
   try { var t = localStorage.getItem("cc-tema"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {}
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", shell); else shell();
 
-  window.CC = { sb: sb, sbAll: sbAll, casos: casos, jur: jur, selo: selo, JUR_STATUS: JUR_STATUS, json: json, esc: esc, norm: norm, slug: slug, fmtN: fmtN, plural: plural, tesauro: tesauro, tipoLink: tipoLink, fmtD: fmtD, fmtRS: fmtRS, diasAtras: diasAtras, MODS: MODS, RADAR_PAINEL: RADAR_PAINEL };
+  window.CC = { sb: sb, sbAll: sbAll, casos: casos, jur: jur, selo: selo, JUR_STATUS: JUR_STATUS, json: json, esc: esc, norm: norm, slug: slug, fmtN: fmtN, plural: plural, tesauro: tesauro, tipoLink: tipoLink, fmtD: fmtD, fmtRS: fmtRS, diasAtras: diasAtras, exportar: exportar, reportar: reportar, MODS: MODS, RADAR_PAINEL: RADAR_PAINEL };
 })();
